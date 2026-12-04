@@ -58,7 +58,7 @@ bool packFormatRange(int mc, int *minFormat, int *maxFormat)
     //   1.20.6 41, 1.21 48, 1.21.1 48, 1.21.2 57, 1.21.3 57, 1.21.4 61,
     //   1.21.5 71, 1.21.6 80, 1.21.7 81, 1.21.8 81, 1.21.9 88, 1.21.10 88,
     //   1.21.11 94 (94.1), 26.1 - 26.1.2 101 (101.1), 26.2 107 (107.1),
-    //   26.3 121
+    //   26.3 121, 26.4 129 (Release Candidate 1; Pre-Release 1 had 128.1)
     int lo, hi;
     switch (mc)
     {
@@ -82,6 +82,7 @@ bool packFormatRange(int mc, int *minFormat, int *maxFormat)
     case MC_26_1_2:  lo = 101; hi = 101; break;
     case MC_26_2:    lo = 107; hi = 107; break;
     case MC_26_3:    lo = 121; hi = 121; break;
+    case MC_26_4:    lo = 129; hi = 129; break;    // 26.4 Release Candidate 1: 129.0
     default:
         return false;
     }
@@ -171,6 +172,17 @@ static bool parseJsonStrict(const QByteArray& data, QJsonValue *value, QString *
     }
     *value = doc.array().at(0);
     return true;
+}
+
+// A file of macOS's resource fork ("._<name>", AppleDouble), which macOS
+// writes next to each file when it zips a folder without moving them to
+// __MACOSX/ (ditto -c -k, some zip tools). It is not a Minecraft file, but
+// the game reads it like the others (it lies in the pack's data folders).
+static bool isAppleDouble(const QString& path, const QByteArray& data)
+{
+    const qsizetype slash = path.lastIndexOf(QLatin1Char('/'));
+    return path.mid(slash + 1).startsWith(QLatin1String("._")) && data.size() >= 4
+        && data.startsWith(QByteArrayLiteral("\x00\x05\x16\x07"));
 }
 
 bool parseJson(const QByteArray& data, QJsonValue *value, QString *error)
@@ -384,7 +396,7 @@ int formatMinor(int mc)
     case MC_26_1_1:
     case MC_26_1_2: return 1;
     case MC_26_2: return 1;     // 107.1
-    default: return 0;          // 26.3: 121.0
+    default: return 0;          // 26.3: 121.0, 26.4: 129.0
     }
 }
 
@@ -1043,6 +1055,27 @@ void loadPack(const QString& path, int index, int mc, bool vanilla, Resources *r
                     QStringLiteral("%1 cannot be read: %2").arg(it.value(), err));
             continue;
         }
+        // What the game does with such files (checked with a 1.21.1 server,
+        // 27.11.2026): a tag file that is not valid JSON is left out with an
+        // error in the log, the world loads; a registry entry that is not
+        // valid JSON stops the load of the world ("Failed to load registries
+        // due to above errors"), also when nothing refers to it. Files under
+        // __MACOSX/ lie outside the data folders and are not read.
+        if (isAppleDouble(it.value(), r.data))
+        {
+            if (tag)
+                addIssue(report, Issue::Warning, info.name, QLatin1Char('#') + id,
+                    QStringLiteral("A macOS metadata file (AppleDouble, \"._\" before the name, "
+                        "added when macOS zips a folder) lies among the tags. Minecraft leaves it "
+                        "out with an error in its log. Zip the pack without these files."));
+            else
+                addIssue(report, Issue::Error, info.name, id,
+                    QStringLiteral("Minecraft does not load a world with this pack: a macOS "
+                        "metadata file (AppleDouble, \"._\" before the name, added when macOS "
+                        "zips a folder) lies in a registry folder, and the game reads it as an "
+                        "entry that is not valid JSON. Zip the pack without these files."));
+            continue;
+        }
         if (!tag)
         {
             res->files[QLatin1String(registry)].insert(id, r);
@@ -1052,8 +1085,9 @@ void loadPack(const QString& path, int index, int mc, bool vanilla, Resources *r
         QJsonValue v;
         if (!parseJson(r.data, &v, &err) || !v.isObject())
         {
-            addIssue(report, Issue::Error, info.name, QLatin1Char('#') + id,
-                QStringLiteral("The tag file %1 is not valid JSON: %2").arg(it.value(), err));
+            addIssue(report, Issue::Warning, info.name, QLatin1Char('#') + id,
+                QStringLiteral("The tag file %1 is not valid JSON: %2. Minecraft leaves it out "
+                    "(with an error in its log).").arg(it.value(), err));
             continue;
         }
         TagPart part;

@@ -21,6 +21,9 @@
 #include <QFile>
 #include <QVector>
 
+#include <algorithm>
+#include <random>
+
 
 void Session::writeHeader(QTextStream& stream)
 {
@@ -223,10 +226,17 @@ SearchMaster::SearchMaster(QWidget *parent)
     , seed()
     , smin()
     , smax()
+    , randomStart()
+    , hasOrigin()
+    , origin()
+    , startSeed()
+    , linear(true)
+    , pmin(), pmax(), pcnt(), ppos(), porigin()
     , isdone()
     , stopping()
     , finishQueued()
     , stoponres()
+    , blow0()
     , bcand()
     , bscan()
     , bfirst()
@@ -260,6 +270,11 @@ bool SearchMaster::set(QWidget *widget, const Session& s)
                 "worlds. Set it to \"Auto\" to search them."));
             return false;
         }
+        if (s.sc.spawnCenter)
+        {
+            warn(widget, tr("Datapack worlds have no spawn in Seed Atlas: search around 0, 0."));
+            return false;
+        }
         QString err, warning;
         std::shared_ptr<const DpSearch> compiled = DpSearch::compile(s.wi.dp, s.dpcv, &err, &warning);
         if (!compiled)
@@ -276,6 +291,10 @@ bool SearchMaster::set(QWidget *widget, const Session& s)
             return false;
     }
 
+    // (no values for datapack conditions, nor for structure seeds, which are
+    // no whole seeds)
+    this->valuecols = dpsearch || s.sc.searchtype == SEARCH_48ONLY
+        ? std::vector<ValueColumn>() : conditionValueColumns(s.cv);
     this->searchtype = s.sc.searchtype;
     this->mc = s.wi.mc;
     this->genflags = s.wi.genFlags();
@@ -283,7 +302,9 @@ bool SearchMaster::set(QWidget *widget, const Session& s)
     this->threadcnt = std::min(configuredThreadCount(), std::max(1, s.sc.threads));
     this->slist = s.slist;
     this->gen48 = s.gen48;
-    if (dpsearch)
+    // (around the spawn the automatic choice of the generator, which would
+    // take the quad lists of quad conditions, does not apply)
+    if (dpsearch || s.sc.spawnCenter)
         this->gen48.mode = GEN48_NONE;
     this->idx = 0;
     this->scnt = ~(uint64_t)0;
@@ -294,6 +315,9 @@ bool SearchMaster::set(QWidget *widget, const Session& s)
     this->seed = s.sc.startseed;
     this->smin = s.sc.smin;
     this->smax = s.sc.smax;
+    this->randomStart = s.sc.randomStart;
+    this->hasOrigin = s.sc.hasOrigin;
+    this->origin = s.sc.origin;
     this->isdone = false;
     this->stop = false;
     this->stoponres = s.sc.stoponres;
@@ -452,7 +476,26 @@ bool SearchMaster::setVanilla(QWidget *widget, const Session& s)
         }
     }
 
-    QString err = condtree.set(s.cv, s.wi.mc);
+    if (s.sc.spawnCenter)
+    {   // the conditions at the origin measure from the spawn
+        if (s.sc.searchtype == SEARCH_BLOCKS || s.sc.searchtype == SEARCH_48ONLY)
+        {
+            warn(widget, tr("A search around the spawn checks whole seeds: the spawn depends "
+                "on all 64 bits, so the structure seed passes cannot rule anything out. "
+                "Choose \"All seeds in order\" or \"Seeds from a file\" as the search type."));
+            return false;
+        }
+        if (s.gen48.mode == GEN48_QH || s.gen48.mode == GEN48_QM ||
+            (s.gen48.mode == GEN48_LIST && s.sc.searchtype != SEARCH_LIST))
+        {
+            warn(widget, tr("The seed generator lists structure seeds for positions around "
+                "0, 0, so a search around the spawn would miss seeds with matches near a "
+                "spawn elsewhere. Set the seed generator to \"Auto\" (it is not used "
+                "around the spawn) or search around 0, 0."));
+            return false;
+        }
+    }
+    QString err = searchConditionTree(s.cv, s.wi.mc, s.sc.spawnCenter, condtree);
     if (err.isEmpty())
     {
         err = env.init(s.wi.mc, s.wi.genFlags(), condtree);
@@ -463,6 +506,18 @@ bool SearchMaster::setVanilla(QWidget *widget, const Session& s)
         return false;
     }
     return true;
+}
+
+QString searchConditionTree(const std::vector<Condition>& cv, int mc, bool spawnCenter,
+                            ConditionTree& tree)
+{
+    if (!spawnCenter)
+        return tree.set(cv, mc);
+    std::vector<Condition> around;
+    QString err;
+    if (!spawnCenteredConditions(cv, mc, &around, &err))
+        return err;
+    return tree.set(around, mc);
 }
 
 static void genQHBases(int qual, uint64_t salt, std::vector<uint64_t>& list48)
@@ -601,125 +656,212 @@ void SearchMaster::preSearch()
             applyTranspose(slist, gen48, PRECOMPUTE48_BUFSIZ);
     }
 
-    if (searchtype == SEARCH_LIST)
-    {
-        if (!slist.empty())
-        {   // 64-bit seed list
-            scnt = slist.size();
-            for (idx = 0; idx < scnt; idx++)
-                if (slist[idx] == sstart)
-                    break;
-            if (idx == scnt)
-                idx = 0;
-            seed = slist[idx];
-            smax = slist.back();
-            prog = idx;
-        }
-        else
-        {   // slist should not be empty for a meaningful list search
-            scnt = smax = ~(uint64_t)0;
-            prog = seed = sstart;
-            idx = 0;
-        }
+    linear = !(searchtype == SEARCH_BLOCKS && slist.empty());
+    const uint64_t len = slist.size();
+    if (searchtype == SEARCH_INC && smin > smax)
+    {   // an empty range
+        isdone = true;
+        scnt = prog = 1;
+        return;
     }
-
-    if (searchtype == SEARCH_48ONLY)
+    if (searchtype == SEARCH_LIST || (searchtype == SEARCH_48ONLY && !slist.empty()))
+    {   // the entries of a seed list (64-bit or 48-bit)
+        pmin = 0;
+        pmax = len;
+    }
+    else if (searchtype == SEARCH_48ONLY)
+    {   // all lower 48-bit seeds
+        pmin = 0;
+        pmax = MASK48 + 1;
+    }
+    else if (searchtype == SEARCH_INC && !slist.empty())
+    {   // incremental search with a 48-bit list (incl. quad-searches): the
+        // position is high * len + index, trimmed to the range [smin, smax]
+        uint64_t idxmin = std::lower_bound(slist.begin(), slist.end(), smin & MASK48) - slist.begin();
+        uint64_t idxmax = std::upper_bound(slist.begin(), slist.end(), smax & MASK48) - slist.begin();
+        pmin = (smin >> 48) * len + idxmin;
+        pmax = (smax >> 48) * len + idxmax;
+        if (pmax < pmin)
+            pmax = pmin;
+    }
+    else if (searchtype == SEARCH_INC)
+    {   // the seeds of [smin, smax], pmax wraps to 0 for smax = 2^64-1
+        pmin = smin;
+        pmax = smax + 1;
+    }
+    else if (searchtype == SEARCH_BLOCKS && !slist.empty())
+    {   // the 65536 upper bits of each list entry: index << 16 | high
+        pmin = 0;
+        pmax = len << 16;
+    }
+    else
     {
-        if (!slist.empty())
-        {   // 48-bit seed list
-            scnt = slist.size();
-            for (idx = 0; idx < scnt; idx++)
-                if (slist[idx] == sstart)
-                    break;
-            if (idx == scnt)
-                idx = 0;
-            seed = slist[idx];
-            smax = slist.back();
-            prog = idx;
-        }
-        else
+        pmin = pmax = 0;
+    }
+    pcnt = pmax - pmin;
+
+    if (linear)
+    {
+        // an empty space (a list without entries, a range without list entries)
+        if (pcnt == 0 && !(searchtype == SEARCH_INC && slist.empty() && smin == 0 && smax == ~(uint64_t)0))
         {
-            prog = seed = sstart;
-            smax = MASK48;
-            scnt = MASK48 + 1;
-            if (seed > smax)
-                isdone = true;
-        }
-    }
-
-    if (searchtype == SEARCH_INC)
-    {   // smin & smax are given by user
-        if (!slist.empty())
-        {   // incremental search with a 48-bit list (incl. quad-searches)
-            seed = sstart;
-            if (seed < smin)
-                seed = smin;
-            scnt = 0x10000 * slist.size();
-            uint64_t high = (seed >> 48) & 0xffff;
-            for (idx = 0; idx < slist.size(); idx++)
-                if (slist[idx] >= (seed & MASK48))
-                    break;
-            if (idx == slist.size())
-            {
-                if (high++ >= (smax >> 48))
-                    isdone = true;
-                idx = 0;
-            }
-            seed = (high << 48) | slist[idx];
-            // trim the search space to the range [smin, smax]
-            uint64_t idxmin, idxmax;
-            for (idxmin = 0; idxmin < slist.size(); idxmin++)
-                if (slist[idxmin] >= (smin & MASK48))
-                    break;
-            for (idxmax = 0; idxmax < slist.size(); idxmax++)
-                if (slist[idxmax] > (smax & MASK48))
-                    break;
-            high = (high - (smin >> 48)) & 0xffff;
-            prog = high * slist.size() + idx - idxmin;
-            high = ((smax >> 48) - (smin >> 48)) & 0xffff;
-            scnt = high * slist.size() + idxmax - idxmin;
-        }
-        else
-        {   // simple incremental search
-            seed = sstart;
-            if (seed < smin)
-                seed = smin;
-            prog = seed - smin;
-            uint64_t range = smax - smin;
-            scnt = range == UINT64_MAX ? UINT64_MAX : range + 1;
-        }
-        if (seed > smax)
             isdone = true;
-    }
-
-    if (searchtype == SEARCH_BLOCKS)
-    {
-        if (!slist.empty())
-        {
-            scnt = 0x10000 * slist.size();
-            for (idx = 0; idx < slist.size(); idx++)
-                if (slist[idx] >= (sstart & MASK48))
-                    break;
-            if (idx == slist.size())
-                isdone = true;
-            else
-            {
-                seed = (sstart & ~MASK48) | slist[idx];
-                prog = 0x10000 * idx + (seed >> 48);
-            }
-            smax = slist.back() | (0xffffULL << 48);
+            scnt = 1;
+            prog = 1;
+            return;
+        }
+        uint64_t p;
+        porigin = pmin;
+        if (hasOrigin && posOfSeed(origin, &p) == POS_IN)
+            porigin = p;
+        else
+            hasOrigin = false;
+        if (randomStart && searchtype != SEARCH_LIST)
+        {   // a new run at a random position of the space
+            std::random_device rd;
+            std::mt19937_64 rng(((uint64_t)rd() << 32) ^ rd() ^ (uint64_t)QDateTime::currentMSecsSinceEpoch());
+            uint64_t r = rng();
+            porigin = pmin + (pcnt ? r % pcnt : r);
+            hasOrigin = porigin != pmin;
+            ppos = porigin;
         }
         else
-        {
-            scnt = smax = ~(uint64_t)0;
-            seed = sstart;
-            prog = (seed << 16) | (seed >> 48);
-            bcand.clear();
-            bscan = bfirst = sstart & MASK48;
-            bhigh0 = (uint32_t)(sstart >> 48);
-            binflight = 0;
+        {   // resume from the start seed
+            int where = posOfSeed(sstart, &p);
+            if (where == POS_IN)
+                ppos = p;
+            else if (where == POS_AFTER && !hasOrigin)
+                isdone = true; // (a run of an older version that is done)
+            else
+                ppos = porigin;
+            if (isdone)
+                ppos = porigin;
         }
+        origin = seedAtPos(porigin, nullptr);
+        prog = ppos - porigin;
+        if (ppos < porigin)
+            prog += pcnt;
+        scnt = pcnt ? pcnt : ~(uint64_t)0;
+        seed = seedAtPos(ppos, &idx);
+        if (isdone)
+        {
+            prog = scnt;
+            seed = lastSeedOfRun();
+        }
+        if (searchtype == SEARCH_LIST || searchtype == SEARCH_48ONLY)
+            smax = pcnt ? seedAtPos(pmax - 1, nullptr) : MASK48;
+        return;
     }
+
+    {   // 48-bit family blocks without a list: the lower 48 bits are scanned
+        // from the origin on, then from 0 back to it
+        scnt = smax = ~(uint64_t)0;
+        blow0 = 0;
+        if (hasOrigin)
+            blow0 = origin & MASK48;
+        if (randomStart)
+        {
+            std::random_device rd;
+            std::mt19937_64 rng(((uint64_t)rd() << 32) ^ rd() ^ (uint64_t)QDateTime::currentMSecsSinceEpoch());
+            blow0 = rng() & MASK48;
+            sstart = blow0;
+        }
+        hasOrigin = blow0 != 0;
+        origin = blow0;
+        uint64_t rot = (sstart - blow0) & MASK48;
+        bcand.clear();
+        bscan = bfirst = rot;
+        bhigh0 = (uint32_t)(sstart >> 48);
+        binflight = 0;
+        seed = sstart;
+        prog = (rot << 16) | bhigh0;
+    }
+}
+
+uint64_t SearchMaster::seedAtPos(uint64_t p, uint64_t *idx) const
+{
+    const uint64_t len = slist.size();
+    uint64_t i = 0, s = p;
+    if (searchtype == SEARCH_LIST || (searchtype == SEARCH_48ONLY && len))
+    {
+        i = p;
+        s = p < len ? slist[p] : 0;
+    }
+    else if (searchtype == SEARCH_INC && len)
+    {
+        i = p % len;
+        s = ((p / len) << 48) | slist[i];
+    }
+    else if (searchtype == SEARCH_BLOCKS && len)
+    {
+        i = p >> 16;
+        s = i < len ? ((p & 0xffff) << 48) | slist[i] : 0;
+    }
+    if (idx)
+        *idx = i;
+    return s;
+}
+
+int SearchMaster::posOfSeed(uint64_t s, uint64_t *p) const
+{
+    const uint64_t len = slist.size();
+    uint64_t q = 0;
+    if (searchtype == SEARCH_LIST || (searchtype == SEARCH_48ONLY && len))
+    {   // the entry itself, else the start of the list
+        for (q = 0; q < len; q++)
+            if (slist[q] == s)
+                break;
+        if (q == len)
+            return POS_BEFORE;
+    }
+    else if (searchtype == SEARCH_48ONLY)
+    {
+        if (s > MASK48)
+            return POS_AFTER;
+        q = s;
+    }
+    else if (searchtype == SEARCH_INC && len)
+    {   // the first entry at or after the seed
+        if (s < smin)
+            return POS_BEFORE;
+        uint64_t high = s >> 48;
+        uint64_t i = std::lower_bound(slist.begin(), slist.end(), s & MASK48) - slist.begin();
+        if (i == len)
+        {
+            i = 0;
+            high++;
+        }
+        q = high * len + i;
+        if (q >= pmax)
+            return POS_AFTER;
+        if (q < pmin)
+            return POS_BEFORE;
+    }
+    else if (searchtype == SEARCH_INC)
+    {
+        if (s < smin)
+            return POS_BEFORE;
+        if (s > smax)
+            return POS_AFTER;
+        q = s;
+    }
+    else if (searchtype == SEARCH_BLOCKS && len)
+    {
+        uint64_t i = std::lower_bound(slist.begin(), slist.end(), s & MASK48) - slist.begin();
+        if (i == len)
+            return POS_AFTER;
+        q = (i << 16) | (slist[i] == (s & MASK48) ? s >> 48 : 0);
+    }
+    *p = q;
+    return POS_IN;
+}
+
+uint64_t SearchMaster::lastSeedOfRun() const
+{
+    if (!linear)
+        return ((uint64_t)0xffff << 48) | ((blow0 - 1) & MASK48);
+    uint64_t last = porigin == pmin ? pmax - 1 : porigin - 1;
+    return seedAtPos(last, nullptr);
 }
 
 // The area of a condition as in testCondAt() at the origin, in quart
@@ -836,6 +978,7 @@ void SearchMaster::startSearch()
     stopSearch();
     stop = false;
     preSearch();
+    startSeed = seed;
 
     // The GPU works on large items, so a search needs a few of them for
     // every worker; shorter searches are fast on the CPU anyway.
@@ -1093,89 +1236,40 @@ bool SearchMaster::requestItem(SearchWorker *item)
     checked += item->scnt;
     item->itemdone.store(0, std::memory_order_relaxed);
 
-    item->prog      = prog;
-    item->idx       = idx;
-    item->sstart    = seed;
-    item->scnt      = itemsize;
-    item->seed.store(seed, std::memory_order_release);
-
-    prog += itemsize;
-
-    if (searchtype == SEARCH_LIST)
-    {
-        if (idx + itemsize > scnt)
-            item->scnt = scnt - idx;
-        idx += itemsize;
-        if (idx >= scnt)
-            isdone = true;
-    }
-
-    if (searchtype == SEARCH_48ONLY)
-    {
-        if (!slist.empty())
-        {
-            if (idx + itemsize > scnt)
-                item->scnt = scnt - idx;
-            idx += itemsize;
-            if (idx >= scnt)
-                isdone = true;
-        }
-        else
-        {
-            seed += itemsize;
-            if (seed > MASK48)
-                isdone = true;
-        }
-    }
-
-    if (searchtype == SEARCH_INC)
-    {
-        const bool fullRange = slist.empty() && smin == 0 && smax == UINT64_MAX;
-        if (!fullRange && item->prog < scnt && scnt - item->prog < uint64_t(itemsize))
-        {
-            item->scnt = int(scnt - item->prog);
-            prog = scnt;
-        }
-        if (!slist.empty())
-        {
-            uint64_t high = (seed >> 48) & 0xffff;
-            idx += itemsize;
-            high += idx / slist.size();
-            idx %= slist.size();
-            seed = (high << 48) | slist[idx];
-            if (high > (smax >> 48))
-                isdone = true;
-        }
-        else
-        {
-            // seed += itemsize; with overflow detection
-            uint64_t s = seed + itemsize;
-            if (s < seed)
-                isdone = true; // overflow
-            seed = s;
-        }
-        if (seed > smax)
-            isdone = true;
-    }
-
+    // an item of consecutive positions: up to the end of the run, the end of
+    // the space and (block items) the end of the upper bits of one entry
+    uint64_t cnt = (uint64_t) itemsize;
+    uint64_t left = pcnt - prog;    // 0: all 2^64 seeds are left
+    if (left != 0 && left < cnt)
+        cnt = left;
+    uint64_t phys = pmax - ppos;    // 0: the full 2^64 range from 0
+    if (phys != 0 && phys < cnt)
+        cnt = phys;
     if (searchtype == SEARCH_BLOCKS)
     {
-        if (!slist.empty())
-        {
-            uint64_t high = (seed >> 48) & 0xffff;
-            high += itemsize;
-            if (high >= 0x10000)
-            {
-                high = 0;
-                idx++;
-            }
-            if (idx >= slist.size())
-                isdone = true;
-            else
-                seed = (high << 48) | slist[idx];
-        }
+        uint64_t highs = 0x10000 - (ppos & 0xffff);
+        if (highs < cnt)
+            cnt = highs;
     }
 
+    item->prog      = prog;
+    item->sstart    = seedAtPos(ppos, &item->idx);
+    item->scnt      = (int) cnt;
+    item->seed.store(item->sstart, std::memory_order_release);
+
+    ppos += cnt;
+    if (ppos == pmax)
+        ppos = pmin;
+    prog += cnt;
+    if (prog == pcnt)
+    {
+        isdone = true;
+        seed = lastSeedOfRun();
+    }
+    else
+    {
+        seed = seedAtPos(ppos, &idx);
+    }
     return true;
 }
 
@@ -1188,7 +1282,10 @@ bool SearchMaster::requestBlockItem(SearchWorker *item)
     if (item->itemkind == SearchWorker::ITEM_SCAN48)
     {
         for (uint64_t low : item->found)
-            bcand.emplace(low, low == bfirst ? bhigh0 : 0);
+        {
+            uint64_t rot = (low - blow0) & MASK48;
+            bcand.emplace(rot, rot == bfirst ? bhigh0 : 0);
+        }
         item->found.clear();
         binflight--;
         // aim for scan items of a few milliseconds
@@ -1201,7 +1298,8 @@ bool SearchMaster::requestBlockItem(SearchWorker *item)
     if (!bcand.empty())
     {   // upper 16-bit items of the lowest candidate
         auto it = bcand.begin();
-        uint64_t low = it->first;
+        uint64_t rot = it->first;
+        uint64_t low = (rot + blow0) & MASK48;
         uint32_t high = it->second;
         int cnt = itemsize;
         if (high + cnt > 0x10000)
@@ -1209,7 +1307,7 @@ bool SearchMaster::requestBlockItem(SearchWorker *item)
         item->itemkind  = SearchWorker::ITEM_SEEDS;
         item->sstart    = ((uint64_t)high << 48) | low;
         item->seed.store(item->sstart, std::memory_order_release);
-        item->prog      = (low << 16) | high;
+        item->prog      = (rot << 16) | high;
         item->scnt      = cnt;
         high += cnt;
         if (high >= 0x10000)
@@ -1218,14 +1316,18 @@ bool SearchMaster::requestBlockItem(SearchWorker *item)
             it->second = high;
     }
     else if (bscan <= MASK48)
-    {   // a range of lower 48-bit seeds to scan
+    {   // a range of lower 48-bit seeds to scan, which ends at the end of
+        // the run and at the end of the 48-bit space (where it wraps)
+        uint64_t low = (bscan + blow0) & MASK48;
         uint64_t cnt = bscansize;
         if (cnt > MASK48 - bscan + 1)
             cnt = MASK48 - bscan + 1;
+        if (cnt > MASK48 - low + 1)
+            cnt = MASK48 - low + 1;
         uint32_t high = bscan == bfirst ? bhigh0 : 0;
         item->itemkind  = SearchWorker::ITEM_SCAN48;
-        item->sstart    = bscan;
-        item->seed.store(((uint64_t)high << 48) | bscan, std::memory_order_release);
+        item->sstart    = low;
+        item->seed.store(((uint64_t)high << 48) | low, std::memory_order_release);
         item->prog      = (bscan << 16) | high;
         item->scnt      = (int) cnt;
         item->found.clear();
@@ -1241,6 +1343,7 @@ bool SearchMaster::requestBlockItem(SearchWorker *item)
     else
     {
         isdone = true;
+        seed = lastSeedOfRun();
     }
 
     updateBlockProgress();
@@ -1256,7 +1359,7 @@ void SearchMaster::updateBlockProgress()
     {
         uint32_t high = bscan == bfirst ? bhigh0 : 0;
         p = (bscan << 16) | high;
-        s = ((uint64_t)high << 48) | bscan;
+        s = ((uint64_t)high << 48) | ((bscan + blow0) & MASK48);
     }
     if (!bcand.empty())
     {
@@ -1265,7 +1368,7 @@ void SearchMaster::updateBlockProgress()
         if (pc < p)
         {
             p = pc;
-            s = ((uint64_t)it->second << 48) | it->first;
+            s = ((uint64_t)it->second << 48) | ((it->first + blow0) & MASK48);
         }
     }
     if (p != ~(uint64_t)0)
@@ -1275,9 +1378,9 @@ void SearchMaster::updateBlockProgress()
     }
 }
 
-void SearchMaster::onWorkerResults(QVector<uint64_t> seeds)
+void SearchMaster::onWorkerResults(QVector<uint64_t> seeds, QVector<double> values)
 {
-    emit searchResults(seeds);
+    emit searchResults(seeds, values);
     resultSlots.release();
 }
 
@@ -1349,6 +1452,19 @@ bool SearchWorker::getNextItem()
 
 void SearchWorker::report(uint64_t s)
 {
+    if (master->stoponres && master->knownResults.contains(s))
+        return; // (see SearchMaster::knownResults)
+    // the values of the result columns: the tree once more, for hits only
+    // (before a stop on the first result, which would cut the pass short)
+    const size_t ncols = master->valuecols.size();
+    const qsizetype at = valbuf.size();
+    if (ncols)
+    {
+        valbuf.resize(at + ncols);
+        if (master->dpsearch || !testTreeValues({0, 0}, &env, master->valuecols, valbuf.data() + at))
+            for (size_t i = 0; i < ncols; i++)
+                valbuf[at + i] = NAN;
+    }
     if (!master->stoponres)
     {
         resbuf.push_back(s);
@@ -1361,14 +1477,17 @@ void SearchWorker::report(uint64_t s)
     {   // the stop can arrive right after the slot was acquired
         if (acquired)
             master->resultSlots.release();
+        valbuf.resize(at);
         return;
     }
     if (master->stop.exchange(true))
     {
         master->resultSlots.release();
+        valbuf.resize(at);
         return;
     }
-    emit results(QVector<uint64_t>{ s });
+    emit results(QVector<uint64_t>{ s }, valbuf.mid(at));
+    valbuf.clear();
 }
 
 bool SearchWorker::flushResults()
@@ -1382,10 +1501,12 @@ bool SearchWorker::flushResults()
         if (acquired)
             master->resultSlots.release();
         resbuf.clear();
+        valbuf.clear();
         return false;
     }
-    emit results(resbuf);
+    emit results(resbuf, valbuf);
     resbuf.clear();
+    valbuf.clear();
     return true;
 }
 
@@ -1599,6 +1720,7 @@ void SearchWorker::run()
     BusyActivity busy; // not to be throttled while out of view
     Pos origin = {0,0};
     resbuf.clear();
+    valbuf.clear();
     if (master->dpsearch)
     {
         runDatapack();

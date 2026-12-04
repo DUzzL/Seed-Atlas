@@ -180,6 +180,26 @@ ConditionDialog::ConditionDialog(FormConditions *parent, MapView *mapview, Confi
     ui->spinBox->setMaximumWidth(fontMetrics().horizontalAdvance("99 (none allowed)") + 60);
     ui->spinBox->setMinimumWidth(fontMetrics().horizontalAdvance("99 (none allowed)") + 60);
 
+    // the value this condition adds as a column to the search results
+    labelValue = new QLabel(tr("Result column:"), ui->groupBoxPosition);
+    comboValue = new StyledComboBox(ui->groupBoxPosition);
+    comboValue->setObjectName("comboValue");
+    const QString valueTip = tr("A column of the search results with a value of this condition "
+        "for each seed, to sort them by (click the column header). Count: how many are in the "
+        "area. Nearest: the distance in blocks from the position the area is measured from to "
+        "the nearest one. Coverage: the share of the area in the included biomes (larger areas "
+        "are estimated from a grid of 1024 points). Automatic: "
+        "the count when the condition asks for two or more, else no column. The values are "
+        "worked out for the matching seeds only and do not slow down the search for the "
+        "others.");
+    labelValue->setToolTip(valueTip);
+    comboValue->setToolTip(valueTip);
+    ui->gridLayout->addWidget(labelValue, 8, 0);
+    ui->gridLayout->addWidget(comboValue, 8, 1, Qt::AlignLeft);
+    connect(comboValue, QOverload<int>::of(&QComboBox::activated), this, [this](int) {
+        valueChoice = comboValue->currentData().toInt();
+    });
+
     // details below the area; without details the area takes the space
     detailsSpacer = new QSpacerItem(0, 0, QSizePolicy::Minimum, QSizePolicy::Expanding);
     ui->gridLayout_7->addItem(detailsSpacer, 5, 0, 1, 2);
@@ -482,6 +502,7 @@ ConditionDialog::ConditionDialog(FormConditions *parent, MapView *mapview, Confi
         ui->lineMax->setText(vmax);
         ui->checkInvertRange->setChecked(cond.flags & Condition::FLG_INVERT);
 
+        valueChoice = cond.valueChoice();
         updateMode();
 
         ui->spinBox->setValue(cond.count);
@@ -607,6 +628,12 @@ ConditionDialog::ConditionDialog(FormConditions *parent, MapView *mapview, Confi
             connect(lr, &LabeledRange::onRangeChange, t, qOverload<>(&QTimer::start));
     }
     updateSummary();
+    if (initcond)
+    {
+        hasBaseline = true;
+        original = *initcond;
+        baseline = currentCondition();
+    }
 
     // a new condition starts with the type list, an edited one with its settings
     setPickerOpen(filterType == F_SELECT);
@@ -802,6 +829,7 @@ void ConditionDialog::updateMode()
         || ui->checkSkipRef->isChecked()));
     ui->labelY->setVisible(ft.hasy);
     ui->comboY1->setVisible(ft.hasy);
+    updateValueChoices();
 
     if (filterindex == F_TEMPS)
     {
@@ -981,6 +1009,33 @@ void ConditionDialog::setPickerOpen(bool open)
     fitHeight();
 }
 
+void ConditionDialog::updateValueChoices()
+{
+    if (!comboValue)
+        return;
+    // what the type can give at all (a count of one or more, included biomes)
+    Condition probe;
+    memset(&probe, 0, sizeof(probe));
+    probe.type = filterType;
+    probe.count = 2;
+    probe.biomeToFind = 1;
+    const int kinds = conditionValueKinds(probe);
+    const QSignalBlocker blocker(comboValue);
+    comboValue->clear();
+    comboValue->addItem(tr("Automatic"), VALUE_AUTO);
+    comboValue->addItem(tr("None"), VALUE_NONE);
+    if (kinds & (1 << VALUE_COUNT))
+        comboValue->addItem(tr("Count"), VALUE_COUNT);
+    if (kinds & (1 << VALUE_DISTANCE))
+        comboValue->addItem(tr("Nearest (distance)"), VALUE_DISTANCE);
+    if (kinds & (1 << VALUE_COVERAGE))
+        comboValue->addItem(tr("Coverage (%)"), VALUE_COVERAGE);
+    int i = comboValue->findData(valueChoice);
+    comboValue->setCurrentIndex(i >= 0 ? i : 0);
+    labelValue->setVisible(kinds != 0);
+    comboValue->setVisible(kinds != 0);
+}
+
 Condition ConditionDialog::currentCondition()
 {
     Condition c = cond;
@@ -1126,6 +1181,8 @@ Condition ConditionDialog::currentCondition()
     }
 
     getClimateLimits(c.limok, c.limex);
+    c.setValueChoice(comboValue && !comboValue->isHidden() ? comboValue->currentData().toInt()
+        : valueChoice);
 
     // a label from the quick filter row names the original choice
     if (c.type != cond.type || c.biomeToFind != cond.biomeToFind ||
@@ -1460,7 +1517,8 @@ bool ConditionDialog::warnIfBad(Condition cond)
                     (1ULL << (dripstone_caves-128)) |
                     (1ULL << (lush_caves-128)) |
                     (1ULL << (deep_dark-128)) |
-                    (1ULL << (sulfur_caves-128));
+                    (1ULL << (sulfur_caves-128)) |
+                    (1ULL << (ice_caves-128));
             if ((m & underground) && cond.y > 246)
             {
                 int button = warn(this, tr("Bad Surface Height"),
@@ -1534,6 +1592,20 @@ void ConditionDialog::onAccept()
     Condition c = currentCondition();
     if (!warnIfBad(c))
         return;
+    if (hasBaseline)
+    {   // only the result column changed: the condition as it came in with
+        // the new column, so that the Seed Finder keeps its results (it
+        // drops them for any other difference)
+        Condition a = c, b = baseline;
+        a.setValueChoice(VALUE_AUTO);
+        b.setValueChoice(VALUE_AUTO);
+        if (c.valueChoice() != baseline.valueChoice() && a.toHex() == b.toHex())
+        {
+            const int choice = c.valueChoice();
+            c = original;
+            c.setValueChoice(choice);
+        }
+    }
     cond = c;
     emit setCond(item, cond, 1);
     item = 0;

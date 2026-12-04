@@ -19,10 +19,51 @@
 #include <QFileDialog>
 #include <QFontMetrics>
 #include <QMenu>
+#include <QSettings>
+#include <QThread>
 
+
+static QString valueText(int kind, double v)
+{
+    if (std::isnan(v))
+        return QString();
+    if (kind == VALUE_COVERAGE)
+        return QString::number(v, 'f', 1);
+    return QString::number((qint64) v);
+}
 
 QVariant SeedTableModel::data(const QModelIndex& index, int role) const
 {
+    const int vc = index.column() - COL_MAX;
+    if (vc >= 0)
+    {   // a value column
+        const Seed& s = seeds[index.row()];
+        if (role == Qt::DisplayRole)
+        {
+            if (s.valstate == VAL_PENDING)
+                return QString::fromUtf8("…");
+            if (s.valstate == VAL_NOMATCH)
+                return QString::fromUtf8("—");
+            return valueText(cols[vc].kind, value(index.row(), vc));
+        }
+        if (role == Qt::UserRole)
+            return value(index.row(), vc);
+        if (role == Qt::ToolTipRole)
+        {
+            if (s.valstate == VAL_PENDING)
+                return tr("Being worked out");
+            if (s.valstate == VAL_NOMATCH)
+                return tr("This seed does not meet the conditions (it was added without a "
+                    "search), so it has no values.");
+            if (std::isnan(value(index.row(), vc)))
+                return tr("No value: the seed met the conditions without this one (another "
+                    "branch of an OR, or a condition under a NOT).");
+            return QVariant();
+        }
+        if (role == Qt::TextAlignmentRole)
+            return QVariant::fromValue((int)Qt::AlignRight | Qt::AlignVCenter);
+        return QVariant();
+    }
     if (role == Qt::DisplayRole)
     {
         if (index.column() == COL_SEED)
@@ -55,6 +96,15 @@ QVariant SeedTableModel::headerData(int section, Qt::Orientation orientation, in
         return QVariant();
     if (role == Qt::InitialSortOrderRole)
         return QVariant::fromValue(Qt::DescendingOrder);
+    const int vc = section - COL_MAX;
+    if (orientation == Qt::Horizontal && vc >= 0 && vc < (int)cols.size())
+    {
+        if (role == Qt::DisplayRole)
+            return valueColumnTitle(cols[vc]);
+        if (role == Qt::ToolTipRole)
+            return vc < coltips.size() ? coltips[vc] : QString();
+        return QVariant();
+    }
     if (role == Qt::DisplayRole && orientation == Qt::Horizontal)
     {
         if (section == COL_SEED)
@@ -80,12 +130,13 @@ QVariant SeedTableModel::headerData(int section, Qt::Orientation orientation, in
     return QVariant();
 }
 
-int SeedTableModel::insertSeeds(QVector<uint64_t> newseeds)
+int SeedTableModel::insertSeeds(const std::vector<SeedHit>& hits, int state)
 {
     int row = seeds.size();
-    beginInsertRows(QModelIndex(), row, row + newseeds.size()-1);
-    for (uint64_t seed : std::as_const(newseeds))
+    beginInsertRows(QModelIndex(), row, row + (int)hits.size() - 1);
+    for (const SeedHit& hit : hits)
     {
+        const uint64_t seed = hit.seed;
         Seed s;
         s.seed = seed;
         s.varSeed = QVariant::fromValue(seed);
@@ -94,6 +145,11 @@ int SeedTableModel::insertSeeds(QVector<uint64_t> newseeds)
         s.txtSeed = QVariant::fromValue(QString::asprintf("%" PRId64, seed));
         s.txtTop16 = QVariant::fromValue(QString::asprintf("%04llx", (quint64)(seed>>48) & 0xFFFF));
         s.txtHex48 = QVariant::fromValue(QString::asprintf("%012llx", (quint64)(seed & MASK48)));
+        s.values = hit.values;
+        s.valstate = cols.empty() ? VAL_KNOWN : state;
+        if (s.valstate == VAL_KNOWN && s.values.size() != (qsizetype)cols.size())
+            s.values = QVector<double>((qsizetype)cols.size(), NAN);
+        rowOf.insert(seed, seeds.size());
         seeds.append(s);
     }
     endInsertRows();
@@ -104,17 +160,76 @@ void SeedTableModel::removeRow(int row)
 {
     beginRemoveRows(QModelIndex(), row, row);
     seeds.removeAt(row);
+    rowOf.clear();
+    for (int i = 0; i < seeds.size(); i++)
+        rowOf.insert(seeds[i].seed, i);
     endRemoveRows();
 }
 
 void SeedTableModel::reset()
 {
+    rowOf.clear();
     if (seeds.empty())
         return;
     beginRemoveRows(QModelIndex(), 0, seeds.size() - 1);
     seeds.clear();
     endRemoveRows();
 }
+
+void SeedTableModel::setColumns(const std::vector<ValueColumn>& newcols, const QStringList& tips)
+{
+    beginResetModel();
+    cols = newcols;
+    coltips = tips;
+    for (Seed& s : seeds)
+    {
+        s.values.clear();
+        s.valstate = cols.empty() ? VAL_KNOWN : VAL_PENDING;
+    }
+    endResetModel();
+}
+
+void SeedTableModel::setValues(uint64_t seed, const double *values, bool match)
+{
+    auto it = rowOf.constFind(seed);
+    if (it == rowOf.constEnd())
+        return;
+    const int row = it.value();
+    Seed& s = seeds[row];
+    s.values = QVector<double>((qsizetype)cols.size(), NAN);
+    if (match)
+        for (size_t i = 0; i < cols.size(); i++)
+            s.values[i] = values[i];
+    s.valstate = match ? VAL_KNOWN : VAL_NOMATCH;
+    if (!cols.empty())
+        emit dataChanged(index(row, COL_MAX), index(row, COL_MAX + (int)cols.size() - 1));
+}
+
+// The values of listed seeds that have none yet, worked out by a few
+// threads; the results come back to FormSearchControl::onValues().
+struct FormSearchControl::ValueWork
+{
+    uint64_t gen = 0;       // tells the results of this work from older ones
+    std::atomic_bool stop{false};
+    std::atomic<size_t> next{0};
+    std::atomic<size_t> done{0};
+    std::vector<uint64_t> seeds;
+    ConditionTree tree;
+    int mc = 0;
+    uint32_t genflags = 0;
+    std::vector<ValueColumn> cols;
+    std::vector<QThread*> threads;
+
+    ~ValueWork()
+    {
+        stop = true;
+        for (QThread *t : threads)
+        {
+            t->wait();
+            delete t;
+        }
+    }
+};
 
 FormSearchControl::FormSearchControl(MainWindow *parent)
     : QWidget(parent)
@@ -177,6 +292,47 @@ FormSearchControl::FormSearchControl(MainWindow *parent)
     checkAdvanced->setToolTip(tr("Show the expert options: search type, start seed, "
         "structure seed generator and result columns, and the Locations sampling pattern"));
     ui->layoutOptions->insertWidget(0, checkAdvanced);
+
+    checkRandom = new QCheckBox(tr("Random start"), this);
+    checkRandom->setObjectName("checkRandomStart");
+    checkRandom->setToolTip(tr("A new search starts at a random seed and goes through all seeds "
+        "of the search from there (past the last one it continues with the first), so separate "
+        "searches find different seeds first and none is left out. A stopped search continues "
+        "where it stopped. Off: a new search starts at the first seed, so the same search "
+        "always finds the same seeds first. (Not for seeds from a file, and not when a seed "
+        "to continue from is set under the advanced options.)"));
+    {
+        QSettings settings(appSettingsId(), appSettingsId());
+        checkRandom->setChecked(settings.value("search/randomStart", true).toBool());
+    }
+    connect(checkRandom, &QCheckBox::toggled, this, [](bool on) {
+        QSettings settings(appSettingsId(), appSettingsId());
+        settings.setValue("search/randomStart", on);
+    });
+    ui->layoutOptions->insertWidget(ui->layoutOptions->indexOf(ui->checkStop), checkRandom);
+
+    QLabel *labelCenter = new QLabel(tr("Center:"), this);
+    comboCenter = new StyledComboBox(this);
+    comboCenter->setObjectName("comboCenter");
+    comboCenter->addItem(tr("0, 0"), false);
+    comboCenter->addItem(tr("Spawn"), true);
+    const QString centerTip = tr("<html><body><p>Where the conditions measured from the world "
+        "origin (0, 0) are measured from. <b>Spawn</b>: from the world spawn of each seed, as "
+        "if they referred to a spawn condition. This is much slower: the spawn is worked out "
+        "for every seed, and the quick structure seed checks cannot rule out seeds before.</p>"
+        "<p>Nether and End conditions use the same coordinates as the spawn (not divided by "
+        "8); put a \"Coordinate factor x/8\" condition in between for the Nether. A spawn "
+        "condition measured from the origin is always met around the spawn. Only for \"All "
+        "seeds in order\" and \"Seeds from a file\", without the seed generator. The spawn "
+        "is Seed Atlas' estimate: against real 26.3 and 26.4 servers it matched for 17 of 20 "
+        "seeds and was at most 24 blocks off, so confirm a seed in the game.</p></body></html>");
+    labelCenter->setToolTip(centerTip);
+    comboCenter->setToolTip(centerTip);
+    comboCenter->setProperty("tip", centerTip);
+    ui->layoutOptions->insertWidget(ui->layoutOptions->indexOf(checkRandom), labelCenter);
+    ui->layoutOptions->insertWidget(ui->layoutOptions->indexOf(checkRandom), comboCenter);
+    connect(comboCenter, QOverload<int>::of(&QComboBox::activated), this,
+        &FormSearchControl::onCenterChanged);
     ui->labelProgress->setMinimumWidth(0);
     setEmptyHint(ui->results, tr("No matching seeds yet. Add conditions, then start the search."));
     connect(checkAdvanced, &QCheckBox::toggled, this, &FormSearchControl::advancedChanged);
@@ -201,6 +357,10 @@ FormSearchControl::FormSearchControl(MainWindow *parent)
     connect(&sthread, &SearchMaster::searchFinish, this, &FormSearchControl::searchFinish, Qt::QueuedConnection);
 
     connect(&stimer, &QTimer::timeout, this, QOverload<>::of(&FormSearchControl::progressTimeout));
+    valueTimer.setSingleShot(true);
+    connect(&valueTimer, &QTimer::timeout, this, &FormSearchControl::startValueWork);
+    sortTimer.setSingleShot(true);
+    connect(&sortTimer, &QTimer::timeout, this, &FormSearchControl::sortAgain);
 
     connect(ui->results->selectionModel(), &QItemSelectionModel::selectionChanged,
         this, &FormSearchControl::onSeedSelectionChanged);
@@ -214,6 +374,7 @@ FormSearchControl::FormSearchControl(MainWindow *parent)
 FormSearchControl::~FormSearchControl()
 {
     stimer.stop();
+    stopValueWork();
     sthread.stopSearch();
     delete ui;
 }
@@ -249,7 +410,283 @@ SearchConfig FormSearchControl::getSearchConfig()
     s.stoponres = ui->checkStop->isChecked();
     s.smin = smin;
     s.smax = smax;
+    applyRunOrigin(s);
+    s.spawnCenter = spawnCenter();
     return s;
+}
+
+// What the positions of a run refer to: the search type, the range, the seed
+// list and the seed generator (its 48-bit lists).
+QString FormSearchControl::searchSpace()
+{
+    const int type = ui->comboSearchType->currentData().toInt();
+    QString space = QString("%1 %2 %3 %4").arg(type).arg(smin).arg(smax).arg(slist64path);
+    if (type != SEARCH_LIST)
+    {
+        Gen48Config gen48 = parent->formGen48->getConfig(false);
+        QTextStream stream(&space);
+        stream << "\n";
+        gen48.write(stream);
+    }
+    return space;
+}
+
+// a position the run itself sets (start, progress, end): its origin stays
+void FormSearchControl::setRunPosition(uint64_t seed)
+{
+    runPos = seed;
+    ui->lineStart->setText(QString::asprintf("%" PRId64, (int64_t)seed));
+}
+
+// The one place where the origin of a run goes to a search or a session: it
+// holds only with the search space and the position of its run. In another
+// space (range, seed list, generator) a new run starts from the beginning; at
+// another position (a start seed typed in) the search goes on from there
+// without an origin, as a run without one does.
+void FormSearchControl::applyRunOrigin(SearchConfig& sc)
+{
+    sc.hasOrigin = false;
+    sc.origin = 0;
+    if (!runHasOrigin)
+        return;
+    if (searchSpace() != runSpace)
+        sc.startseed = 0;
+    else if (sc.startseed == runPos)
+    {
+        sc.hasOrigin = true;
+        sc.origin = runOrigin;
+    }
+}
+
+bool FormSearchControl::spawnCenter() const
+{
+    // (kept while a datapack world is shown, whose searches ignore it)
+    return comboCenter->currentData().toBool();
+}
+
+void FormSearchControl::setDatapackMode(bool on)
+{
+    if (comboCenter->isEnabled() == !on)
+        return;
+    comboCenter->setEnabled(!on);
+    comboCenter->setToolTip(on ? tr("Datapack worlds have no spawn in Seed Atlas: their "
+        "searches are centered on 0, 0.") : comboCenter->property("tip").toString());
+}
+
+void FormSearchControl::onCenterChanged()
+{
+    // the results and the position belong to the other center
+    if (hasResultsOrProgress() || searchRunning)
+        invalidateResults();
+    else
+        searchProgressReset();
+    emit centerChanged(spawnCenter());
+}
+
+void FormSearchControl::setRandomStart(bool on)
+{
+    // (for tests: not stored in the settings)
+    const QSignalBlocker blocker(checkRandom);
+    checkRandom->setChecked(on);
+}
+
+// Two condition lists that differ in the result column of a condition and
+// in nothing else. (A change signal without any difference discards the
+// results as before: it can stand for what the conditions do not show, such
+// as an edited script.)
+static bool onlyValuesDiffer(const std::vector<Condition>& a, const std::vector<Condition>& b)
+{
+    if (a.size() != b.size())
+        return false;
+    bool differ = false;
+    for (size_t i = 0; i < a.size(); i++)
+    {
+        Condition x = a[i], y = b[i];
+        differ |= x.valueChoice() != y.valueChoice();
+        x.setValueChoice(VALUE_AUTO);
+        y.setValueChoice(VALUE_AUTO);
+        if (x.toHex() != y.toHex())
+            return false;
+    }
+    return differ;
+}
+
+void FormSearchControl::conditionsChanged(const std::vector<Condition>& cv)
+{
+    if (!searchRunning && !knownConds.empty() && onlyValuesDiffer(knownConds, cv))
+    {   // only the result columns: keep the results and the progress
+        knownConds = cv;
+        if (!parent->datapackMode())
+            applyValueColumns(cv);
+        return;
+    }
+    knownConds = cv;
+    invalidateResults();
+}
+
+void FormSearchControl::applyValueColumns(const std::vector<Condition>& cv)
+{
+    std::vector<ValueColumn> cols = conditionValueColumns(cv);
+    bool same = cols.size() == model->cols.size();
+    for (size_t i = 0; same && i < cols.size(); i++)
+        same = cols[i].id == model->cols[i].id && cols[i].kind == model->cols[i].kind;
+    if (same)
+        return;
+    stopValueWork();
+    const bool wasValueSort = proxy->column >= SeedTableModel::COL_MAX;
+    QStringList tips;
+    for (const ValueColumn& col : cols)
+    {
+        QString what;
+        for (const Condition& c : cv)
+            if (c.save == col.id)
+                what = c.summary(false).simplified();
+        tips.append(tr("%1 of condition %2. Click to sort the seeds by it (best first).")
+            .arg(valueKindName(col.kind)).arg(what));
+    }
+    model->setColumns(cols, tips);
+    const bool advancedCols = advanced;
+    ui->results->setColumnHidden(1, !advancedCols);
+    ui->results->setColumnHidden(2, !advancedCols);
+    if (!cols.empty())
+    {   // sorted by the first value, best first
+        ui->results->horizontalHeader()->setSortIndicatorShown(true);
+        ui->results->sortByColumn(SeedTableModel::COL_MAX, Qt::DescendingOrder);
+        if (!model->seeds.empty())
+            valueTimer.start(0);
+    }
+    else if (wasValueSort)
+    {   // back to the order found
+        // (an invalid column sorts the rows by their order in the model:
+        // ascending is the order found, descending would reverse it)
+        ui->results->horizontalHeader()->setSortIndicatorShown(false);
+        ui->results->horizontalHeader()->setSortIndicator(-1, Qt::AscendingOrder);
+        proxy->sort(-1, Qt::AscendingOrder);
+    }
+}
+
+bool FormSearchControl::valuesPending() const
+{
+    if (valueWork && valueWork->done.load() < valueWork->seeds.size())
+        return true;
+    if (model->cols.empty())
+        return false;
+    for (const SeedTableModel::Seed& s : model->seeds)
+        if (s.valstate == SeedTableModel::VAL_PENDING)
+            return true;
+    return valueTimer.isActive();
+}
+
+void FormSearchControl::stopValueWork()
+{
+    valueTimer.stop();
+    valueWork.reset(); // (stops and waits for its threads)
+}
+
+void FormSearchControl::startValueWork()
+{
+    if (model->cols.empty() || parent->datapackMode())
+        return;
+    std::vector<uint64_t> seeds;
+    for (const SeedTableModel::Seed& s : std::as_const(model->seeds))
+        if (s.valstate == SeedTableModel::VAL_PENDING)
+            seeds.push_back(s.seed);
+    if (seeds.empty())
+        return;
+    stopValueWork();
+    WorldInfo wi;
+    parent->getSeed(&wi, false);
+    std::shared_ptr<ValueWork> work = std::make_shared<ValueWork>();
+    static uint64_t generation = 0;
+    work->gen = ++generation;
+    work->seeds = seeds;
+    work->mc = wi.mc;
+    work->genflags = wi.genFlags();
+    work->cols = model->cols;
+    const SearchConfig sc = getSearchConfig();
+    if (!searchConditionTree(knownConds, wi.mc, sc.spawnCenter, work->tree).isEmpty())
+    {   // the conditions cannot be searched: no values
+        for (uint64_t s : seeds)
+            model->setValues(s, nullptr, false);
+        return;
+    }
+    valueWork = work;
+    const int nthreads = std::max(1, std::min<int>(configuredThreadCount(), (int)(seeds.size() + 63) / 64));
+    ValueWork *w = work.get();
+    for (int t = 0; t < nthreads; t++)
+    {
+        const uint64_t gen = w->gen;
+        // (the threads see the work only through w: it waits for them when it
+        // goes, so they must not keep it alive)
+        QThread *thread = QThread::create([this, w, gen]() {
+            SearchThreadEnv env;
+            if (!env.init(w->mc, w->genflags, w->tree).isEmpty())
+                return;
+            env.stop = &w->stop;
+            const size_t ncols = w->cols.size();
+            std::vector<SeedHit> hits;
+            std::vector<char> match;
+            QElapsedTimer clock;
+            clock.start();
+            while (!w->stop)
+            {
+                size_t i = w->next.fetch_add(1);
+                if (i >= w->seeds.size())
+                    break;
+                SeedHit hit{ w->seeds[i], QVector<double>((qsizetype)ncols, NAN) };
+                env.setSeed(hit.seed);
+                bool ok = testTreeValues({0, 0}, &env, w->cols, hit.values.data());
+                if (w->stop)
+                    break;
+                hits.push_back(std::move(hit));
+                match.push_back(ok);
+                if (hits.size() >= 256 || clock.elapsed() > 100)
+                {
+                    QMetaObject::invokeMethod(this, [this, gen, hits, match]() {
+                        onValues(gen, hits, match);
+                    }, Qt::QueuedConnection);
+                    hits.clear();
+                    match.clear();
+                    clock.start();
+                }
+            }
+            if (!hits.empty() && !w->stop)
+                QMetaObject::invokeMethod(this, [this, gen, hits, match]() {
+                    onValues(gen, hits, match);
+                }, Qt::QueuedConnection);
+        });
+        thread->setObjectName("result values");
+        work->threads.push_back(thread);
+    }
+    for (QThread *t : work->threads)
+        t->start(QThread::LowPriority);
+    ui->labelStatus->setText(tr("Working out the values of %n seed(s)...", "", (int)seeds.size()));
+}
+
+void FormSearchControl::onValues(uint64_t gen, std::vector<SeedHit> hits,
+                                 std::vector<char> match)
+{
+    if (!valueWork || valueWork->gen != gen)
+        return; // (stopped)
+    ValueWork *work = valueWork.get();
+    for (size_t i = 0; i < hits.size(); i++)
+        model->setValues(hits[i].seed, hits[i].values.data(), match[i]);
+    const size_t done = work->done.fetch_add(hits.size()) + hits.size();
+    if (proxy->column >= SeedTableModel::COL_MAX && !sortTimer.isActive())
+        sortTimer.start(done >= work->seeds.size() ? 0 : 300);
+    if (done >= work->seeds.size())
+    {
+        if (!searchRunning)
+            ui->labelStatus->setText(tr("Values worked out for %n seed(s).", "", (int)work->seeds.size()));
+        // (the threads have ended or are about to; their work is released
+        // when the next work starts or the results go)
+    }
+}
+
+void FormSearchControl::sortAgain()
+{
+    if (proxy->column >= 0)
+        proxy->sort(proxy->column, proxy->order);
 }
 
 bool FormSearchControl::setSearchConfig(SearchConfig s, bool quiet)
@@ -268,6 +705,13 @@ bool FormSearchControl::setSearchConfig(SearchConfig s, bool quiet)
     ui->checkStop->setChecked(s.stoponres);
     smin = s.smin;
     smax = s.smax;
+    runHasOrigin = s.hasOrigin;
+    runOrigin = s.origin;
+    if (spawnCenter() != s.spawnCenter)
+    {
+        comboCenter->setCurrentIndex(s.spawnCenter ? 1 : 0);
+        emit centerChanged(s.spawnCenter);
+    }
 
 #if WASM
     (void) quiet;
@@ -277,6 +721,9 @@ bool FormSearchControl::setSearchConfig(SearchConfig s, bool quiet)
 #endif
 
     ui->lineStart->setText(QString::asprintf("%" PRId64, (int64_t)s.startseed));
+    // (the space of the session: its range, list and generator are set now)
+    runSpace = searchSpace();
+    runPos = s.startseed;
 
     return ok;
 }
@@ -438,12 +885,17 @@ void FormSearchControl::invalidateResults()
         sthread.stopSearch();
     }
     // the progress belongs to the discarded results, so start over as well
+    stopValueWork();
+    if (!searchRunning)
+        ui->labelStatus->clear(); // (it spoke of the results that are gone)
     model->reset();
     resultSeeds.clear();
     qbuf.clear();
     updateExportButton();
     searchProgressReset();
     ui->lineStart->setText("0");
+    runHasOrigin = false;
+    runOrigin = 0;
 }
 
 void FormSearchControl::on_buttonClear_clicked()
@@ -527,9 +979,27 @@ void FormSearchControl::on_buttonStart_clicked()
                 }
             }
         }
+        if (ok && session.sc.spawnCenter)
+        {   // a spawn condition at the origin measures the spawn from itself
+            for (const Condition& c : session.cv)
+            {
+                if (c.type != F_SPAWN || c.relative != 0 || (c.meta & Condition::DISABLED))
+                    continue;
+                int button = warn(this, tr("Spawn condition around the spawn"),
+                    tr("Condition [%1] (Spawn) is measured from the world origin, which is the "
+                       "spawn itself with the center set to \"Spawn\": it is always met.")
+                        .arg(c.save, 2, 10, QChar('0')),
+                    tr("Search anyway?"), QMessageBox::Yes | QMessageBox::Cancel);
+                if (button != QMessageBox::Yes)
+                    ok = false;
+                break;
+            }
+        }
         if (ok)
         {
-            session.gen48 = parent->formGen48->getConfig(true);
+            // (around the spawn the generator is not used: "Auto" stays, as in
+            // SearchMaster::set(), headless and MCP)
+            session.gen48 = parent->formGen48->getConfig(!session.sc.spawnCenter);
             // the search can either use a full list or a 48-bit list
             if (session.sc.searchtype == SEARCH_LIST)
                 session.slist = slist64;
@@ -542,8 +1012,16 @@ void FormSearchControl::on_buttonStart_clicked()
             // belong to this search, nor does the position to resume from
             // (also without results: the position would skip seeds of the other world)
             session.sc.startseed = prepareResultsFor(session.wi, session.sc.startseed);
+            chooseStart(session.sc);
 
             ok = sthread.set(parent, session);
+            if (ok)
+            {   // the result columns of these conditions (structure seeds
+                // are no whole seeds: no values)
+                knownConds = session.cv;
+                applyValueColumns(session.sc.searchtype == SEARCH_48ONLY
+                    ? std::vector<Condition>() : session.cv);
+            }
         }
 
         if (ok)
@@ -586,7 +1064,7 @@ ResultsWorld ResultsWorld::of(const WorldInfo& wi)
 
 bool FormSearchControl::hasResultsOrProgress()
 {
-    return !model->seeds.empty() || getSearchConfig().startseed != 0;
+    return !model->seeds.empty() || getSearchConfig().startseed != 0 || runHasOrigin;
 }
 
 uint64_t FormSearchControl::prepareResultsFor(const WorldInfo& world, uint64_t startseed)
@@ -601,6 +1079,16 @@ uint64_t FormSearchControl::prepareResultsFor(const WorldInfo& world, uint64_t s
     return startseed;
 }
 
+void FormSearchControl::chooseStart(SearchConfig& sc)
+{
+    // a new run (no position to continue from): random or from the start;
+    // the origin of a run that goes on stays (again: prepareResultsFor() may
+    // have ended the run)
+    applyRunOrigin(sc);
+    const bool fresh = sc.startseed == 0 && !sc.hasOrigin;
+    sc.randomStart = fresh && checkRandom->isChecked() && sc.searchtype != SEARCH_LIST;
+}
+
 void FormSearchControl::startDatapackSearch()
 {
     Session session;
@@ -608,6 +1096,7 @@ void FormSearchControl::startDatapackSearch()
     session.cv = parent->formCond->getConditions();
     session.dpcv = parent->formDpCond->getConditions();
     session.sc = getSearchConfig();
+    session.sc.spawnCenter = false; // (datapack worlds have no spawn here)
     session.gen48 = parent->formGen48->getConfig(false);
     session.datapack = true;
     if (session.wi.dp)
@@ -639,7 +1128,10 @@ void FormSearchControl::startDatapackSearch()
     {   // whole seeds only: the seed generator (48-bit lists) does not apply
         session.slist = session.sc.searchtype == SEARCH_LIST ? slist64 : std::vector<uint64_t>();
         session.sc.startseed = prepareResultsFor(session.wi, session.sc.startseed);
+        chooseStart(session.sc);
         ok = sthread.set(parent, session);
+        if (ok)
+            applyValueColumns(std::vector<Condition>()); // (no values for datapack conditions)
     }
     if (ok)
         beginSearch(session);
@@ -649,6 +1141,31 @@ void FormSearchControl::startDatapackSearch()
 
 void FormSearchControl::beginSearch(Session& session)
 {
+    ui->buttonStart->setText(tr("Abort search"));
+    searchLockUi(true);
+    nextupdate = 0;
+    updt = 20;
+    // a stop on results waits for a seed that is not in the list yet
+    sthread.knownResults = sthread.stoponres ? resultSeeds : QSet<uint64_t>();
+    // (the end of the run counts what it found, not what the list held)
+    resultsAtStart = model->seeds.size();
+    // (the workers report through queued signals, so nothing arrives before
+    // the result file below has its header)
+    sthread.startSearch();
+    elapsed.start();
+    stimer.start(250);
+    // the origin of the run: a new random one, or the one it continues
+    runHasOrigin = sthread.hasOrigin;
+    runOrigin = sthread.origin;
+    runSpace = searchSpace();
+    runPos = sthread.startSeed;
+    session.sc.hasOrigin = runHasOrigin;
+    session.sc.origin = runOrigin;
+    session.sc.startseed = sthread.startSeed;
+    if (session.sc.randomStart)
+        ui->labelStatus->setText(tr("New search from a random seed (%1).")
+            .arg(QString::asprintf("%" PRId64, (int64_t)sthread.startSeed)));
+
     // keep the results: a changed filter has already discarded them,
     // so the list only holds seeds found up to the resume position
     if (!resultfile.fileName().isEmpty())
@@ -664,14 +1181,7 @@ void FormSearchControl::beginSearch(Session& session)
             stream.flush();
         }
     }
-    ui->lineStart->setText(QString::asprintf("%" PRId64, (int64_t)session.sc.startseed));
-    ui->buttonStart->setText(tr("Abort search"));
-    searchLockUi(true);
-    nextupdate = 0;
-    updt = 20;
-    sthread.startSearch();
-    elapsed.start();
-    stimer.start(250);
+    setRunPosition(session.sc.startseed);
 }
 
 void FormSearchControl::on_buttonMore_clicked()
@@ -784,6 +1294,13 @@ void FormSearchControl::on_buttonSearchHelp_clicked()
 void FormSearchControl::on_comboSearchType_currentIndexChanged(int)
 {
     int type = ui->comboSearchType->currentData().toInt();
+    if (runHasOrigin && !searchRunning)
+    {   // the origin belongs to the space of the other type: a new run (the
+        // results stay; a session sets its own position after this)
+        runHasOrigin = false;
+        runOrigin = 0;
+        ui->lineStart->setText("0");
+    }
     ui->buttonMore->setEnabled(type == SEARCH_INC || type == SEARCH_LIST);
     if (checkAdvanced)
         setAdvanced(advanced); // shows the type while it differs from the default
@@ -831,7 +1348,7 @@ int FormSearchControl::pasteList(bool dummy)
     return added;
 }
 
-void FormSearchControl::onSort(int, Qt::SortOrder)
+void FormSearchControl::onSort(int column, Qt::SortOrder order)
 {
     // We want to achieve: none -> descending -> ascending -> none
     // The headerview flips the indicator with the logic:
@@ -839,24 +1356,35 @@ void FormSearchControl::onSort(int, Qt::SortOrder)
     //      new_order = old_order == descending ? ascending : descending
     //  else
     //      new_order = InitialSortOrder (else ascending)
+    // so the third click on a section (ascending -> descending) goes back to
+    // no sorting. (The view has sorted the proxy before this slot runs.)
     QHeaderView *header = ui->results->horizontalHeader();
-
-    if (proxy->order == Qt::AscendingOrder && proxy->column != -1)
+    const bool third = column >= 0 && column == sortPrevColumn
+        && sortPrevOrder == Qt::AscendingOrder && order == Qt::DescendingOrder;
+    sortPrevColumn = column;
+    sortPrevOrder = order;
+    if (third)
     {
+        sortPrevColumn = -1;
         header->setSortIndicatorShown(false);
-        header->setSortIndicator(-1, Qt::DescendingOrder);
-        proxy->column = -1;
+        // the view sorts by the indicator: an invalid column in ascending
+        // order is the order found (descending would reverse it)
+        header->setSortIndicator(-1, Qt::AscendingOrder);
+        proxy->sort(-1, Qt::AscendingOrder);
     }
     else
     {
-        header->setSortIndicatorShown(true);
+        header->setSortIndicatorShown(column >= 0);
     }
 }
 
-void FormSearchControl::searchResults(QVector<uint64_t> seeds)
+void FormSearchControl::searchResults(QVector<uint64_t> seeds, QVector<double> values)
 {
     if (discardSearch || seeds.empty())
         return;
+    // the values of the columns of the search (as the list has them)
+    const size_t ncols = sthread.valuecols.size();
+    const bool withValues = ncols && (size_t)values.size() == ncols * (size_t)seeds.size();
     if (resultfile.isOpen())
     {
         QByteArray buf;
@@ -870,10 +1398,16 @@ void FormSearchControl::searchResults(QVector<uint64_t> seeds)
         resultfile.flush(); // once per batch
     }
 
-    qbuf.insert(qbuf.end(), seeds.begin(), seeds.end());
+    for (qsizetype i = 0; i < seeds.size(); i++)
+    {
+        SeedHit hit{ seeds[i], {} };
+        if (withValues)
+            hit.values = values.mid(i * (qsizetype)ncols, (qsizetype)ncols);
+        qbuf.push_back(std::move(hit));
+    }
     if (ui->checkStop->isChecked())
     {
-        searchResultsAdd(qbuf, false);
+        searchHitsAdd(std::move(qbuf), false, SeedTableModel::VAL_KNOWN);
         qbuf.clear();
         return;
     }
@@ -890,7 +1424,7 @@ void FormSearchControl::onBufferTimeout()
 {
     uint64_t t = -elapsed.elapsed();
 
-    searchResultsAdd(qbuf, false);
+    searchHitsAdd(std::move(qbuf), false, SeedTableModel::VAL_KNOWN);
     qbuf.clear();
 
     QApplication::processEvents(); // force processing of events so we can time correctly
@@ -902,6 +1436,15 @@ void FormSearchControl::onBufferTimeout()
 }
 
 int FormSearchControl::searchResultsAdd(std::vector<uint64_t> seeds, bool countonly)
+{
+    std::vector<SeedHit> hits;
+    hits.reserve(seeds.size());
+    for (uint64_t s : seeds)
+        hits.push_back(SeedHit{ s, {} });
+    return searchHitsAdd(std::move(hits), countonly, SeedTableModel::VAL_PENDING);
+}
+
+int FormSearchControl::searchHitsAdd(std::vector<SeedHit> seeds, bool countonly, int state)
 {
     if (seeds.empty())
         return 0;
@@ -928,20 +1471,32 @@ int FormSearchControl::searchResultsAdd(std::vector<uint64_t> seeds, bool counto
 
     resultSeeds.reserve(n + seeds.size());
 
-    QVector<uint64_t> newseeds;
-    for (uint64_t s : seeds)
+    std::vector<SeedHit> newseeds;
+    for (SeedHit& hit : seeds)
     {
-        if (resultSeeds.contains(s))
+        if (resultSeeds.contains(hit.seed))
             continue;
         if (!countonly)
         {
-            resultSeeds.insert(s);
-            newseeds.append(s);
+            resultSeeds.insert(hit.seed);
+            newseeds.push_back(std::move(hit));
         }
         n++;
     }
     if (!newseeds.empty())
-        model->insertSeeds(newseeds);
+    {
+        if (nold == 0 && state == SeedTableModel::VAL_PENDING && !searchRunning)
+        {   // pasted or loaded into an empty list: the columns of the
+            // conditions that are shown (see conditionsChanged())
+            knownConds = parent->formCond->getConditions();
+            applyValueColumns(parent->datapackMode() ? std::vector<Condition>() : knownConds);
+        }
+        model->insertSeeds(newseeds, state);
+        if (state == SeedTableModel::VAL_PENDING && !model->cols.empty())
+            valueTimer.start(0);
+        if (proxy->column >= 0)
+            proxy->sort(proxy->column, proxy->order);
+    }
     updateExportButton();
 
     int addcnt = n - nold;
@@ -1000,7 +1555,9 @@ void FormSearchControl::searchProgressReset()
         if (smin != 0 || smax != ~(uint64_t)0)
         {
             fmt = QString::asprintf(" [%" PRIu64 " - %" PRIu64 "]: ", smin, smax);
-            cnt = 0;
+            // every seed of the range (both ends included), unless a 48-bit
+            // list of the seed generator picks among them
+            cnt = cnt == ~(uint64_t)0 && smax >= smin ? smax - smin + 1 : 0;
         }
     }
 
@@ -1009,7 +1566,7 @@ void FormSearchControl::searchProgressReset()
     else if (cnt)
         fmt += QString::asprintf("0 / %" PRIu64 " (0.00%%)", cnt);
     else
-        fmt += "0 / ? (0.00%%)";
+        fmt += QStringLiteral("0 / ? (0.00%)");
 
     ui->progressBar->setValue(0);
     setProgressText(fmt);
@@ -1086,13 +1643,24 @@ void FormSearchControl::searchFinish(bool done)
     progressTimeout();
     if (done)
     {
-        ui->lineStart->setText(QString::asprintf("%" PRId64, sthread.smax));
+        // the last seed of the run: a resumed session tests it again and is done
+        setRunPosition(sthread.seed);
         ui->progressBar->setValue(10000);
         setProgressText(tr("Done", "Progressbar"));
     }
-    ui->labelStatus->setText(done
-        ? tr("Search complete. %1 results.").arg(model->seeds.size())
-        : tr("Search stopped. %1 results.").arg(model->seeds.size()));
+    // Results of earlier runs (another range, a session) stay in the list:
+    // the status counts the new ones of this run and names the rest.
+    const int total = int(model->seeds.size());
+    const int found = std::max(0, total - resultsAtStart);
+    QString status;
+    if (found == total)
+        status = done ? tr("Search complete. %n result(s).", "", found)
+                      : tr("Search stopped. %n result(s).", "", found);
+    else
+        status = (done ? tr("Search complete. %n new result(s)", "", found)
+                       : tr("Search stopped. %n new result(s)", "", found))
+            + tr(", %n in the list.", "", total);
+    ui->labelStatus->setText(status);
     searchLockUi(false);
 
     if (parent)
@@ -1109,12 +1677,17 @@ void FormSearchControl::progressTimeout()
     if (!sthread.getProgress(&status, &prog, &end, &seed, &min, &avg, &max))
         return;
 
+    // (a position of the run: its origin stays, see applyRunOrigin())
+    runPos = seed;
     updateSearchProgress(prog, end, seed);
 
     if (!advanced && isSearching())
     {   // instead of seeds/sec, isize and an eta for the whole seed space
         int found = ui->results->model()->rowCount();
-        status = tr("Searching... %1 found so far").arg(found);
+        // (two searches find different seeds first when they start at random)
+        status = runHasOrigin
+            ? tr("Searching from a random seed... %1 found so far").arg(found)
+            : tr("Searching... %1 found so far").arg(found);
         // datapack searches are slow: their speed tells what to expect
         if (sthread.dpsearch && std::isfinite(avg))
             status += QString::fromUtf8(" \u00b7 ") + tr("%L1 seeds per second")

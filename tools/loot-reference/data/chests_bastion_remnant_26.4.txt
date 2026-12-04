@@ -1,0 +1,2457 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S bastion_remnant 12 20 154 29 283 229 102 322
+P minecraft:jigsaw 192 32 283 229 79 320 -1 0
+Q minecraft:bastion/treasure/big_air_full 192 32 320 counterclockwise_90
+P minecraft:jigsaw 199 32 290 222 42 313 -1 0
+Q minecraft:bastion/treasure/bases/lava_basin 199 32 313 counterclockwise_90
+P minecraft:jigsaw 173 65 295 191 82 314 -1 0
+Q minecraft:bastion/treasure/entrances/entrance_0 173 65 295 none
+P minecraft:jigsaw 210 43 301 211 77 302 -1 0
+Q minecraft:bastion/treasure/brains/center_brain 210 43 302 counterclockwise_90
+P minecraft:jigsaw 207 33 299 214 38 305 -1 0
+Q minecraft:bastion/treasure/bases/centers/center_0 207 33 305 counterclockwise_90
+P minecraft:jigsaw 219 43 301 219 45 301 -1 0
+Q minecraft:bastion/mobs/melee_piglin 219 43 301 clockwise_90
+P minecraft:jigsaw 207 43 301 207 45 301 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 207 43 301 clockwise_90
+P minecraft:jigsaw 199 32 285 222 47 289 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_2 222 32 285 clockwise_90
+P minecraft:jigsaw 223 32 290 227 47 313 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 227 32 313 clockwise_180
+P minecraft:jigsaw 199 43 301 203 47 302 -1 0
+Q minecraft:bastion/treasure/stairs/lower_stairs 199 43 302 counterclockwise_90
+P minecraft:jigsaw 199 32 314 222 47 318 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 199 32 318 counterclockwise_90
+P minecraft:jigsaw 194 32 290 198 47 313 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_2 194 32 290 none
+P minecraft:jigsaw 176 68 302 176 70 302 -1 0
+Q minecraft:bastion/mobs/melee_piglin 176 68 302 counterclockwise_90
+P minecraft:jigsaw 156 53 295 172 84 308 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_main 156 53 295 none
+P minecraft:jigsaw 199 63 301 209 63 301 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top_entrance 199 63 301 none
+P minecraft:jigsaw 211 63 290 211 63 300 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top 211 63 290 clockwise_90
+P minecraft:jigsaw 199 48 301 209 48 301 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 199 48 301 none
+P minecraft:jigsaw 211 48 290 211 48 300 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 211 48 290 clockwise_90
+P minecraft:jigsaw 210 63 303 210 63 313 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top 210 63 313 counterclockwise_90
+P minecraft:jigsaw 210 48 303 210 48 313 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 210 48 313 counterclockwise_90
+P minecraft:jigsaw 212 48 302 222 48 302 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 222 48 302 clockwise_180
+P minecraft:jigsaw 199 78 290 222 79 313 -1 0
+Q minecraft:bastion/treasure/roofs/center_roof 199 78 290 none
+P minecraft:jigsaw 212 63 302 222 63 302 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top 222 63 302 clockwise_180
+P minecraft:jigsaw 212 36 304 212 38 304 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 212 36 304 clockwise_180
+P minecraft:jigsaw 194 32 285 198 47 289 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 194 32 289 counterclockwise_90
+P minecraft:jigsaw 202 38 286 202 40 286 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 202 38 286 clockwise_180
+P minecraft:jigsaw 207 38 287 207 40 287 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 207 38 287 counterclockwise_90
+P minecraft:jigsaw 216 38 286 216 40 286 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 216 38 286 none
+P minecraft:jigsaw 199 32 283 222 47 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 222 32 283 clockwise_90
+P minecraft:jigsaw 223 32 285 227 47 289 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 223 32 285 none
+P minecraft:jigsaw 222 47 294 222 47 294 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 47 294 clockwise_90
+P minecraft:jigsaw 223 32 314 227 47 318 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 227 32 314 clockwise_90
+P minecraft:jigsaw 222 43 308 222 43 308 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 43 308 clockwise_90
+P minecraft:jigsaw 226 38 308 226 40 308 -1 0
+Q minecraft:bastion/mobs/sword_piglin 226 38 308 clockwise_90
+P minecraft:jigsaw 228 32 290 229 47 313 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 229 32 313 clockwise_180
+P minecraft:jigsaw 222 43 297 222 43 297 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 43 297 clockwise_90
+P minecraft:jigsaw 213 46 303 222 55 312 -1 0
+Q minecraft:bastion/treasure/extensions/fire_room 222 46 312 clockwise_180
+P minecraft:jigsaw 226 38 310 226 38 310 -1 0
+Q minecraft:bastion/mobs/empty 226 38 310 clockwise_180
+P minecraft:jigsaw 199 32 319 222 47 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 199 32 320 counterclockwise_90
+P minecraft:jigsaw 218 47 313 218 47 313 -1 0
+Q minecraft:bastion/treasure/extensions/empty 218 47 313 clockwise_180
+P minecraft:jigsaw 205 47 313 205 47 313 -1 0
+Q minecraft:bastion/treasure/extensions/empty 205 47 313 clockwise_180
+P minecraft:jigsaw 215 43 313 215 43 313 -1 0
+Q minecraft:bastion/treasure/extensions/empty 215 43 313 clockwise_180
+P minecraft:jigsaw 204 43 313 204 43 313 -1 0
+Q minecraft:bastion/treasure/extensions/empty 204 43 313 clockwise_180
+P minecraft:jigsaw 202 38 317 202 40 317 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 202 38 317 counterclockwise_90
+P minecraft:jigsaw 204 38 317 204 40 317 -1 0
+Q minecraft:bastion/mobs/sword_piglin 204 38 317 counterclockwise_90
+P minecraft:jigsaw 194 32 314 198 47 318 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 194 32 318 counterclockwise_90
+P minecraft:jigsaw 195 38 310 195 40 310 -1 0
+Q minecraft:bastion/mobs/sword_piglin 195 38 310 clockwise_90
+P minecraft:jigsaw 192 32 290 193 47 313 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 192 32 290 none
+P minecraft:jigsaw 195 38 296 195 38 296 -1 0
+Q minecraft:bastion/mobs/empty 195 38 296 clockwise_180
+P minecraft:jigsaw 196 38 305 196 38 305 -1 0
+Q minecraft:bastion/mobs/empty 196 38 305 clockwise_90
+P minecraft:jigsaw 167 82 299 167 84 299 -1 0
+Q minecraft:bastion/mobs/melee_piglin 167 82 299 clockwise_180
+P minecraft:jigsaw 168 82 301 168 84 301 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 168 82 301 clockwise_90
+P minecraft:jigsaw 168 82 303 168 84 303 -1 0
+Q minecraft:bastion/mobs/melee_piglin 168 82 303 none
+P minecraft:jigsaw 173 29 295 191 64 308 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_side 173 29 295 none
+P minecraft:jigsaw 154 53 309 170 83 322 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_side 154 53 309 none
+P minecraft:jigsaw 156 85 295 172 102 308 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall 156 85 295 none
+P minecraft:jigsaw 169 54 300 169 56 300 -1 0
+Q minecraft:bastion/mobs/melee_piglin 169 54 300 counterclockwise_90
+P minecraft:jigsaw 157 29 295 172 52 308 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 157 29 295 none
+P minecraft:jigsaw 194 63 290 198 77 313 -1 0
+Q minecraft:bastion/treasure/walls/top/main_entrance 194 63 290 none
+P minecraft:jigsaw 199 63 285 222 77 289 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_1 222 63 285 clockwise_90
+P minecraft:jigsaw 194 48 290 198 62 313 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_2 194 48 290 none
+P minecraft:jigsaw 199 48 285 222 62 289 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 222 48 285 clockwise_90
+P minecraft:jigsaw 199 63 314 222 77 318 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_1 199 63 318 counterclockwise_90
+P minecraft:jigsaw 199 48 314 222 62 318 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_2 199 48 318 counterclockwise_90
+P minecraft:jigsaw 223 48 290 227 62 313 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 227 48 313 clockwise_180
+P minecraft:jigsaw 223 63 290 227 77 313 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_1 227 63 313 clockwise_180
+P minecraft:jigsaw 192 32 285 193 47 289 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 193 32 289 clockwise_180
+P minecraft:jigsaw 194 32 283 198 47 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 194 32 284 counterclockwise_90
+P minecraft:jigsaw 223 32 283 227 47 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 223 32 284 counterclockwise_90
+P minecraft:jigsaw 228 32 285 229 47 289 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 228 32 285 none
+P minecraft:jigsaw 223 32 319 227 47 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 227 32 319 clockwise_90
+P minecraft:jigsaw 228 32 314 229 47 318 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 228 32 314 none
+P minecraft:jigsaw 192 32 314 193 47 318 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 193 32 318 clockwise_180
+P minecraft:jigsaw 194 32 319 198 47 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 198 32 319 clockwise_90
+P minecraft:jigsaw 165 81 318 165 83 318 -1 0
+Q minecraft:bastion/mobs/sword_piglin 165 81 318 clockwise_180
+P minecraft:jigsaw 155 29 309 170 52 322 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 155 29 309 none
+P minecraft:jigsaw 166 54 312 166 56 312 -1 0
+Q minecraft:bastion/mobs/sword_piglin 166 54 312 counterclockwise_90
+P minecraft:jigsaw 169 62 316 169 64 316 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 169 62 316 clockwise_90
+P minecraft:jigsaw 171 29 309 189 64 322 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_main 171 29 309 none
+P minecraft:jigsaw 154 84 309 170 101 322 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall 154 84 309 none
+P minecraft:jigsaw 167 81 316 167 83 316 -1 0
+Q minecraft:bastion/mobs/melee_piglin 167 81 316 none
+P minecraft:jigsaw 165 81 314 165 83 314 -1 0
+Q minecraft:bastion/mobs/melee_piglin 165 81 314 clockwise_90
+P minecraft:jigsaw 199 71 292 202 72 294 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 199 71 294 counterclockwise_90
+P minecraft:jigsaw 194 78 290 198 79 313 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 194 78 290 none
+P minecraft:jigsaw 196 68 302 196 70 302 -1 0
+Q minecraft:bastion/mobs/melee_piglin 196 68 302 none
+P minecraft:jigsaw 194 63 285 198 77 289 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_1 194 63 285 none
+P minecraft:jigsaw 199 67 305 199 67 305 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 67 305 counterclockwise_90
+P minecraft:jigsaw 199 67 300 199 67 300 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 67 300 counterclockwise_90
+P minecraft:jigsaw 196 68 300 196 70 300 -1 0
+Q minecraft:bastion/mobs/melee_piglin 196 68 300 clockwise_90
+P minecraft:jigsaw 199 72 296 199 72 296 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 72 296 counterclockwise_90
+P minecraft:jigsaw 199 67 309 199 67 309 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 67 309 counterclockwise_90
+P minecraft:jigsaw 194 63 314 198 77 318 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_1 194 63 318 counterclockwise_90
+P minecraft:jigsaw 197 68 301 197 70 301 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 197 68 301 none
+P minecraft:jigsaw 192 63 290 193 79 313 -1 0
+Q minecraft:bastion/treasure/walls/entrance_wall 192 63 290 none
+P minecraft:jigsaw 199 78 285 222 79 289 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 222 78 285 clockwise_90
+P minecraft:jigsaw 223 63 285 227 77 289 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_1 227 63 285 clockwise_90
+P minecraft:jigsaw 217 68 287 217 70 287 -1 0
+Q minecraft:bastion/mobs/sword_piglin 217 68 287 counterclockwise_90
+P minecraft:jigsaw 201 66 290 203 67 296 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 201 66 290 none
+P minecraft:jigsaw 205 66 290 207 67 296 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 205 66 290 none
+P minecraft:jigsaw 199 63 283 222 79 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall 222 63 283 clockwise_90
+P minecraft:jigsaw 219 68 287 219 68 287 -1 0
+Q minecraft:bastion/mobs/empty 219 68 287 clockwise_180
+P minecraft:jigsaw 194 48 314 198 62 318 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 194 48 314 none
+P minecraft:jigsaw 195 59 312 195 61 312 -1 0
+Q minecraft:bastion/mobs/sword_piglin 195 59 312 counterclockwise_90
+P minecraft:jigsaw 192 48 290 193 62 313 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 192 48 290 none
+P minecraft:jigsaw 199 58 309 199 58 309 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 58 309 counterclockwise_90
+P minecraft:jigsaw 199 57 292 203 58 294 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 199 57 294 counterclockwise_90
+P minecraft:jigsaw 194 48 285 198 62 289 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 198 48 285 clockwise_90
+P minecraft:jigsaw 195 59 306 195 61 306 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 195 59 306 counterclockwise_90
+P minecraft:jigsaw 209 49 290 212 54 299 -1 0
+Q minecraft:bastion/treasure/extensions/roofed_bridge 212 49 290 clockwise_90
+P minecraft:jigsaw 214 61 290 216 62 296 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 214 61 290 none
+P minecraft:jigsaw 221 55 286 221 57 286 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 221 55 286 none
+P minecraft:jigsaw 202 43 290 205 48 299 -1 0
+Q minecraft:bastion/treasure/extensions/roofed_bridge 205 43 290 clockwise_90
+P minecraft:jigsaw 203 62 290 203 62 290 -1 0
+Q minecraft:bastion/treasure/extensions/empty 203 62 290 none
+P minecraft:jigsaw 202 59 287 202 61 287 -1 0
+Q minecraft:bastion/mobs/sword_piglin 202 59 287 none
+P minecraft:jigsaw 199 48 283 222 62 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 222 48 283 clockwise_90
+P minecraft:jigsaw 207 62 290 207 62 290 -1 0
+Q minecraft:bastion/treasure/extensions/empty 207 62 290 none
+P minecraft:jigsaw 218 55 286 218 57 286 -1 0
+Q minecraft:bastion/mobs/sword_piglin 218 55 286 none
+P minecraft:jigsaw 218 61 290 220 62 305 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 218 61 290 none
+P minecraft:jigsaw 223 48 285 227 62 289 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 227 48 289 clockwise_180
+P minecraft:jigsaw 204 68 316 204 70 316 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 204 68 316 clockwise_90
+P minecraft:jigsaw 202 68 316 202 70 316 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 202 68 316 none
+P minecraft:jigsaw 223 63 314 227 77 318 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_1 227 63 318 clockwise_180
+P minecraft:jigsaw 199 78 314 222 79 318 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 199 78 318 counterclockwise_90
+P minecraft:jigsaw 199 63 319 222 79 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall 199 63 320 counterclockwise_90
+P minecraft:jigsaw 214 67 313 214 67 313 -1 0
+Q minecraft:bastion/treasure/extensions/empty 214 67 313 clockwise_180
+P minecraft:jigsaw 218 66 298 220 67 313 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 220 66 313 clockwise_180
+P minecraft:jigsaw 223 48 314 227 62 318 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 223 48 318 counterclockwise_90
+P minecraft:jigsaw 201 58 313 201 58 313 -1 0
+Q minecraft:bastion/treasure/extensions/empty 201 58 313 clockwise_180
+P minecraft:jigsaw 215 59 317 215 61 317 -1 0
+Q minecraft:bastion/mobs/sword_piglin 215 59 317 none
+P minecraft:jigsaw 199 48 319 222 62 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 199 48 320 counterclockwise_90
+P minecraft:jigsaw 221 59 317 221 61 317 -1 0
+Q minecraft:bastion/mobs/melee_piglin 221 59 317 counterclockwise_90
+P minecraft:jigsaw 218 57 309 220 58 313 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 220 57 313 clockwise_180
+P minecraft:jigsaw 222 48 296 222 48 296 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 48 296 clockwise_90
+P minecraft:jigsaw 228 48 290 229 62 313 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 229 48 313 clockwise_180
+P minecraft:jigsaw 226 55 309 226 57 309 -1 0
+Q minecraft:bastion/mobs/sword_piglin 226 55 309 none
+P minecraft:jigsaw 222 62 298 222 62 298 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 62 298 clockwise_90
+P minecraft:jigsaw 222 62 307 222 62 307 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 62 307 clockwise_90
+P minecraft:jigsaw 222 62 294 222 62 294 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 62 294 clockwise_90
+P minecraft:jigsaw 225 59 293 225 61 293 -1 0
+Q minecraft:bastion/mobs/sword_piglin 225 59 293 clockwise_180
+P minecraft:jigsaw 226 55 312 226 57 312 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 226 55 312 counterclockwise_90
+P minecraft:jigsaw 216 61 309 222 62 311 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 222 61 309 clockwise_90
+P minecraft:jigsaw 223 78 290 227 79 313 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 227 78 313 clockwise_180
+P minecraft:jigsaw 218 66 292 222 67 294 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 222 66 292 clockwise_90
+P minecraft:jigsaw 225 68 308 225 70 308 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 225 68 308 none
+P minecraft:jigsaw 225 68 310 225 70 310 -1 0
+Q minecraft:bastion/mobs/sword_piglin 225 68 310 counterclockwise_90
+P minecraft:jigsaw 228 63 290 229 79 313 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall 229 63 313 clockwise_180
+P minecraft:jigsaw 222 67 298 222 67 298 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 67 298 clockwise_90
+P minecraft:jigsaw 192 32 283 193 47 284 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 193 32 284 clockwise_180
+P minecraft:jigsaw 228 32 283 229 47 284 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 228 32 284 counterclockwise_90
+P minecraft:jigsaw 228 32 319 229 47 320 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 228 32 320 counterclockwise_90
+P minecraft:jigsaw 192 32 319 193 47 320 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 192 32 319 none
+P minecraft:jigsaw 190 29 309 191 64 322 -1 0
+Q minecraft:bastion/treasure/walls/lava_wall 190 29 309 none
+P minecraft:jigsaw 194 63 283 198 79 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 194 63 284 counterclockwise_90
+P minecraft:jigsaw 192 63 285 193 79 289 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 193 63 289 clockwise_180
+P minecraft:jigsaw 194 78 285 198 79 289 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 194 78 289 counterclockwise_90
+P minecraft:jigsaw 194 63 319 198 79 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 198 63 319 clockwise_90
+P minecraft:jigsaw 194 78 314 198 79 318 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 198 78 318 clockwise_180
+P minecraft:jigsaw 192 63 314 193 79 318 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 193 63 318 clockwise_180
+P minecraft:jigsaw 223 78 285 227 79 289 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 227 78 289 clockwise_180
+P minecraft:jigsaw 223 63 283 227 79 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 223 63 284 counterclockwise_90
+P minecraft:jigsaw 228 63 285 229 79 289 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 228 63 285 none
+P minecraft:jigsaw 194 48 319 198 62 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 198 48 320 clockwise_180
+P minecraft:jigsaw 192 48 314 193 62 318 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 192 48 318 counterclockwise_90
+P minecraft:jigsaw 194 48 283 198 62 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 194 48 283 none
+P minecraft:jigsaw 192 48 285 193 62 289 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 192 48 289 counterclockwise_90
+P minecraft:jigsaw 223 48 283 227 62 284 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 223 48 283 none
+P minecraft:jigsaw 228 48 285 229 62 289 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 229 48 285 clockwise_90
+P minecraft:jigsaw 228 63 314 229 79 318 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 228 63 314 none
+P minecraft:jigsaw 223 63 319 227 79 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 227 63 319 clockwise_90
+P minecraft:jigsaw 223 78 314 227 79 318 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 227 78 314 clockwise_90
+P minecraft:jigsaw 228 48 314 229 62 318 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 229 48 314 clockwise_90
+P minecraft:jigsaw 223 48 319 227 62 320 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 227 48 320 clockwise_180
+C 169 82 303 minecraft:chest minecraft:chests/bastion_other -7114907142507457912
+C 167 82 301 minecraft:chest minecraft:chests/bastion_other -2398198758273617607
+C 165 82 315 minecraft:chest minecraft:chests/bastion_other 1666048814775921280
+C 165 82 316 minecraft:chest minecraft:chests/bastion_other -2070666073772623693
+C 213 36 301 minecraft:chest minecraft:chests/bastion_treasure -3792483913964000151
+S bastion_remnant -21 8 -383 31 97 -320 95 152
+P minecraft:jigsaw -367 32 128 -336 63 143 -1 0
+Q minecraft:bastion/bridge/starting_pieces/entrance_base -336 32 128 clockwise_90
+P minecraft:jigsaw -354 57 133 -354 59 133 -1 0
+Q minecraft:bastion/mobs/sword_piglin -354 57 133 clockwise_180
+P minecraft:jigsaw -352 57 132 -352 57 132 -1 0
+Q minecraft:bastion/mobs/empty -352 57 132 clockwise_90
+P minecraft:jigsaw -367 64 128 -336 95 144 -1 0
+Q minecraft:bastion/bridge/starting_pieces/entrance -336 64 128 clockwise_90
+P minecraft:jigsaw -335 32 130 -320 55 145 -1 0
+Q minecraft:bastion/bridge/walls/wall_base_0 -320 32 130 clockwise_90
+P minecraft:jigsaw -351 58 139 -351 60 139 -1 0
+Q minecraft:bastion/mobs/sword_piglin -351 58 139 clockwise_180
+P minecraft:jigsaw -352 57 136 -352 59 136 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -352 57 136 clockwise_90
+P minecraft:jigsaw -352 58 134 -352 60 134 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -352 58 134 none
+P minecraft:jigsaw -351 58 130 -351 60 130 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -351 58 130 counterclockwise_90
+P minecraft:jigsaw -355 57 130 -355 59 130 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -355 57 130 none
+P minecraft:jigsaw -362 56 144 -344 63 151 -1 0
+Q minecraft:bastion/bridge/connectors/back_bridge_bottom -344 56 144 clockwise_90
+P minecraft:jigsaw -383 32 130 -368 55 145 -1 0
+Q minecraft:bastion/bridge/walls/wall_base_1 -368 32 130 clockwise_90
+P minecraft:jigsaw -367 72 123 -336 95 127 -1 0
+Q minecraft:bastion/bridge/starting_pieces/entrance_face -336 72 123 clockwise_90
+P minecraft:jigsaw -340 80 140 -340 82 140 -1 0
+Q minecraft:bastion/mobs/sword_piglin -340 80 140 clockwise_90
+P minecraft:jigsaw -351 66 138 -351 68 138 -1 0
+Q minecraft:bastion/mobs/sword_piglin -351 66 138 clockwise_180
+P minecraft:jigsaw -363 84 141 -363 86 141 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -363 84 141 counterclockwise_90
+P minecraft:jigsaw -358 53 97 -343 71 127 -1 0
+Q minecraft:bastion/bridge/bridge_pieces/bridge -343 53 97 clockwise_90
+P minecraft:jigsaw -364 72 130 -364 74 130 -1 0
+Q minecraft:bastion/mobs/sword_piglin -364 72 130 clockwise_90
+P minecraft:jigsaw -362 64 145 -344 74 152 -1 0
+Q minecraft:bastion/bridge/connectors/back_bridge_top -344 64 145 clockwise_90
+P minecraft:jigsaw -364 72 132 -364 74 132 -1 0
+Q minecraft:bastion/mobs/sword_piglin -364 72 132 counterclockwise_90
+P minecraft:jigsaw -352 66 136 -352 68 136 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -352 66 136 none
+P minecraft:jigsaw -351 66 140 -351 68 140 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -351 66 140 clockwise_90
+P minecraft:jigsaw -340 79 135 -340 81 135 -1 0
+Q minecraft:bastion/mobs/sword_piglin -340 79 135 counterclockwise_90
+P minecraft:jigsaw -364 73 140 -364 75 140 -1 0
+Q minecraft:bastion/mobs/melee_piglin -364 73 140 clockwise_180
+P minecraft:jigsaw -350 67 143 -350 69 143 -1 0
+Q minecraft:bastion/mobs/sword_piglin -350 67 143 clockwise_90
+P minecraft:jigsaw -350 66 132 -349 68 133 -1 0
+Q minecraft:bastion/mobs/hoglin -350 66 132 none
+P minecraft:jigsaw -342 83 137 -342 85 137 -1 0
+Q minecraft:bastion/mobs/melee_piglin -342 83 137 clockwise_180
+P minecraft:jigsaw -363 72 138 -363 74 138 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -363 72 138 clockwise_180
+P minecraft:jigsaw -340 79 139 -340 81 139 -1 0
+Q minecraft:bastion/mobs/sword_piglin -340 79 139 clockwise_180
+P minecraft:jigsaw -354 67 142 -353 69 143 -1 0
+Q minecraft:bastion/mobs/hoglin -353 67 143 clockwise_180
+P minecraft:jigsaw -352 84 135 -352 86 135 -1 0
+Q minecraft:bastion/mobs/sword_piglin -352 84 135 clockwise_180
+P minecraft:jigsaw -355 66 135 -355 68 135 -1 0
+Q minecraft:bastion/mobs/sword_piglin -355 66 135 none
+P minecraft:jigsaw -335 56 130 -320 87 145 -1 0
+Q minecraft:bastion/bridge/ramparts/rampart_1 -320 56 130 clockwise_90
+P minecraft:jigsaw -332 34 135 -332 36 135 -1 0
+Q minecraft:bastion/mobs/melee_piglin -332 34 135 clockwise_90
+P minecraft:jigsaw -328 36 135 -328 38 135 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -328 36 135 none
+P minecraft:jigsaw -383 56 130 -368 87 145 -1 0
+Q minecraft:bastion/bridge/ramparts/rampart_1 -368 56 130 clockwise_90
+P minecraft:jigsaw -352 31 103 -350 52 105 -1 0
+Q minecraft:bastion/bridge/legs/leg_1 -350 31 103 clockwise_90
+P minecraft:jigsaw -349 57 123 -349 59 123 -1 0
+Q minecraft:bastion/mobs/sword_piglin -349 57 123 none
+P minecraft:jigsaw -352 31 121 -350 52 123 -1 0
+Q minecraft:bastion/bridge/legs/leg_1 -350 31 121 clockwise_90
+P minecraft:jigsaw -326 60 143 -326 62 143 -1 0
+Q minecraft:bastion/mobs/sword_piglin -326 60 143 none
+P minecraft:jigsaw -329 73 139 -329 73 139 -1 0
+Q minecraft:bastion/mobs/empty -329 73 139 counterclockwise_90
+P minecraft:jigsaw -331 73 138 -331 75 138 -1 0
+Q minecraft:bastion/mobs/sword_piglin -331 73 138 clockwise_180
+P minecraft:jigsaw -327 73 138 -327 75 138 -1 0
+Q minecraft:bastion/mobs/melee_piglin -327 73 138 clockwise_90
+P minecraft:jigsaw -326 73 137 -326 75 137 -1 0
+Q minecraft:bastion/mobs/melee_piglin -326 73 137 clockwise_180
+P minecraft:jigsaw -325 75 133 -325 77 133 -1 0
+Q minecraft:bastion/mobs/sword_piglin -325 75 133 clockwise_90
+P minecraft:jigsaw -335 69 128 -320 87 129 -1 0
+Q minecraft:bastion/bridge/rampart_plates/plate_0 -320 69 128 clockwise_90
+P minecraft:jigsaw -374 73 137 -374 75 137 -1 0
+Q minecraft:bastion/mobs/melee_piglin -374 73 137 counterclockwise_90
+P minecraft:jigsaw -375 73 138 -375 75 138 -1 0
+Q minecraft:bastion/mobs/melee_piglin -375 73 138 clockwise_180
+P minecraft:jigsaw -377 73 139 -377 75 139 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -377 73 139 none
+P minecraft:jigsaw -383 69 128 -368 87 129 -1 0
+Q minecraft:bastion/bridge/rampart_plates/plate_0 -368 69 128 clockwise_90
+P minecraft:jigsaw -379 73 138 -379 75 138 -1 0
+Q minecraft:bastion/mobs/melee_piglin -379 73 138 clockwise_180
+P minecraft:jigsaw -373 75 133 -373 77 133 -1 0
+Q minecraft:bastion/mobs/sword_piglin -373 75 133 counterclockwise_90
+P minecraft:jigsaw -374 60 143 -374 62 143 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -374 60 143 clockwise_90
+C -380 73 137 minecraft:chest minecraft:chests/bastion_other 6010295775831246052
+C -376 73 137 minecraft:chest minecraft:chests/bastion_other 4002809680606665268
+C -375 73 137 minecraft:chest minecraft:chests/bastion_other 4477751874898920145
+C -340 80 137 minecraft:chest minecraft:chests/bastion_bridge -6479384989694039578
+C -332 73 137 minecraft:chest minecraft:chests/bastion_other 6377592892032452699
+C -328 73 137 minecraft:chest minecraft:chests/bastion_other 6663639491331964605
+C -327 73 137 minecraft:chest minecraft:chests/bastion_other 7629125574147254026
+W 1
+S bastion_remnant 12 0 190 29 -38 229 102 37
+P minecraft:jigsaw 192 32 0 229 79 37 -1 0
+Q minecraft:bastion/treasure/big_air_full 192 32 0 none
+P minecraft:jigsaw 198 65 -19 217 82 -1 -1 0
+Q minecraft:bastion/treasure/entrances/entrance_0 217 65 -19 clockwise_90
+P minecraft:jigsaw 199 32 7 222 42 30 -1 0
+Q minecraft:bastion/treasure/bases/lava_basin 199 32 7 none
+P minecraft:jigsaw 204 53 -36 217 84 -20 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_main 217 53 -36 clockwise_90
+P minecraft:jigsaw 210 68 -16 210 68 -16 -1 0
+Q minecraft:bastion/mobs/empty 210 68 -16 none
+P minecraft:jigsaw 211 43 27 211 45 27 -1 0
+Q minecraft:bastion/mobs/melee_piglin 211 43 27 clockwise_180
+P minecraft:jigsaw 223 32 7 227 47 30 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_3 227 32 30 clockwise_180
+P minecraft:jigsaw 199 32 31 222 47 35 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 199 32 35 counterclockwise_90
+P minecraft:jigsaw 210 43 7 211 47 11 -1 0
+Q minecraft:bastion/treasure/stairs/lower_stairs 210 43 7 none
+P minecraft:jigsaw 207 33 15 213 38 22 -1 0
+Q minecraft:bastion/treasure/bases/centers/center_0 207 33 15 none
+P minecraft:jigsaw 210 43 18 211 77 19 -1 0
+Q minecraft:bastion/treasure/brains/center_brain 210 43 18 none
+P minecraft:jigsaw 194 32 7 198 47 30 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 194 32 7 none
+P minecraft:jigsaw 199 32 2 222 47 6 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_2 222 32 2 clockwise_90
+P minecraft:jigsaw 211 43 15 211 45 15 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 211 43 15 counterclockwise_90
+P minecraft:jigsaw 190 53 -38 203 83 -22 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_side 203 53 -38 clockwise_90
+P minecraft:jigsaw 204 29 -35 217 52 -20 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 217 29 -35 clockwise_90
+P minecraft:jigsaw 211 82 -24 211 84 -24 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 211 82 -24 clockwise_90
+P minecraft:jigsaw 212 54 -23 212 56 -23 -1 0
+Q minecraft:bastion/mobs/sword_piglin 212 54 -23 clockwise_180
+P minecraft:jigsaw 209 82 -24 209 84 -24 -1 0
+Q minecraft:bastion/mobs/melee_piglin 209 82 -24 none
+P minecraft:jigsaw 213 82 -25 213 84 -25 -1 0
+Q minecraft:bastion/mobs/melee_piglin 213 82 -25 clockwise_90
+P minecraft:jigsaw 204 85 -36 217 102 -20 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall 217 85 -36 clockwise_90
+P minecraft:jigsaw 204 29 -19 217 64 -1 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_side 217 29 -19 clockwise_90
+P minecraft:jigsaw 225 38 26 225 40 26 -1 0
+Q minecraft:bastion/mobs/sword_piglin 225 38 26 none
+P minecraft:jigsaw 225 38 10 225 40 10 -1 0
+Q minecraft:bastion/mobs/sword_piglin 225 38 10 counterclockwise_90
+P minecraft:jigsaw 223 32 31 227 47 35 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 227 32 35 clockwise_180
+P minecraft:jigsaw 228 32 7 229 47 30 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 229 32 30 clockwise_180
+P minecraft:jigsaw 223 32 2 227 47 6 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 227 32 2 clockwise_90
+P minecraft:jigsaw 215 43 30 215 43 30 -1 0
+Q minecraft:bastion/treasure/extensions/empty 215 43 30 clockwise_180
+P minecraft:jigsaw 213 46 21 222 55 30 -1 0
+Q minecraft:bastion/treasure/extensions/fire_room 213 46 30 counterclockwise_90
+P minecraft:jigsaw 204 38 34 204 40 34 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 204 38 34 clockwise_90
+P minecraft:jigsaw 194 32 31 198 47 35 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 198 32 35 clockwise_180
+P minecraft:jigsaw 204 43 30 204 43 30 -1 0
+Q minecraft:bastion/treasure/extensions/empty 204 43 30 clockwise_180
+P minecraft:jigsaw 202 38 34 202 40 34 -1 0
+Q minecraft:bastion/mobs/sword_piglin 202 38 34 none
+P minecraft:jigsaw 199 32 36 222 47 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 199 32 37 counterclockwise_90
+P minecraft:jigsaw 205 46 26 208 47 30 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 208 46 30 clockwise_180
+P minecraft:jigsaw 208 36 20 208 38 20 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 208 36 20 clockwise_90
+P minecraft:jigsaw 199 48 18 209 48 18 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 199 48 18 none
+P minecraft:jigsaw 211 63 7 211 63 17 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top_entrance 211 63 7 clockwise_90
+P minecraft:jigsaw 212 63 19 222 63 19 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top 222 63 19 clockwise_180
+P minecraft:jigsaw 210 63 20 210 63 30 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top 210 63 30 counterclockwise_90
+P minecraft:jigsaw 199 78 7 222 79 30 -1 0
+Q minecraft:bastion/treasure/roofs/center_roof 222 78 7 clockwise_90
+P minecraft:jigsaw 211 48 7 211 48 17 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 211 48 7 clockwise_90
+P minecraft:jigsaw 210 48 20 210 48 30 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 210 48 30 counterclockwise_90
+P minecraft:jigsaw 212 48 19 222 48 19 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle 222 48 19 clockwise_180
+P minecraft:jigsaw 199 63 18 209 63 18 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top 199 63 18 none
+P minecraft:jigsaw 194 32 2 198 47 6 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 194 32 6 counterclockwise_90
+P minecraft:jigsaw 199 46 26 203 47 29 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 199 46 29 counterclockwise_90
+P minecraft:jigsaw 195 38 10 195 40 10 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 195 38 10 clockwise_180
+P minecraft:jigsaw 199 43 23 199 43 23 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 43 23 counterclockwise_90
+P minecraft:jigsaw 195 38 12 195 40 12 -1 0
+Q minecraft:bastion/mobs/sword_piglin 195 38 12 clockwise_90
+P minecraft:jigsaw 192 32 7 193 47 30 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 192 32 7 none
+P minecraft:jigsaw 199 47 13 199 47 13 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 47 13 counterclockwise_90
+P minecraft:jigsaw 199 43 12 199 43 12 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 43 12 counterclockwise_90
+P minecraft:jigsaw 216 38 3 216 40 3 -1 0
+Q minecraft:bastion/mobs/sword_piglin 216 38 3 none
+P minecraft:jigsaw 202 38 3 202 40 3 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 202 38 3 counterclockwise_90
+P minecraft:jigsaw 207 38 4 207 40 4 -1 0
+Q minecraft:bastion/mobs/sword_piglin 207 38 4 none
+P minecraft:jigsaw 199 32 0 222 47 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall 222 32 0 clockwise_90
+P minecraft:jigsaw 200 54 -26 200 56 -26 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 200 54 -26 counterclockwise_90
+P minecraft:jigsaw 198 81 -27 198 83 -27 -1 0
+Q minecraft:bastion/mobs/melee_piglin 198 81 -27 counterclockwise_90
+P minecraft:jigsaw 190 84 -38 203 101 -22 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall 203 84 -38 clockwise_90
+P minecraft:jigsaw 194 81 -27 194 83 -27 -1 0
+Q minecraft:bastion/mobs/melee_piglin 194 81 -27 none
+P minecraft:jigsaw 196 81 -25 196 83 -25 -1 0
+Q minecraft:bastion/mobs/sword_piglin 196 81 -25 counterclockwise_90
+P minecraft:jigsaw 190 29 -21 203 64 -3 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_main 203 29 -21 clockwise_90
+P minecraft:jigsaw 196 62 -23 196 64 -23 -1 0
+Q minecraft:bastion/mobs/sword_piglin 196 62 -23 counterclockwise_90
+P minecraft:jigsaw 190 29 -37 203 52 -22 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 203 29 -37 clockwise_90
+P minecraft:jigsaw 223 32 36 227 47 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 227 32 36 clockwise_90
+P minecraft:jigsaw 228 32 31 229 47 35 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 228 32 31 none
+P minecraft:jigsaw 223 32 0 227 47 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 223 32 1 counterclockwise_90
+P minecraft:jigsaw 228 32 2 229 47 6 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 228 32 2 none
+P minecraft:jigsaw 192 32 31 193 47 35 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 193 32 35 clockwise_180
+P minecraft:jigsaw 194 32 36 198 47 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 198 32 36 clockwise_90
+P minecraft:jigsaw 194 48 7 198 62 30 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_0 194 48 7 none
+P minecraft:jigsaw 199 63 2 222 77 6 -1 0
+Q minecraft:bastion/treasure/walls/top/main_entrance 222 63 2 clockwise_90
+P minecraft:jigsaw 223 63 7 227 77 30 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_1 227 63 30 clockwise_180
+P minecraft:jigsaw 199 63 31 222 77 35 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 199 63 35 counterclockwise_90
+P minecraft:jigsaw 199 48 2 222 62 6 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_2 222 48 2 clockwise_90
+P minecraft:jigsaw 199 48 31 222 62 35 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 199 48 35 counterclockwise_90
+P minecraft:jigsaw 223 48 7 227 62 30 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 227 48 30 clockwise_180
+P minecraft:jigsaw 194 63 7 198 77 30 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 194 63 7 none
+P minecraft:jigsaw 192 32 2 193 47 6 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 193 32 6 clockwise_180
+P minecraft:jigsaw 194 32 0 198 47 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner 194 32 1 counterclockwise_90
+P minecraft:jigsaw 190 29 -2 203 64 -1 -1 0
+Q minecraft:bastion/treasure/walls/lava_wall 203 29 -2 clockwise_90
+P minecraft:jigsaw 228 32 36 229 47 37 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 228 32 37 counterclockwise_90
+P minecraft:jigsaw 228 32 0 229 47 1 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 228 32 1 counterclockwise_90
+P minecraft:jigsaw 192 32 36 193 47 37 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 192 32 36 none
+P minecraft:jigsaw 192 48 7 193 62 30 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 192 48 7 none
+P minecraft:jigsaw 199 57 9 203 58 11 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 199 57 11 counterclockwise_90
+P minecraft:jigsaw 199 57 22 203 58 24 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 199 57 24 counterclockwise_90
+P minecraft:jigsaw 199 61 10 203 62 13 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 199 61 13 counterclockwise_90
+P minecraft:jigsaw 199 61 24 209 62 27 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_2 199 61 27 counterclockwise_90
+P minecraft:jigsaw 194 48 31 198 62 35 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 194 48 31 none
+P minecraft:jigsaw 195 50 17 195 52 17 -1 0
+Q minecraft:bastion/mobs/sword_piglin 195 50 17 none
+P minecraft:jigsaw 195 50 20 195 52 20 -1 0
+Q minecraft:bastion/mobs/sword_piglin 195 50 20 none
+P minecraft:jigsaw 199 57 26 203 58 28 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 199 57 28 counterclockwise_90
+P minecraft:jigsaw 194 48 2 198 62 6 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 198 48 2 clockwise_90
+P minecraft:jigsaw 199 53 17 209 54 20 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_2 199 53 20 counterclockwise_90
+P minecraft:jigsaw 196 59 28 196 61 28 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 196 59 28 none
+P minecraft:jigsaw 199 63 0 222 79 1 -1 0
+Q minecraft:bastion/treasure/walls/entrance_wall 222 63 0 clockwise_90
+P minecraft:jigsaw 212 68 4 212 70 4 -1 0
+Q minecraft:bastion/mobs/melee_piglin 212 68 4 clockwise_90
+P minecraft:jigsaw 214 71 7 216 72 10 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 214 71 7 none
+P minecraft:jigsaw 211 68 5 211 70 5 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always 211 68 5 counterclockwise_90
+P minecraft:jigsaw 199 78 2 222 79 6 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 222 78 2 clockwise_90
+P minecraft:jigsaw 201 66 7 203 67 11 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 201 66 7 none
+P minecraft:jigsaw 212 67 7 212 67 7 -1 0
+Q minecraft:bastion/treasure/extensions/empty 212 67 7 none
+P minecraft:jigsaw 223 63 2 227 77 6 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 227 63 2 clockwise_90
+P minecraft:jigsaw 218 71 7 220 72 13 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 218 71 7 none
+P minecraft:jigsaw 205 66 7 207 67 13 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 205 66 7 none
+P minecraft:jigsaw 210 68 4 210 70 4 -1 0
+Q minecraft:bastion/mobs/melee_piglin 210 68 4 counterclockwise_90
+P minecraft:jigsaw 194 63 2 198 77 6 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 194 63 2 none
+P minecraft:jigsaw 223 63 31 227 77 35 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 227 63 35 clockwise_180
+P minecraft:jigsaw 228 63 7 229 79 30 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall 229 63 30 clockwise_180
+P minecraft:jigsaw 218 66 9 222 67 11 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 222 66 9 clockwise_90
+P minecraft:jigsaw 223 78 7 227 79 30 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 227 78 30 clockwise_180
+P minecraft:jigsaw 225 68 25 225 70 25 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 225 68 25 clockwise_90
+P minecraft:jigsaw 219 66 13 222 67 15 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 222 66 13 clockwise_90
+P minecraft:jigsaw 225 68 27 225 70 27 -1 0
+Q minecraft:bastion/mobs/melee_piglin 225 68 27 clockwise_90
+P minecraft:jigsaw 218 76 27 220 77 30 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 220 76 30 clockwise_180
+P minecraft:jigsaw 194 63 31 198 77 35 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_1 194 63 35 counterclockwise_90
+P minecraft:jigsaw 205 76 15 207 77 30 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 207 76 30 clockwise_180
+P minecraft:jigsaw 199 78 31 222 79 35 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 199 78 35 counterclockwise_90
+P minecraft:jigsaw 199 63 36 222 79 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall 199 63 37 counterclockwise_90
+P minecraft:jigsaw 201 77 30 201 77 30 -1 0
+Q minecraft:bastion/treasure/extensions/empty 201 77 30 clockwise_180
+P minecraft:jigsaw 214 77 30 214 77 30 -1 0
+Q minecraft:bastion/treasure/extensions/empty 214 77 30 clockwise_180
+P minecraft:jigsaw 199 48 0 222 62 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 222 48 0 clockwise_90
+P minecraft:jigsaw 223 48 2 227 62 6 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 227 48 6 clockwise_180
+P minecraft:jigsaw 218 57 7 220 58 22 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 218 57 7 none
+P minecraft:jigsaw 203 58 7 203 58 7 -1 0
+Q minecraft:bastion/treasure/extensions/empty 203 58 7 none
+P minecraft:jigsaw 206 59 3 206 61 3 -1 0
+Q minecraft:bastion/mobs/sword_piglin 206 59 3 counterclockwise_90
+P minecraft:jigsaw 200 59 3 200 61 3 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 200 59 3 clockwise_90
+P minecraft:jigsaw 200 55 34 200 57 34 -1 0
+Q minecraft:bastion/mobs/sword_piglin 200 55 34 counterclockwise_90
+P minecraft:jigsaw 203 55 34 203 57 34 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 203 55 34 none
+P minecraft:jigsaw 205 62 30 205 62 30 -1 0
+Q minecraft:bastion/treasure/extensions/empty 205 62 30 clockwise_180
+P minecraft:jigsaw 219 59 33 219 61 33 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 219 59 33 none
+P minecraft:jigsaw 199 48 36 222 62 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 199 48 37 counterclockwise_90
+P minecraft:jigsaw 223 48 31 227 62 35 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 223 48 35 counterclockwise_90
+P minecraft:jigsaw 214 61 24 216 62 30 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 216 61 30 clockwise_180
+P minecraft:jigsaw 201 62 30 201 62 30 -1 0
+Q minecraft:bastion/treasure/extensions/empty 201 62 30 clockwise_180
+P minecraft:jigsaw 218 62 30 218 62 30 -1 0
+Q minecraft:bastion/treasure/extensions/empty 218 62 30 clockwise_180
+P minecraft:jigsaw 209 53 26 212 54 30 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 212 53 30 clockwise_180
+P minecraft:jigsaw 218 61 13 222 62 15 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 222 61 13 clockwise_90
+P minecraft:jigsaw 222 62 28 222 62 28 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 62 28 clockwise_90
+P minecraft:jigsaw 207 61 9 222 62 11 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 222 61 9 clockwise_90
+P minecraft:jigsaw 228 48 7 229 62 30 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall 229 48 30 clockwise_180
+P minecraft:jigsaw 225 59 10 225 59 10 -1 0
+Q minecraft:bastion/mobs/empty 225 59 10 clockwise_90
+P minecraft:jigsaw 222 62 24 222 62 24 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 62 24 clockwise_90
+P minecraft:jigsaw 226 55 29 226 57 29 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin 226 55 29 clockwise_90
+P minecraft:jigsaw 226 55 26 226 57 26 -1 0
+Q minecraft:bastion/mobs/sword_piglin 226 55 26 none
+P minecraft:jigsaw 222 54 20 222 54 20 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 54 20 clockwise_90
+P minecraft:jigsaw 222 48 13 222 48 13 -1 0
+Q minecraft:bastion/treasure/extensions/empty 222 48 13 clockwise_90
+P minecraft:jigsaw 199 66 14 203 77 23 -1 0
+Q minecraft:bastion/treasure/extensions/house_0 199 66 14 none
+P minecraft:jigsaw 192 63 7 193 79 30 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall 192 63 7 none
+P minecraft:jigsaw 199 76 26 203 77 28 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 199 76 28 counterclockwise_90
+P minecraft:jigsaw 199 76 9 203 77 11 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 199 76 11 counterclockwise_90
+P minecraft:jigsaw 194 78 7 198 79 30 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof 194 78 7 none
+P minecraft:jigsaw 199 77 13 199 77 13 -1 0
+Q minecraft:bastion/treasure/extensions/empty 199 77 13 counterclockwise_90
+P minecraft:jigsaw 192 32 0 193 47 1 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom 193 32 1 clockwise_180
+P minecraft:jigsaw 192 48 31 193 62 35 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 192 48 35 counterclockwise_90
+P minecraft:jigsaw 194 48 36 198 62 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 198 48 37 clockwise_180
+P minecraft:jigsaw 194 48 0 198 62 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 194 48 0 none
+P minecraft:jigsaw 192 48 2 193 62 6 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 192 48 6 counterclockwise_90
+P minecraft:jigsaw 223 78 2 227 79 6 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 227 78 6 clockwise_180
+P minecraft:jigsaw 223 63 0 227 79 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 223 63 1 counterclockwise_90
+P minecraft:jigsaw 228 63 2 229 79 6 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 228 63 2 none
+P minecraft:jigsaw 194 78 2 198 79 6 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 194 78 2 none
+P minecraft:jigsaw 194 63 0 198 79 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 194 63 1 counterclockwise_90
+P minecraft:jigsaw 192 63 2 193 79 6 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 193 63 6 clockwise_180
+P minecraft:jigsaw 223 63 36 227 79 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 227 63 36 clockwise_90
+P minecraft:jigsaw 223 78 31 227 79 35 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 223 78 35 counterclockwise_90
+P minecraft:jigsaw 228 63 31 229 79 35 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 228 63 31 none
+P minecraft:jigsaw 192 63 31 193 79 35 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 193 63 35 clockwise_180
+P minecraft:jigsaw 194 78 31 198 79 35 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof 198 78 31 clockwise_90
+P minecraft:jigsaw 194 63 36 198 79 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner 198 63 36 clockwise_90
+P minecraft:jigsaw 228 48 2 229 62 6 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 229 48 2 clockwise_90
+P minecraft:jigsaw 223 48 0 227 62 1 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 223 48 0 none
+P minecraft:jigsaw 228 48 31 229 62 35 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 229 48 31 clockwise_90
+P minecraft:jigsaw 223 48 36 227 62 37 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner 227 48 37 clockwise_180
+C 197 82 -27 minecraft:chest minecraft:chests/bastion_other -7758719991632546479
+C 196 82 -27 minecraft:chest minecraft:chests/bastion_other -3414488877574545625
+C 197 59 29 minecraft:chest minecraft:chests/bastion_other -2582482308942715723
+C 211 82 -25 minecraft:chest minecraft:chests/bastion_other -6956095096044905908
+C 209 82 -23 minecraft:chest minecraft:chests/bastion_other -5934121560053840958
+C 211 36 21 minecraft:chest minecraft:chests/bastion_treasure 6380358814333005823
+S bastion_remnant -38 41 -655 31 638 -608 86 685
+P minecraft:jigsaw -655 32 656 -608 55 685 -1 0
+Q minecraft:bastion/hoglin_stable/air_base -608 32 656 clockwise_90
+P minecraft:jigsaw -639 32 656 -624 37 670 -1 0
+Q minecraft:bastion/hoglin_stable/starting_pieces/starting_stairs_4 -624 32 656 clockwise_90
+P minecraft:jigsaw -639 31 640 -624 54 655 -1 0
+Q minecraft:bastion/hoglin_stable/walls/wall_base -624 31 640 clockwise_90
+P minecraft:jigsaw -647 32 656 -640 37 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/inner_3 -640 32 656 clockwise_90
+P minecraft:jigsaw -623 32 670 -614 55 671 -1 0
+Q minecraft:bastion/hoglin_stable/posts/stair_post -614 32 670 clockwise_90
+P minecraft:jigsaw -639 38 656 -624 43 669 -1 0
+Q minecraft:bastion/hoglin_stable/stairs/stairs_1_2 -624 38 656 clockwise_90
+P minecraft:jigsaw -623 32 656 -616 37 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/inner_0 -616 32 656 clockwise_90
+P minecraft:jigsaw -655 31 638 -640 54 653 -1 0
+Q minecraft:bastion/hoglin_stable/walls/side_wall_0 -655 31 638 none
+P minecraft:jigsaw -623 31 638 -608 54 653 -1 0
+Q minecraft:bastion/hoglin_stable/walls/side_wall_0 -623 31 638 none
+P minecraft:jigsaw -637 35 654 -637 37 654 -1 0
+Q minecraft:bastion/mobs/melee_piglin -637 35 654 counterclockwise_90
+P minecraft:jigsaw -639 55 640 -624 86 655 -1 0
+Q minecraft:bastion/hoglin_stable/ramparts/ramparts_1 -624 55 640 clockwise_90
+P minecraft:jigsaw -643 33 659 -643 33 659 -1 0
+Q minecraft:bastion/mobs/empty -643 33 659 counterclockwise_90
+P minecraft:jigsaw -655 32 656 -648 37 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/outer_0 -648 32 656 clockwise_90
+P minecraft:jigsaw -646 33 659 -646 33 659 -1 0
+Q minecraft:bastion/mobs/empty -646 33 659 clockwise_90
+P minecraft:jigsaw -639 32 671 -624 37 685 -1 0
+Q minecraft:bastion/hoglin_stable/starting_pieces/stairs_4_mirrored -624 32 671 clockwise_90
+P minecraft:jigsaw -645 54 670 -624 55 671 -1 0
+Q minecraft:bastion/hoglin_stable/connectors/end_post_connector -624 54 670 clockwise_90
+P minecraft:jigsaw -623 38 656 -616 43 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/inner_4 -616 38 656 clockwise_90
+P minecraft:jigsaw -647 38 656 -640 43 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/inner_3 -640 38 656 clockwise_90
+P minecraft:jigsaw -639 44 656 -624 49 669 -1 0
+Q minecraft:bastion/hoglin_stable/stairs/stairs_2_3 -624 44 656 clockwise_90
+P minecraft:jigsaw -620 33 660 -619 35 661 -1 0
+Q minecraft:bastion/mobs/hoglin -620 33 661 counterclockwise_90
+P minecraft:jigsaw -615 32 656 -608 37 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/outer_1 -608 32 656 clockwise_90
+P minecraft:jigsaw -655 55 638 -640 66 653 -1 0
+Q minecraft:bastion/hoglin_stable/ramparts/ramparts_3 -640 55 638 clockwise_90
+P minecraft:jigsaw -648 37 649 -648 39 649 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -648 37 649 clockwise_180
+P minecraft:jigsaw -647 37 645 -647 39 645 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -647 37 645 none
+P minecraft:jigsaw -644 33 646 -644 35 646 -1 0
+Q minecraft:bastion/mobs/sword_piglin -644 33 646 counterclockwise_90
+P minecraft:jigsaw -612 33 646 -612 35 646 -1 0
+Q minecraft:bastion/mobs/sword_piglin -612 33 646 clockwise_180
+P minecraft:jigsaw -616 37 649 -616 39 649 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -616 37 649 counterclockwise_90
+P minecraft:jigsaw -615 37 645 -615 39 645 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -615 37 645 counterclockwise_90
+P minecraft:jigsaw -623 55 638 -608 66 653 -1 0
+Q minecraft:bastion/hoglin_stable/ramparts/ramparts_3 -608 55 638 clockwise_90
+P minecraft:jigsaw -631 72 650 -631 74 650 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -631 72 650 none
+P minecraft:jigsaw -635 66 643 -635 68 643 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -635 66 643 clockwise_180
+P minecraft:jigsaw -633 72 647 -633 74 647 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -633 72 647 counterclockwise_90
+P minecraft:jigsaw -635 74 644 -635 76 644 -1 0
+Q minecraft:bastion/mobs/melee_piglin -635 74 644 none
+P minecraft:jigsaw -636 66 643 -636 66 643 -1 0
+Q minecraft:bastion/mobs/empty -636 66 643 none
+P minecraft:jigsaw -635 72 649 -635 74 649 -1 0
+Q minecraft:bastion/mobs/melee_piglin -635 72 649 clockwise_180
+P minecraft:jigsaw -639 68 638 -624 86 639 -1 0
+Q minecraft:bastion/hoglin_stable/rampart_plates/rampart_plate_1 -624 68 638 clockwise_90
+P minecraft:jigsaw -627 61 647 -627 63 647 -1 0
+Q minecraft:bastion/mobs/sword_piglin -627 61 647 clockwise_180
+P minecraft:jigsaw -630 59 650 -630 61 650 -1 0
+Q minecraft:bastion/mobs/sword_piglin -630 59 650 none
+P minecraft:jigsaw -651 33 662 -651 35 662 -1 0
+Q minecraft:bastion/mobs/sword_piglin -651 33 662 clockwise_180
+P minecraft:jigsaw -649 33 663 -649 35 663 -1 0
+Q minecraft:bastion/mobs/sword_piglin -649 33 663 none
+P minecraft:jigsaw -623 32 672 -616 37 685 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/inner_0 -623 32 685 counterclockwise_90
+P minecraft:jigsaw -647 32 674 -640 37 685 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/inner_1 -647 32 685 counterclockwise_90
+P minecraft:jigsaw -639 38 672 -624 43 685 -1 0
+Q minecraft:bastion/hoglin_stable/stairs/stairs_1_3 -639 38 685 counterclockwise_90
+P minecraft:jigsaw -647 32 670 -646 55 671 -1 0
+Q minecraft:bastion/hoglin_stable/posts/end_post -646 32 670 clockwise_90
+P minecraft:jigsaw -620 39 663 -620 39 663 -1 0
+Q minecraft:bastion/mobs/empty -620 39 663 clockwise_180
+P minecraft:jigsaw -615 38 656 -608 43 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/outer_1 -608 38 656 clockwise_90
+P minecraft:jigsaw -655 38 656 -648 43 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/outer_1 -648 38 656 clockwise_90
+P minecraft:jigsaw -645 39 661 -645 41 661 -1 0
+Q minecraft:bastion/mobs/sword_piglin -645 39 661 counterclockwise_90
+P minecraft:jigsaw -647 44 656 -640 49 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/inner_1 -640 44 656 clockwise_90
+P minecraft:jigsaw -639 50 656 -624 55 669 -1 0
+Q minecraft:bastion/hoglin_stable/stairs/stairs_3_2 -624 50 656 clockwise_90
+P minecraft:jigsaw -623 44 656 -616 49 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/inner_0 -616 44 656 clockwise_90
+P minecraft:jigsaw -613 33 663 -612 35 664 -1 0
+Q minecraft:bastion/mobs/hoglin -612 33 664 clockwise_180
+P minecraft:jigsaw -609 33 664 -609 33 664 -1 0
+Q minecraft:bastion/blocks/gold -609 33 664 clockwise_90
+P minecraft:jigsaw -647 58 648 -647 60 648 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -647 58 648 none
+P minecraft:jigsaw -647 58 645 -647 60 645 -1 0
+Q minecraft:bastion/mobs/melee_piglin -647 58 645 counterclockwise_90
+P minecraft:jigsaw -615 58 645 -615 60 645 -1 0
+Q minecraft:bastion/mobs/melee_piglin -615 58 645 counterclockwise_90
+P minecraft:jigsaw -615 58 648 -615 60 648 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -615 58 648 none
+P minecraft:jigsaw -615 32 674 -608 37 685 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/outer_3 -615 32 685 counterclockwise_90
+P minecraft:jigsaw -655 32 672 -648 37 685 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/outer_2 -655 32 685 counterclockwise_90
+P minecraft:jigsaw -645 33 680 -644 35 681 -1 0
+Q minecraft:bastion/mobs/hoglin -644 33 681 clockwise_180
+P minecraft:jigsaw -641 33 677 -641 33 677 -1 0
+Q minecraft:bastion/blocks/air -641 33 677 none
+P minecraft:jigsaw -623 38 674 -616 43 685 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/inner_2 -623 38 685 counterclockwise_90
+P minecraft:jigsaw -639 44 672 -624 49 685 -1 0
+Q minecraft:bastion/hoglin_stable/stairs/stairs_2_1 -639 44 685 counterclockwise_90
+P minecraft:jigsaw -647 38 672 -640 43 685 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/inner_1 -647 38 685 counterclockwise_90
+P minecraft:jigsaw -609 39 658 -609 39 658 -1 0
+Q minecraft:bastion/blocks/air -609 39 658 none
+P minecraft:jigsaw -613 39 662 -612 41 663 -1 0
+Q minecraft:bastion/mobs/hoglin -613 39 663 counterclockwise_90
+P minecraft:jigsaw -653 39 663 -652 41 664 -1 0
+Q minecraft:bastion/mobs/hoglin -652 39 664 clockwise_180
+P minecraft:jigsaw -649 39 664 -649 39 664 -1 0
+Q minecraft:bastion/blocks/air -649 39 664 clockwise_90
+P minecraft:jigsaw -644 45 661 -643 47 662 -1 0
+Q minecraft:bastion/mobs/hoglin -644 45 662 counterclockwise_90
+P minecraft:jigsaw -655 44 656 -648 49 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/outer_2 -648 44 656 clockwise_90
+P minecraft:jigsaw -623 50 656 -616 55 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/inner_1 -616 50 656 clockwise_90
+P minecraft:jigsaw -647 50 656 -640 55 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/inner_1 -640 50 656 clockwise_90
+P minecraft:jigsaw -620 45 660 -619 47 661 -1 0
+Q minecraft:bastion/mobs/hoglin -620 45 661 counterclockwise_90
+P minecraft:jigsaw -615 44 656 -608 49 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/outer_3 -608 44 656 clockwise_90
+P minecraft:jigsaw -609 33 681 -608 35 682 -1 0
+Q minecraft:bastion/mobs/hoglin -608 33 681 clockwise_90
+P minecraft:jigsaw -652 33 679 -652 35 679 -1 0
+Q minecraft:bastion/mobs/sword_piglin -652 33 679 clockwise_90
+P minecraft:jigsaw -653 33 680 -653 35 680 -1 0
+Q minecraft:bastion/mobs/sword_piglin -653 33 680 clockwise_180
+P minecraft:jigsaw -621 39 678 -621 39 678 -1 0
+Q minecraft:bastion/mobs/empty -621 39 678 counterclockwise_90
+P minecraft:jigsaw -619 39 679 -619 41 679 -1 0
+Q minecraft:bastion/mobs/melee_piglin -619 39 679 counterclockwise_90
+P minecraft:jigsaw -615 38 672 -608 43 685 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/outer_1 -615 38 685 counterclockwise_90
+P minecraft:jigsaw -621 39 681 -621 41 681 -1 0
+Q minecraft:bastion/mobs/melee_piglin -621 39 681 clockwise_90
+P minecraft:jigsaw -639 50 672 -624 55 685 -1 0
+Q minecraft:bastion/hoglin_stable/stairs/stairs_3_1 -639 50 685 counterclockwise_90
+P minecraft:jigsaw -623 44 672 -616 49 685 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/inner_4 -623 44 685 counterclockwise_90
+P minecraft:jigsaw -647 44 674 -640 49 685 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/inner_3 -647 44 685 counterclockwise_90
+P minecraft:jigsaw -644 39 679 -643 41 680 -1 0
+Q minecraft:bastion/mobs/hoglin -643 39 679 clockwise_90
+P minecraft:jigsaw -655 38 674 -648 43 685 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/outer_3 -655 38 685 counterclockwise_90
+P minecraft:jigsaw -650 45 662 -650 45 662 -1 0
+Q minecraft:bastion/mobs/empty -650 45 662 counterclockwise_90
+P minecraft:jigsaw -615 50 656 -608 55 667 -1 0
+Q minecraft:bastion/hoglin_stable/small_stables/outer_3 -608 50 656 clockwise_90
+P minecraft:jigsaw -620 51 661 -619 53 662 -1 0
+Q minecraft:bastion/mobs/hoglin -620 51 662 counterclockwise_90
+P minecraft:jigsaw -655 50 656 -648 55 669 -1 0
+Q minecraft:bastion/hoglin_stable/large_stables/outer_2 -648 50 656 clockwise_90
+P minecraft:jigsaw -646 51 664 -646 51 664 -1 0
+Q minecraft:bastion/blocks/gold -646 51 664 clockwise_180
+P minecraft:jigsaw -643 51 661 -643 51 661 -1 0
+Q minecraft:bastion/mobs/empty -643 51 661 clockwise_180
+C -646 38 647 minecraft:chest minecraft:chests/bastion_other -1424794525466732012
+C -644 58 644 minecraft:chest minecraft:chests/bastion_other -5671758971673524225
+C -645 33 657 minecraft:chest minecraft:chests/bastion_hoglin_stable 7225824951016031589
+C -631 72 647 minecraft:chest minecraft:chests/bastion_other -8560474622223900197
+C -637 35 652 minecraft:chest minecraft:chests/bastion_other 2616076633820476697
+C -635 72 647 minecraft:chest minecraft:chests/bastion_other 4090162163092526648
+C -632 72 647 minecraft:chest minecraft:chests/bastion_other -162614834405449962
+C -614 38 647 minecraft:chest minecraft:chests/bastion_other 3810268816293998125
+C -612 58 644 minecraft:chest minecraft:chests/bastion_other -2718402331286292857
+C -617 39 682 minecraft:chest minecraft:chests/bastion_hoglin_stable -8064927101474531391
+W 42
+S bastion_remnant -21 47 -336 32 707 -287 87 773
+P minecraft:jigsaw -336 32 707 -291 55 752 -1 0
+Q minecraft:bastion/units/air_base -336 32 752 counterclockwise_90
+P minecraft:jigsaw -317 32 723 -307 39 733 -1 0
+Q minecraft:bastion/units/center_pieces/center_1 -317 32 733 counterclockwise_90
+P minecraft:jigsaw -321 32 744 -310 38 752 -1 0
+Q minecraft:bastion/units/wall_units/edge_0_large -321 32 744 none
+P minecraft:jigsaw -318 32 753 -303 55 768 -1 0
+Q minecraft:bastion/units/walls/wall_base -318 32 753 none
+P minecraft:jigsaw -314 32 734 -312 33 735 -1 0
+Q minecraft:bastion/units/pathways/pathway_wall_0 -314 32 734 none
+P minecraft:jigsaw -306 32 727 -305 33 729 -1 0
+Q minecraft:bastion/units/pathways/pathway_0 -306 32 729 counterclockwise_90
+P minecraft:jigsaw -319 32 728 -318 33 730 -1 0
+Q minecraft:bastion/units/pathways/pathway_0 -318 32 728 clockwise_90
+P minecraft:jigsaw -312 32 721 -310 33 722 -1 0
+Q minecraft:bastion/units/pathways/pathway_0 -310 32 722 clockwise_180
+P minecraft:jigsaw -325 32 736 -314 38 743 -1 0
+Q minecraft:bastion/units/wall_units/unit_0 -325 32 736 none
+P minecraft:jigsaw -309 32 741 -298 38 748 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -298 32 748 clockwise_180
+P minecraft:jigsaw -322 39 743 -311 45 750 -1 0
+Q minecraft:bastion/units/stages/rot/stage_1_0 -322 39 743 none
+P minecraft:jigsaw -318 56 753 -303 87 768 -1 0
+Q minecraft:bastion/units/ramparts/ramparts_0 -318 56 768 counterclockwise_90
+P minecraft:jigsaw -302 32 753 -287 55 768 -1 0
+Q minecraft:bastion/units/walls/connected_wall -302 32 753 none
+P minecraft:jigsaw -314 40 760 -314 40 760 -1 0
+Q minecraft:bastion/mobs/empty -314 40 760 clockwise_180
+P minecraft:jigsaw -314 38 763 -314 40 763 -1 0
+Q minecraft:bastion/mobs/sword_piglin -314 38 763 clockwise_180
+P minecraft:jigsaw -313 39 761 -313 41 761 -1 0
+Q minecraft:bastion/mobs/sword_piglin -313 39 761 none
+P minecraft:jigsaw -305 44 756 -305 46 756 -1 0
+Q minecraft:bastion/mobs/sword_piglin -305 44 756 none
+P minecraft:jigsaw -307 51 767 -307 53 767 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -307 51 767 counterclockwise_90
+P minecraft:jigsaw -316 35 756 -316 37 756 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -316 35 756 none
+P minecraft:jigsaw -306 51 765 -306 51 765 -1 0
+Q minecraft:bastion/mobs/empty -306 51 765 clockwise_90
+P minecraft:jigsaw -304 32 724 -297 38 735 -1 0
+Q minecraft:bastion/units/stages/stage_0_2 -304 32 735 counterclockwise_90
+P minecraft:jigsaw -327 32 724 -320 38 735 -1 0
+Q minecraft:bastion/units/stages/stage_0_2 -320 32 724 clockwise_90
+P minecraft:jigsaw -315 32 713 -304 38 720 -1 0
+Q minecraft:bastion/units/stages/stage_0_3 -304 32 720 clockwise_180
+P minecraft:jigsaw -327 39 735 -316 45 742 -1 0
+Q minecraft:bastion/units/stages/stage_1_0 -327 39 735 none
+P minecraft:jigsaw -315 33 741 -315 33 741 -1 0
+Q minecraft:bastion/blocks/air -315 33 741 counterclockwise_90
+P minecraft:jigsaw -307 39 740 -300 45 751 -1 0
+Q minecraft:bastion/units/stages/stage_1_2 -307 39 751 counterclockwise_90
+P minecraft:jigsaw -320 46 741 -313 52 752 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -313 46 741 clockwise_90
+P minecraft:jigsaw -318 69 769 -303 87 773 -1 0
+Q minecraft:bastion/units/rampart_plates/plate_0 -318 69 773 counterclockwise_90
+P minecraft:jigsaw -309 73 761 -309 75 761 -1 0
+Q minecraft:bastion/mobs/melee_piglin -309 73 761 clockwise_90
+P minecraft:jigsaw -309 73 758 -309 75 758 -1 0
+Q minecraft:bastion/mobs/melee_piglin -309 73 758 clockwise_90
+P minecraft:jigsaw -313 73 760 -313 75 760 -1 0
+Q minecraft:bastion/mobs/sword_piglin -313 73 760 counterclockwise_90
+P minecraft:jigsaw -306 73 759 -306 75 759 -1 0
+Q minecraft:bastion/mobs/sword_piglin -306 73 759 clockwise_180
+P minecraft:jigsaw -300 46 760 -300 48 760 -1 0
+Q minecraft:bastion/mobs/melee_piglin -300 46 760 clockwise_180
+P minecraft:jigsaw -290 41 763 -290 43 763 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -290 41 763 clockwise_90
+P minecraft:jigsaw -302 56 753 -287 87 768 -1 0
+Q minecraft:bastion/units/ramparts/ramparts_0 -302 56 768 counterclockwise_90
+P minecraft:jigsaw -294 37 759 -294 39 759 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -294 37 759 clockwise_90
+P minecraft:jigsaw -303 39 724 -296 45 735 -1 0
+Q minecraft:bastion/units/stages/stage_1_2 -303 39 735 counterclockwise_90
+P minecraft:jigsaw -300 36 733 -300 38 733 -1 0
+Q minecraft:bastion/mobs/melee_piglin -300 36 733 clockwise_90
+P minecraft:jigsaw -303 32 712 -296 38 723 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -303 32 723 counterclockwise_90
+P minecraft:jigsaw -298 36 728 -298 36 728 -1 0
+Q minecraft:bastion/blocks/gold -298 36 728 none
+P minecraft:jigsaw -303 36 731 -303 36 731 -1 0
+Q minecraft:bastion/mobs/empty -303 36 731 counterclockwise_90
+P minecraft:jigsaw -329 39 727 -318 45 734 -1 0
+Q minecraft:bastion/units/stages/stage_1_1 -318 39 734 clockwise_180
+P minecraft:jigsaw -330 32 716 -319 38 723 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -319 32 723 clockwise_180
+P minecraft:jigsaw -335 32 724 -328 38 735 -1 0
+Q minecraft:bastion/units/edges/edge_0 -328 32 724 clockwise_90
+P minecraft:jigsaw -324 36 726 -324 38 726 -1 0
+Q minecraft:bastion/mobs/melee_piglin -324 36 726 clockwise_90
+P minecraft:jigsaw -326 36 731 -326 36 731 -1 0
+Q minecraft:bastion/blocks/air -326 36 731 clockwise_180
+P minecraft:jigsaw -321 36 728 -321 38 728 -1 0
+Q minecraft:bastion/mobs/sword_piglin -321 36 728 clockwise_180
+P minecraft:jigsaw -316 39 713 -305 45 720 -1 0
+Q minecraft:bastion/units/stages/stage_1_2 -316 39 713 none
+P minecraft:jigsaw -310 34 719 -310 34 719 -1 0
+Q minecraft:bastion/mobs/empty -310 34 719 clockwise_180
+P minecraft:jigsaw -304 36 714 -304 36 714 -1 0
+Q minecraft:bastion/blocks/air -304 36 714 counterclockwise_90
+P minecraft:jigsaw -324 41 736 -324 43 736 -1 0
+Q minecraft:bastion/mobs/sword_piglin -324 41 736 clockwise_180
+P minecraft:jigsaw -320 40 740 -320 40 740 -1 0
+Q minecraft:bastion/blocks/air -320 40 740 clockwise_90
+P minecraft:jigsaw -308 46 742 -297 52 749 -1 0
+Q minecraft:bastion/units/stages/stage_2_1 -297 46 749 clockwise_180
+P minecraft:jigsaw -304 41 742 -304 43 742 -1 0
+Q minecraft:bastion/mobs/melee_piglin -304 41 742 none
+P minecraft:jigsaw -320 53 740 -313 55 751 -1 0
+Q minecraft:bastion/units/stages/stage_3_2 -320 53 751 counterclockwise_90
+P minecraft:jigsaw -314 48 743 -314 50 743 -1 0
+Q minecraft:bastion/mobs/sword_piglin -314 48 743 clockwise_180
+P minecraft:jigsaw -302 69 769 -287 87 773 -1 0
+Q minecraft:bastion/units/rampart_plates/plate_0 -302 69 773 counterclockwise_90
+P minecraft:jigsaw -293 73 758 -293 75 758 -1 0
+Q minecraft:bastion/mobs/melee_piglin -293 73 758 none
+P minecraft:jigsaw -293 73 761 -293 75 761 -1 0
+Q minecraft:bastion/mobs/melee_piglin -293 73 761 counterclockwise_90
+P minecraft:jigsaw -297 73 760 -297 75 760 -1 0
+Q minecraft:bastion/mobs/sword_piglin -297 73 760 clockwise_90
+P minecraft:jigsaw -290 73 759 -290 73 759 -1 0
+Q minecraft:bastion/mobs/empty -290 73 759 clockwise_90
+P minecraft:jigsaw -300 41 726 -300 43 726 -1 0
+Q minecraft:bastion/mobs/sword_piglin -300 41 726 none
+P minecraft:jigsaw -302 46 725 -295 52 736 -1 0
+Q minecraft:bastion/units/stages/stage_2_1 -302 46 736 counterclockwise_90
+P minecraft:jigsaw -304 39 712 -297 45 723 -1 0
+Q minecraft:bastion/units/stages/stage_1_1 -304 39 723 counterclockwise_90
+P minecraft:jigsaw -326 43 729 -326 43 729 -1 0
+Q minecraft:bastion/blocks/air -326 43 729 none
+P minecraft:jigsaw -328 46 724 -321 52 735 -1 0
+Q minecraft:bastion/units/stages/stage_2_1 -321 46 724 clockwise_90
+P minecraft:jigsaw -330 39 716 -319 45 723 -1 0
+Q minecraft:bastion/units/stages/stage_1_3 -319 39 723 clockwise_180
+P minecraft:jigsaw -333 32 736 -326 38 747 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -326 32 736 clockwise_90
+P minecraft:jigsaw -307 41 716 -307 43 716 -1 0
+Q minecraft:bastion/mobs/melee_piglin -307 41 716 clockwise_90
+P minecraft:jigsaw -314 46 712 -307 52 723 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -314 46 723 counterclockwise_90
+P minecraft:jigsaw -299 48 748 -299 50 748 -1 0
+Q minecraft:bastion/mobs/sword_piglin -299 48 748 counterclockwise_90
+P minecraft:jigsaw -307 53 742 -296 55 749 -1 0
+Q minecraft:bastion/units/stages/stage_3_1 -307 53 742 none
+P minecraft:jigsaw -304 53 727 -293 55 734 -1 0
+Q minecraft:bastion/units/stages/stage_3_1 -293 53 734 clockwise_180
+P minecraft:jigsaw -301 48 734 -301 50 734 -1 0
+Q minecraft:bastion/mobs/sword_piglin -301 48 734 none
+P minecraft:jigsaw -306 46 714 -295 52 721 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -306 46 714 none
+P minecraft:jigsaw -299 43 715 -299 43 715 -1 0
+Q minecraft:bastion/blocks/air -299 43 715 clockwise_90
+P minecraft:jigsaw -322 48 726 -322 50 726 -1 0
+Q minecraft:bastion/mobs/sword_piglin -322 48 726 clockwise_180
+P minecraft:jigsaw -330 53 725 -319 55 732 -1 0
+Q minecraft:bastion/units/stages/stage_3_3 -330 53 725 none
+P minecraft:jigsaw -323 43 722 -323 45 722 -1 0
+Q minecraft:bastion/mobs/sword_piglin -323 43 722 counterclockwise_90
+P minecraft:jigsaw -331 46 716 -320 52 723 -1 0
+Q minecraft:bastion/units/stages/stage_2_1 -331 46 716 none
+P minecraft:jigsaw -326 43 717 -326 43 717 -1 0
+Q minecraft:bastion/blocks/air -326 43 717 none
+P minecraft:jigsaw -324 41 719 -324 43 719 -1 0
+Q minecraft:bastion/mobs/sword_piglin -324 41 719 clockwise_180
+P minecraft:jigsaw -313 48 721 -313 50 721 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -313 48 721 clockwise_180
+P minecraft:jigsaw -314 53 712 -307 55 723 -1 0
+Q minecraft:bastion/units/stages/stage_3_3 -314 53 723 counterclockwise_90
+P minecraft:jigsaw -306 54 744 -306 54 744 -1 0
+Q minecraft:bastion/blocks/gold -306 54 744 clockwise_90
+C -326 36 725 minecraft:chest minecraft:chests/bastion_other -7483851387103923203
+C -309 40 719 minecraft:chest minecraft:chests/bastion_other -58385782495939678
+C -308 33 727 minecraft:chest minecraft:chests/bastion_other -8426894850673681270
+C -310 73 761 minecraft:chest minecraft:chests/bastion_other 7577850335518053883
+C -311 73 761 minecraft:chest minecraft:chests/bastion_other 7139019267555503813
+C -306 73 761 minecraft:chest minecraft:chests/bastion_other -7609408601450969405
+C -315 36 758 minecraft:chest minecraft:chests/bastion_other 7031944518777954325
+C -316 36 758 minecraft:chest minecraft:chests/bastion_other 1905476050429698393
+C -298 36 734 minecraft:chest minecraft:chests/bastion_other -9039359436786740371
+C -297 40 728 minecraft:chest minecraft:chests/bastion_other 8296865063057143811
+C -301 40 744 minecraft:chest minecraft:chests/bastion_other -4246632040280588499
+C -294 73 761 minecraft:chest minecraft:chests/bastion_other -799766542143163136
+C -295 73 761 minecraft:chest minecraft:chests/bastion_other 2429070845693149160
+C -290 73 761 minecraft:chest minecraft:chests/bastion_other 5338617544962098807
+W 2024
+S bastion_remnant -27 36 -470 29 539 -395 102 578
+P minecraft:jigsaw -432 32 539 -395 79 576 -1 0
+Q minecraft:bastion/treasure/big_air_full -432 32 576 counterclockwise_90
+P minecraft:jigsaw -451 65 551 -433 82 570 -1 0
+Q minecraft:bastion/treasure/entrances/entrance_0 -451 65 551 none
+P minecraft:jigsaw -425 32 546 -402 42 569 -1 0
+Q minecraft:bastion/treasure/bases/lava_basin -425 32 569 counterclockwise_90
+P minecraft:jigsaw -468 53 551 -452 84 564 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_main -468 53 551 none
+P minecraft:jigsaw -448 68 558 -448 70 558 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -448 68 558 counterclockwise_90
+P minecraft:jigsaw -430 32 546 -426 47 569 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_0 -430 32 546 none
+P minecraft:jigsaw -425 32 570 -402 47 574 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_2 -425 32 574 counterclockwise_90
+P minecraft:jigsaw -425 32 541 -402 47 545 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_0 -402 32 541 clockwise_90
+P minecraft:jigsaw -417 33 555 -410 38 561 -1 0
+Q minecraft:bastion/treasure/bases/centers/center_2 -417 33 561 counterclockwise_90
+P minecraft:jigsaw -401 32 546 -397 47 569 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_0 -397 32 569 clockwise_180
+P minecraft:jigsaw -425 43 557 -421 47 558 -1 0
+Q minecraft:bastion/treasure/stairs/lower_stairs -425 43 558 counterclockwise_90
+P minecraft:jigsaw -414 43 557 -413 77 558 -1 0
+Q minecraft:bastion/treasure/brains/center_brain -414 43 558 counterclockwise_90
+P minecraft:jigsaw -417 43 557 -417 45 557 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -417 43 557 clockwise_90
+P minecraft:jigsaw -405 43 557 -405 45 557 -1 0
+Q minecraft:bastion/mobs/sword_piglin -405 43 557 none
+P minecraft:jigsaw -455 54 556 -455 56 556 -1 0
+Q minecraft:bastion/mobs/sword_piglin -455 54 556 clockwise_90
+P minecraft:jigsaw -456 82 559 -456 84 559 -1 0
+Q minecraft:bastion/mobs/sword_piglin -456 82 559 counterclockwise_90
+P minecraft:jigsaw -451 29 551 -433 64 564 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_side -451 29 551 none
+P minecraft:jigsaw -457 82 555 -457 84 555 -1 0
+Q minecraft:bastion/mobs/melee_piglin -457 82 555 clockwise_90
+P minecraft:jigsaw -470 53 565 -454 83 578 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_side -470 53 565 none
+P minecraft:jigsaw -467 29 551 -452 52 564 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 -467 29 551 none
+P minecraft:jigsaw -468 85 551 -452 102 564 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall -468 85 551 none
+P minecraft:jigsaw -456 82 557 -456 84 557 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -456 82 557 counterclockwise_90
+P minecraft:jigsaw -425 47 548 -425 47 548 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 47 548 counterclockwise_90
+P minecraft:jigsaw -430 32 570 -426 47 574 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -430 32 574 counterclockwise_90
+P minecraft:jigsaw -432 32 546 -431 47 569 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -432 32 546 none
+P minecraft:jigsaw -430 32 541 -426 47 545 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -430 32 541 none
+P minecraft:jigsaw -428 38 568 -428 40 568 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -428 38 568 counterclockwise_90
+P minecraft:jigsaw -428 38 549 -428 40 549 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -428 38 549 none
+P minecraft:jigsaw -425 46 565 -421 47 568 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 -425 46 568 counterclockwise_90
+P minecraft:jigsaw -405 38 573 -405 38 573 -1 0
+Q minecraft:bastion/mobs/empty -405 38 573 clockwise_90
+P minecraft:jigsaw -401 32 570 -397 47 574 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -397 32 574 clockwise_180
+P minecraft:jigsaw -419 38 573 -419 40 573 -1 0
+Q minecraft:bastion/mobs/melee_piglin -419 38 573 none
+P minecraft:jigsaw -425 32 575 -402 47 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -425 32 576 counterclockwise_90
+P minecraft:jigsaw -410 38 572 -410 40 572 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -410 38 572 clockwise_90
+P minecraft:jigsaw -404 47 546 -404 47 546 -1 0
+Q minecraft:bastion/treasure/extensions/empty -404 47 546 none
+P minecraft:jigsaw -425 32 539 -402 47 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -402 32 539 clockwise_90
+P minecraft:jigsaw -405 38 543 -405 40 543 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -405 38 543 clockwise_90
+P minecraft:jigsaw -401 32 541 -397 47 545 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -397 32 541 clockwise_90
+P minecraft:jigsaw -424 38 543 -424 40 543 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -424 38 543 none
+P minecraft:jigsaw -421 47 546 -421 47 546 -1 0
+Q minecraft:bastion/treasure/extensions/empty -421 47 546 none
+P minecraft:jigsaw -411 35 557 -411 37 557 -1 0
+Q minecraft:bastion/mobs/sword_piglin -411 35 557 counterclockwise_90
+P minecraft:jigsaw -416 35 560 -416 37 560 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -416 35 560 clockwise_90
+P minecraft:jigsaw -402 47 550 -402 47 550 -1 0
+Q minecraft:bastion/treasure/extensions/empty -402 47 550 clockwise_90
+P minecraft:jigsaw -399 38 547 -399 40 547 -1 0
+Q minecraft:bastion/mobs/sword_piglin -399 38 547 clockwise_90
+P minecraft:jigsaw -396 32 546 -395 47 569 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -395 32 569 clockwise_180
+P minecraft:jigsaw -399 38 566 -399 40 566 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -399 38 566 clockwise_90
+P minecraft:jigsaw -402 47 567 -402 47 567 -1 0
+Q minecraft:bastion/treasure/extensions/empty -402 47 567 clockwise_90
+P minecraft:jigsaw -414 63 559 -414 63 569 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -414 63 569 counterclockwise_90
+P minecraft:jigsaw -425 63 557 -415 63 557 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top_entrance -425 63 557 none
+P minecraft:jigsaw -413 63 546 -413 63 556 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -413 63 546 clockwise_90
+P minecraft:jigsaw -412 48 558 -402 48 558 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -402 48 558 clockwise_180
+P minecraft:jigsaw -425 78 546 -402 79 569 -1 0
+Q minecraft:bastion/treasure/roofs/center_roof -425 78 546 none
+P minecraft:jigsaw -425 48 557 -415 48 557 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -425 48 557 none
+P minecraft:jigsaw -412 63 558 -402 63 558 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -402 63 558 clockwise_180
+P minecraft:jigsaw -413 48 546 -413 48 556 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -413 48 546 clockwise_90
+P minecraft:jigsaw -414 48 559 -414 48 569 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -414 48 569 counterclockwise_90
+P minecraft:jigsaw -458 54 568 -458 56 568 -1 0
+Q minecraft:bastion/mobs/sword_piglin -458 54 568 clockwise_180
+P minecraft:jigsaw -453 29 565 -435 64 578 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_main -453 29 565 none
+P minecraft:jigsaw -469 29 565 -454 52 578 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 -469 29 565 none
+P minecraft:jigsaw -455 62 572 -455 64 572 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -455 62 572 counterclockwise_90
+P minecraft:jigsaw -459 81 570 -459 83 570 -1 0
+Q minecraft:bastion/mobs/melee_piglin -459 81 570 none
+P minecraft:jigsaw -459 81 574 -459 83 574 -1 0
+Q minecraft:bastion/mobs/sword_piglin -459 81 574 clockwise_180
+P minecraft:jigsaw -457 81 572 -457 83 572 -1 0
+Q minecraft:bastion/mobs/melee_piglin -457 81 572 counterclockwise_90
+P minecraft:jigsaw -470 84 565 -454 101 578 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall -470 84 565 none
+P minecraft:jigsaw -430 32 575 -426 47 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -426 32 575 clockwise_90
+P minecraft:jigsaw -432 32 570 -431 47 574 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -431 32 574 clockwise_180
+P minecraft:jigsaw -430 32 539 -426 47 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -430 32 540 counterclockwise_90
+P minecraft:jigsaw -432 32 541 -431 47 545 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -431 32 545 clockwise_180
+P minecraft:jigsaw -396 32 570 -395 47 574 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -396 32 570 none
+P minecraft:jigsaw -401 32 575 -397 47 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -397 32 575 clockwise_90
+P minecraft:jigsaw -401 32 539 -397 47 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -401 32 540 counterclockwise_90
+P minecraft:jigsaw -396 32 541 -395 47 545 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -396 32 541 none
+P minecraft:jigsaw -425 63 570 -402 77 574 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_1 -425 63 574 counterclockwise_90
+P minecraft:jigsaw -430 63 546 -426 77 569 -1 0
+Q minecraft:bastion/treasure/walls/top/main_entrance -430 63 546 none
+P minecraft:jigsaw -425 63 541 -402 77 545 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -402 63 541 clockwise_90
+P minecraft:jigsaw -401 48 546 -397 62 569 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 -397 48 569 clockwise_180
+P minecraft:jigsaw -430 48 546 -426 62 569 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 -430 48 546 none
+P minecraft:jigsaw -401 63 546 -397 77 569 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -397 63 569 clockwise_180
+P minecraft:jigsaw -425 48 541 -402 62 545 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 -402 48 541 clockwise_90
+P minecraft:jigsaw -425 48 570 -402 62 574 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_0 -425 48 574 counterclockwise_90
+P minecraft:jigsaw -434 29 565 -433 64 578 -1 0
+Q minecraft:bastion/treasure/walls/lava_wall -434 29 565 none
+P minecraft:jigsaw -432 32 575 -431 47 576 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -431 32 575 clockwise_90
+P minecraft:jigsaw -432 32 539 -431 47 540 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -431 32 539 clockwise_90
+P minecraft:jigsaw -396 32 575 -395 47 576 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -396 32 575 none
+P minecraft:jigsaw -396 32 539 -395 47 540 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -396 32 540 counterclockwise_90
+P minecraft:jigsaw -410 66 554 -408 67 569 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -408 66 569 clockwise_180
+P minecraft:jigsaw -425 63 575 -402 79 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -425 63 576 counterclockwise_90
+P minecraft:jigsaw -406 66 566 -404 67 569 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -404 66 569 clockwise_180
+P minecraft:jigsaw -425 78 570 -402 79 574 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -425 78 574 counterclockwise_90
+P minecraft:jigsaw -420 68 572 -420 68 572 -1 0
+Q minecraft:bastion/mobs/empty -420 68 572 clockwise_90
+P minecraft:jigsaw -430 63 570 -426 77 574 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -430 63 574 counterclockwise_90
+P minecraft:jigsaw -401 63 570 -397 77 574 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -397 63 574 clockwise_180
+P minecraft:jigsaw -422 68 572 -422 68 572 -1 0
+Q minecraft:bastion/mobs/empty -422 68 572 clockwise_180
+P minecraft:jigsaw -430 78 546 -426 79 569 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -430 78 546 none
+P minecraft:jigsaw -428 68 558 -428 70 558 -1 0
+Q minecraft:bastion/mobs/melee_piglin -428 68 558 counterclockwise_90
+P minecraft:jigsaw -425 67 556 -425 67 556 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 67 556 counterclockwise_90
+P minecraft:jigsaw -427 68 557 -427 70 557 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -427 68 557 clockwise_90
+P minecraft:jigsaw -432 63 546 -431 79 569 -1 0
+Q minecraft:bastion/treasure/walls/entrance_wall -432 63 546 none
+P minecraft:jigsaw -425 67 561 -425 67 561 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 67 561 counterclockwise_90
+P minecraft:jigsaw -428 68 556 -428 70 556 -1 0
+Q minecraft:bastion/mobs/melee_piglin -428 68 556 none
+P minecraft:jigsaw -425 67 565 -425 67 565 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 67 565 counterclockwise_90
+P minecraft:jigsaw -425 71 552 -422 72 554 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -425 71 554 counterclockwise_90
+P minecraft:jigsaw -425 71 548 -422 72 550 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -425 71 550 counterclockwise_90
+P minecraft:jigsaw -430 63 541 -426 77 545 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -430 63 541 none
+P minecraft:jigsaw -417 77 546 -417 77 546 -1 0
+Q minecraft:bastion/treasure/extensions/empty -417 77 546 none
+P minecraft:jigsaw -425 63 539 -402 79 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -402 63 539 clockwise_90
+P minecraft:jigsaw -401 63 541 -397 77 545 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -397 63 541 clockwise_90
+P minecraft:jigsaw -410 76 546 -408 77 550 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -410 76 546 none
+P minecraft:jigsaw -406 76 546 -404 77 561 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -406 76 546 none
+P minecraft:jigsaw -425 78 541 -402 79 545 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -402 78 541 clockwise_90
+P minecraft:jigsaw -423 76 546 -421 77 550 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -423 76 546 none
+P minecraft:jigsaw -401 48 570 -397 62 574 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 -401 48 574 counterclockwise_90
+P minecraft:jigsaw -402 62 554 -402 62 554 -1 0
+Q minecraft:bastion/treasure/extensions/empty -402 62 554 clockwise_90
+P minecraft:jigsaw -408 61 561 -402 62 563 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -402 61 561 clockwise_90
+P minecraft:jigsaw -398 55 568 -398 57 568 -1 0
+Q minecraft:bastion/mobs/melee_piglin -398 55 568 counterclockwise_90
+P minecraft:jigsaw -396 48 546 -395 62 569 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -395 48 569 clockwise_180
+P minecraft:jigsaw -408 61 548 -402 62 550 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -402 61 548 clockwise_90
+P minecraft:jigsaw -399 59 549 -399 61 549 -1 0
+Q minecraft:bastion/mobs/sword_piglin -399 59 549 clockwise_90
+P minecraft:jigsaw -401 48 541 -397 62 545 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 -397 48 545 clockwise_180
+P minecraft:jigsaw -402 48 552 -402 48 552 -1 0
+Q minecraft:bastion/treasure/extensions/empty -402 48 552 clockwise_90
+P minecraft:jigsaw -417 61 565 -402 62 567 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -402 61 565 clockwise_90
+P minecraft:jigsaw -398 55 565 -398 57 565 -1 0
+Q minecraft:bastion/mobs/melee_piglin -398 55 565 clockwise_90
+P minecraft:jigsaw -412 53 556 -402 54 559 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_2 -402 53 556 clockwise_90
+P minecraft:jigsaw -425 62 548 -425 62 548 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 62 548 counterclockwise_90
+P minecraft:jigsaw -432 48 546 -431 62 569 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -432 48 546 none
+P minecraft:jigsaw -428 59 566 -428 61 566 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -428 59 566 clockwise_90
+P minecraft:jigsaw -425 62 565 -425 62 565 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 62 565 counterclockwise_90
+P minecraft:jigsaw -425 61 561 -421 62 563 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -425 61 563 counterclockwise_90
+P minecraft:jigsaw -430 48 541 -426 62 545 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 -426 48 541 clockwise_90
+P minecraft:jigsaw -429 55 547 -429 57 547 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -429 55 547 clockwise_180
+P minecraft:jigsaw -425 48 563 -425 48 563 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 48 563 counterclockwise_90
+P minecraft:jigsaw -425 54 556 -425 54 556 -1 0
+Q minecraft:bastion/treasure/extensions/empty -425 54 556 counterclockwise_90
+P minecraft:jigsaw -425 61 552 -419 62 554 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -425 61 554 counterclockwise_90
+P minecraft:jigsaw -430 48 570 -426 62 574 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 -430 48 570 none
+P minecraft:jigsaw -429 55 550 -429 57 550 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -429 55 550 clockwise_90
+P minecraft:jigsaw -402 77 550 -402 77 550 -1 0
+Q minecraft:bastion/treasure/extensions/empty -402 77 550 clockwise_90
+P minecraft:jigsaw -402 77 563 -402 77 563 -1 0
+Q minecraft:bastion/treasure/extensions/empty -402 77 563 clockwise_90
+P minecraft:jigsaw -396 63 546 -395 79 569 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -395 63 569 clockwise_180
+P minecraft:jigsaw -402 77 554 -402 77 554 -1 0
+Q minecraft:bastion/treasure/extensions/empty -402 77 554 clockwise_90
+P minecraft:jigsaw -401 78 546 -397 79 569 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -397 78 569 clockwise_180
+P minecraft:jigsaw -408 76 565 -402 77 567 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -402 76 565 clockwise_90
+P minecraft:jigsaw -425 48 539 -402 62 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -402 48 539 clockwise_90
+P minecraft:jigsaw -422 59 543 -422 61 543 -1 0
+Q minecraft:bastion/mobs/sword_piglin -422 59 543 counterclockwise_90
+P minecraft:jigsaw -406 55 542 -406 57 542 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -406 55 542 counterclockwise_90
+P minecraft:jigsaw -408 62 546 -408 62 546 -1 0
+Q minecraft:bastion/treasure/extensions/empty -408 62 546 none
+P minecraft:jigsaw -421 62 546 -421 62 546 -1 0
+Q minecraft:bastion/treasure/extensions/empty -421 62 546 none
+P minecraft:jigsaw -419 61 546 -417 62 550 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -419 61 546 none
+P minecraft:jigsaw -404 62 546 -404 62 546 -1 0
+Q minecraft:bastion/treasure/extensions/empty -404 62 546 none
+P minecraft:jigsaw -415 53 546 -412 54 552 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_0 -415 53 546 none
+P minecraft:jigsaw -419 48 546 -419 48 546 -1 0
+Q minecraft:bastion/treasure/extensions/empty -419 48 546 none
+P minecraft:jigsaw -403 55 542 -403 57 542 -1 0
+Q minecraft:bastion/mobs/sword_piglin -403 55 542 clockwise_90
+P minecraft:jigsaw -406 58 569 -406 58 569 -1 0
+Q minecraft:bastion/treasure/extensions/empty -406 58 569 clockwise_180
+P minecraft:jigsaw -410 57 563 -408 58 569 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -408 57 569 clockwise_180
+P minecraft:jigsaw -404 59 572 -404 61 572 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -404 59 572 counterclockwise_90
+P minecraft:jigsaw -415 50 573 -415 52 573 -1 0
+Q minecraft:bastion/mobs/sword_piglin -415 50 573 counterclockwise_90
+P minecraft:jigsaw -415 53 563 -412 54 569 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_0 -412 53 569 clockwise_180
+P minecraft:jigsaw -412 50 573 -412 52 573 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -412 50 573 clockwise_90
+P minecraft:jigsaw -408 62 569 -408 62 569 -1 0
+Q minecraft:bastion/treasure/extensions/empty -408 62 569 clockwise_180
+P minecraft:jigsaw -423 57 566 -421 58 569 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -421 57 569 clockwise_180
+P minecraft:jigsaw -422 62 569 -422 62 569 -1 0
+Q minecraft:bastion/treasure/extensions/empty -422 62 569 clockwise_180
+P minecraft:jigsaw -425 48 575 -402 62 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -425 48 576 counterclockwise_90
+P minecraft:jigsaw -430 78 570 -426 79 574 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -430 78 570 none
+P minecraft:jigsaw -432 63 570 -431 79 574 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -431 63 574 clockwise_180
+P minecraft:jigsaw -430 63 575 -426 79 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -426 63 575 clockwise_90
+P minecraft:jigsaw -401 63 575 -397 79 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -397 63 575 clockwise_90
+P minecraft:jigsaw -396 63 570 -395 79 574 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -396 63 570 none
+P minecraft:jigsaw -401 78 570 -397 79 574 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -397 78 574 clockwise_180
+P minecraft:jigsaw -430 78 541 -426 79 545 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -426 78 545 clockwise_180
+P minecraft:jigsaw -432 63 541 -431 79 545 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -431 63 545 clockwise_180
+P minecraft:jigsaw -430 63 539 -426 79 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -430 63 540 counterclockwise_90
+P minecraft:jigsaw -396 63 541 -395 79 545 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -396 63 541 none
+P minecraft:jigsaw -401 78 541 -397 79 545 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -401 78 541 none
+P minecraft:jigsaw -401 63 539 -397 79 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -401 63 540 counterclockwise_90
+P minecraft:jigsaw -396 48 570 -395 62 574 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -395 48 570 clockwise_90
+P minecraft:jigsaw -401 48 575 -397 62 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -397 48 576 clockwise_180
+P minecraft:jigsaw -396 48 541 -395 62 545 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -395 48 541 clockwise_90
+P minecraft:jigsaw -401 48 539 -397 62 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -401 48 539 none
+P minecraft:jigsaw -432 48 541 -431 62 545 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -432 48 545 counterclockwise_90
+P minecraft:jigsaw -430 48 539 -426 62 540 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -430 48 539 none
+P minecraft:jigsaw -432 48 570 -431 62 574 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -432 48 574 counterclockwise_90
+P minecraft:jigsaw -430 48 575 -426 62 576 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -426 48 576 clockwise_180
+C -457 82 557 minecraft:chest minecraft:chests/bastion_other 5023876826648029530
+C -455 82 559 minecraft:chest minecraft:chests/bastion_other -5474819552967370102
+C -459 82 571 minecraft:chest minecraft:chests/bastion_other -2242863516022670016
+C -459 82 572 minecraft:chest minecraft:chests/bastion_other 6251105807807491517
+C -427 38 548 minecraft:chest minecraft:chests/bastion_other 5770387069974033540
+C -404 38 544 minecraft:chest minecraft:chests/bastion_other 3777108133686967685
+C -403 59 571 minecraft:chest minecraft:chests/bastion_other -317647970889448448
+C -413 35 560 minecraft:chest minecraft:chests/bastion_treasure -7407172970428838531
+C -400 38 567 minecraft:chest minecraft:chests/bastion_other -3030330009067453012
+S bastion_remnant -44 -26 -725 32 -416 -659 87 -367
+P minecraft:jigsaw -704 32 -416 -659 55 -371 -1 0
+Q minecraft:bastion/units/air_base -704 32 -416 none
+P minecraft:jigsaw -720 32 -398 -705 55 -383 -1 0
+Q minecraft:bastion/units/walls/wall_base -705 32 -398 clockwise_90
+P minecraft:jigsaw -704 32 -401 -696 38 -390 -1 0
+Q minecraft:bastion/units/wall_units/edge_0_large -696 32 -401 clockwise_90
+P minecraft:jigsaw -685 32 -397 -675 38 -387 -1 0
+Q minecraft:bastion/units/center_pieces/center_0 -685 32 -397 none
+P minecraft:jigsaw -717 51 -386 -717 53 -386 -1 0
+Q minecraft:bastion/mobs/sword_piglin -717 51 -386 none
+P minecraft:jigsaw -708 44 -385 -708 46 -385 -1 0
+Q minecraft:bastion/mobs/sword_piglin -708 44 -385 clockwise_180
+P minecraft:jigsaw -719 51 -387 -719 53 -387 -1 0
+Q minecraft:bastion/mobs/sword_piglin -719 51 -387 counterclockwise_90
+P minecraft:jigsaw -715 38 -394 -715 40 -394 -1 0
+Q minecraft:bastion/mobs/sword_piglin -715 38 -394 counterclockwise_90
+P minecraft:jigsaw -720 32 -382 -705 55 -367 -1 0
+Q minecraft:bastion/units/walls/connected_wall -705 32 -382 clockwise_90
+P minecraft:jigsaw -708 35 -396 -708 37 -396 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -708 35 -396 clockwise_90
+P minecraft:jigsaw -720 56 -398 -705 87 -383 -1 0
+Q minecraft:bastion/units/ramparts/ramparts_0 -720 56 -398 none
+P minecraft:jigsaw -712 40 -394 -712 42 -394 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -712 40 -394 clockwise_90
+P minecraft:jigsaw -713 39 -393 -713 39 -393 -1 0
+Q minecraft:bastion/mobs/empty -713 39 -393 clockwise_180
+P minecraft:jigsaw -702 39 -402 -695 45 -391 -1 0
+Q minecraft:bastion/units/stages/rot/stage_1_0 -695 39 -402 clockwise_90
+P minecraft:jigsaw -695 32 -405 -688 38 -394 -1 0
+Q minecraft:bastion/units/wall_units/unit_0 -688 32 -405 clockwise_90
+P minecraft:jigsaw -701 32 -389 -694 38 -378 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -694 32 -389 clockwise_90
+P minecraft:jigsaw -674 32 -393 -673 33 -391 -1 0
+Q minecraft:bastion/units/pathways/pathway_0 -674 32 -391 counterclockwise_90
+P minecraft:jigsaw -687 32 -394 -686 33 -392 -1 0
+Q minecraft:bastion/units/pathways/pathway_wall_0 -686 32 -394 clockwise_90
+P minecraft:jigsaw -680 32 -386 -678 33 -385 -1 0
+Q minecraft:bastion/units/pathways/pathway_0 -680 32 -386 none
+P minecraft:jigsaw -680 32 -399 -678 33 -398 -1 0
+Q minecraft:bastion/units/pathways/pathway_0 -678 32 -398 clockwise_180
+P minecraft:jigsaw -720 56 -382 -705 77 -367 -1 0
+Q minecraft:bastion/units/ramparts/ramparts_1 -720 56 -382 none
+P minecraft:jigsaw -711 37 -374 -711 37 -374 -1 0
+Q minecraft:bastion/mobs/empty -711 37 -374 counterclockwise_90
+P minecraft:jigsaw -715 41 -370 -715 41 -370 -1 0
+Q minecraft:bastion/mobs/empty -715 41 -370 clockwise_180
+P minecraft:jigsaw -712 46 -380 -712 48 -380 -1 0
+Q minecraft:bastion/mobs/melee_piglin -712 46 -380 clockwise_90
+P minecraft:jigsaw -710 73 -389 -710 75 -389 -1 0
+Q minecraft:bastion/mobs/melee_piglin -710 73 -389 clockwise_90
+P minecraft:jigsaw -713 73 -389 -713 75 -389 -1 0
+Q minecraft:bastion/mobs/melee_piglin -713 73 -389 clockwise_180
+P minecraft:jigsaw -712 73 -393 -712 75 -393 -1 0
+Q minecraft:bastion/mobs/sword_piglin -712 73 -393 clockwise_90
+P minecraft:jigsaw -711 73 -386 -711 75 -386 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -711 73 -386 none
+P minecraft:jigsaw -725 69 -398 -721 87 -383 -1 0
+Q minecraft:bastion/units/rampart_plates/plate_0 -725 69 -398 none
+P minecraft:jigsaw -702 46 -401 -695 52 -390 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -702 46 -390 counterclockwise_90
+P minecraft:jigsaw -693 32 -413 -682 38 -406 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -682 32 -406 clockwise_180
+P minecraft:jigsaw -693 33 -395 -693 33 -395 -1 0
+Q minecraft:bastion/blocks/air -693 33 -395 clockwise_90
+P minecraft:jigsaw -694 39 -407 -687 45 -396 -1 0
+Q minecraft:bastion/units/stages/stage_1_2 -687 39 -407 clockwise_90
+P minecraft:jigsaw -702 39 -387 -691 45 -380 -1 0
+Q minecraft:bastion/units/stages/stage_1_3 -691 39 -380 clockwise_180
+P minecraft:jigsaw -672 32 -397 -665 38 -386 -1 0
+Q minecraft:bastion/units/stages/stage_0_0 -672 32 -386 counterclockwise_90
+P minecraft:jigsaw -685 32 -384 -674 38 -377 -1 0
+Q minecraft:bastion/units/stages/stage_0_2 -685 32 -384 none
+P minecraft:jigsaw -717 69 -374 -717 71 -374 -1 0
+Q minecraft:bastion/mobs/melee_piglin -717 69 -374 clockwise_180
+P minecraft:jigsaw -703 53 -398 -692 55 -391 -1 0
+Q minecraft:bastion/units/stages/stage_3_2 -703 53 -398 none
+P minecraft:jigsaw -701 48 -392 -701 50 -392 -1 0
+Q minecraft:bastion/mobs/sword_piglin -701 48 -392 none
+P minecraft:jigsaw -690 41 -398 -690 43 -398 -1 0
+Q minecraft:bastion/mobs/melee_piglin -690 41 -398 clockwise_180
+P minecraft:jigsaw -694 46 -407 -687 52 -396 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -694 46 -396 counterclockwise_90
+P minecraft:jigsaw -698 43 -386 -698 43 -386 -1 0
+Q minecraft:bastion/blocks/air -698 43 -386 none
+P minecraft:jigsaw -696 41 -384 -696 43 -384 -1 0
+Q minecraft:bastion/mobs/sword_piglin -696 41 -384 clockwise_180
+P minecraft:jigsaw -702 46 -388 -691 52 -381 -1 0
+Q minecraft:bastion/units/stages/stage_2_1 -691 46 -381 clockwise_180
+P minecraft:jigsaw -695 43 -381 -695 45 -381 -1 0
+Q minecraft:bastion/mobs/sword_piglin -695 43 -381 counterclockwise_90
+P minecraft:jigsaw -671 39 -397 -664 45 -386 -1 0
+Q minecraft:bastion/units/stages/stage_1_3 -671 39 -386 counterclockwise_90
+P minecraft:jigsaw -673 32 -409 -666 38 -398 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -673 32 -398 counterclockwise_90
+P minecraft:jigsaw -666 33 -393 -666 33 -393 -1 0
+Q minecraft:bastion/blocks/air -666 33 -393 clockwise_90
+P minecraft:jigsaw -670 32 -385 -663 38 -374 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -663 32 -385 clockwise_90
+P minecraft:jigsaw -671 34 -393 -671 36 -393 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -671 34 -393 clockwise_180
+P minecraft:jigsaw -683 39 -386 -676 45 -375 -1 0
+Q minecraft:bastion/units/stages/stage_1_0 -676 39 -386 clockwise_90
+P minecraft:jigsaw -683 36 -380 -683 38 -380 -1 0
+Q minecraft:bastion/mobs/melee_piglin -683 36 -380 none
+P minecraft:jigsaw -678 36 -378 -678 36 -378 -1 0
+Q minecraft:bastion/blocks/gold -678 36 -378 clockwise_90
+P minecraft:jigsaw -681 36 -383 -681 38 -383 -1 0
+Q minecraft:bastion/mobs/sword_piglin -681 36 -383 clockwise_90
+P minecraft:jigsaw -693 32 -389 -686 38 -378 -1 0
+Q minecraft:bastion/units/fillers/stage_0 -686 32 -389 clockwise_90
+P minecraft:jigsaw -693 48 -398 -693 50 -398 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -693 48 -398 clockwise_180
+P minecraft:jigsaw -693 48 -382 -693 50 -382 -1 0
+Q minecraft:bastion/mobs/sword_piglin -693 48 -382 counterclockwise_90
+P minecraft:jigsaw -699 53 -390 -692 55 -379 -1 0
+Q minecraft:bastion/units/stages/stage_3_0 -692 53 -390 clockwise_90
+P minecraft:jigsaw -665 43 -393 -665 43 -393 -1 0
+Q minecraft:bastion/blocks/air -665 43 -393 clockwise_90
+P minecraft:jigsaw -673 46 -395 -662 52 -388 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -673 46 -395 none
+P minecraft:jigsaw -667 41 -391 -667 43 -391 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -667 41 -391 clockwise_90
+P minecraft:jigsaw -670 43 -390 -670 45 -390 -1 0
+Q minecraft:bastion/mobs/sword_piglin -670 43 -390 none
+P minecraft:jigsaw -674 39 -410 -667 45 -399 -1 0
+Q minecraft:bastion/units/stages/stage_1_3 -667 39 -410 clockwise_90
+P minecraft:jigsaw -670 39 -385 -663 45 -374 -1 0
+Q minecraft:bastion/units/stages/stage_1_0 -663 39 -385 clockwise_90
+P minecraft:jigsaw -677 41 -383 -677 43 -383 -1 0
+Q minecraft:bastion/mobs/sword_piglin -677 41 -383 counterclockwise_90
+P minecraft:jigsaw -683 46 -385 -676 52 -374 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -683 46 -374 counterclockwise_90
+P minecraft:jigsaw -681 40 -379 -681 40 -379 -1 0
+Q minecraft:bastion/blocks/air -681 40 -379 clockwise_180
+P minecraft:jigsaw -671 48 -394 -671 50 -394 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -671 48 -394 counterclockwise_90
+P minecraft:jigsaw -671 53 -397 -664 55 -386 -1 0
+Q minecraft:bastion/units/stages/stage_3_2 -671 53 -386 counterclockwise_90
+P minecraft:jigsaw -668 43 -406 -668 45 -406 -1 0
+Q minecraft:bastion/mobs/melee_piglin -668 43 -406 clockwise_180
+P minecraft:jigsaw -671 41 -405 -671 43 -405 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -671 41 -405 counterclockwise_90
+P minecraft:jigsaw -673 43 -403 -673 43 -403 -1 0
+Q minecraft:bastion/blocks/air -673 43 -403 counterclockwise_90
+P minecraft:jigsaw -676 46 -408 -665 52 -401 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -665 46 -401 clockwise_180
+P minecraft:jigsaw -664 41 -382 -664 43 -382 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -664 41 -382 clockwise_90
+P minecraft:jigsaw -668 40 -378 -668 40 -378 -1 0
+Q minecraft:bastion/blocks/air -668 40 -378 clockwise_180
+P minecraft:jigsaw -673 46 -382 -662 52 -375 -1 0
+Q minecraft:bastion/units/stages/stage_2_0 -673 46 -382 none
+P minecraft:jigsaw -682 48 -376 -682 50 -376 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -682 48 -376 clockwise_180
+P minecraft:jigsaw -685 53 -382 -674 55 -375 -1 0
+Q minecraft:bastion/units/stages/stage_3_0 -674 53 -375 clockwise_180
+C -710 36 -396 minecraft:chest minecraft:chests/bastion_other 8550876200532242814
+C -710 36 -395 minecraft:chest minecraft:chests/bastion_other 4724648008885440332
+C -713 73 -390 minecraft:chest minecraft:chests/bastion_other -6809587059777526829
+C -713 73 -386 minecraft:chest minecraft:chests/bastion_other 1603555623560306870
+C -713 73 -391 minecraft:chest minecraft:chests/bastion_other -4645054264609071438
+C -717 69 -376 minecraft:chest minecraft:chests/bastion_other -49735433394773284
+C -693 40 -400 minecraft:chest minecraft:chests/bastion_other -1344612263726463441
+C -677 33 -394 minecraft:chest minecraft:chests/bastion_other 5768154103138792389
+C -684 36 -378 minecraft:chest minecraft:chests/bastion_other 756472156833259196
+W -7777
+S bastion_remnant -16 38 -294 29 571 -219 102 610
+P minecraft:jigsaw -256 32 571 -219 79 608 -1 0
+Q minecraft:bastion/treasure/big_air_full -256 32 608 counterclockwise_90
+P minecraft:jigsaw -275 65 583 -257 82 602 -1 0
+Q minecraft:bastion/treasure/entrances/entrance_0 -275 65 583 none
+P minecraft:jigsaw -249 32 578 -226 42 601 -1 0
+Q minecraft:bastion/treasure/bases/lava_basin -249 32 601 counterclockwise_90
+P minecraft:jigsaw -272 68 590 -272 70 590 -1 0
+Q minecraft:bastion/mobs/sword_piglin -272 68 590 clockwise_180
+P minecraft:jigsaw -292 53 583 -276 84 596 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_main -292 53 583 none
+P minecraft:jigsaw -229 43 589 -229 45 589 -1 0
+Q minecraft:bastion/mobs/melee_piglin -229 43 589 counterclockwise_90
+P minecraft:jigsaw -254 32 578 -250 47 601 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_3 -254 32 578 none
+P minecraft:jigsaw -249 32 602 -226 47 606 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 -249 32 606 counterclockwise_90
+P minecraft:jigsaw -249 43 589 -245 47 590 -1 0
+Q minecraft:bastion/treasure/stairs/lower_stairs -249 43 590 counterclockwise_90
+P minecraft:jigsaw -225 32 578 -221 47 601 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_0 -221 32 601 clockwise_180
+P minecraft:jigsaw -249 32 573 -226 47 577 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_3 -226 32 573 clockwise_90
+P minecraft:jigsaw -241 43 589 -241 45 589 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -241 43 589 clockwise_180
+P minecraft:jigsaw -241 33 587 -234 38 593 -1 0
+Q minecraft:bastion/treasure/bases/centers/center_1 -241 33 593 counterclockwise_90
+P minecraft:jigsaw -238 43 589 -237 77 590 -1 0
+Q minecraft:bastion/treasure/brains/center_brain -238 43 590 counterclockwise_90
+P minecraft:jigsaw -294 53 597 -278 83 610 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_side -294 53 597 none
+P minecraft:jigsaw -280 82 589 -280 84 589 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -280 82 589 clockwise_90
+P minecraft:jigsaw -291 29 583 -276 52 596 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 -291 29 583 none
+P minecraft:jigsaw -281 82 587 -281 84 587 -1 0
+Q minecraft:bastion/mobs/melee_piglin -281 82 587 counterclockwise_90
+P minecraft:jigsaw -292 85 583 -276 102 596 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall -292 85 583 none
+P minecraft:jigsaw -275 29 583 -257 64 596 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_side -275 29 583 none
+P minecraft:jigsaw -280 82 591 -280 84 591 -1 0
+Q minecraft:bastion/mobs/sword_piglin -280 82 591 counterclockwise_90
+P minecraft:jigsaw -279 54 588 -279 56 588 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -279 54 588 counterclockwise_90
+P minecraft:jigsaw -252 38 582 -252 40 582 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -252 38 582 clockwise_90
+P minecraft:jigsaw -254 32 602 -250 47 606 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -254 32 606 counterclockwise_90
+P minecraft:jigsaw -252 38 598 -252 40 598 -1 0
+Q minecraft:bastion/mobs/sword_piglin -252 38 598 none
+P minecraft:jigsaw -254 32 573 -250 47 577 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -254 32 573 none
+P minecraft:jigsaw -256 32 578 -255 47 601 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -256 32 578 none
+P minecraft:jigsaw -244 38 605 -244 40 605 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -244 38 605 none
+P minecraft:jigsaw -230 47 601 -230 47 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -230 47 601 clockwise_180
+P minecraft:jigsaw -246 38 605 -246 40 605 -1 0
+Q minecraft:bastion/mobs/melee_piglin -246 38 605 clockwise_180
+P minecraft:jigsaw -243 46 597 -240 47 601 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 -240 46 601 clockwise_180
+P minecraft:jigsaw -244 43 601 -244 43 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -244 43 601 clockwise_180
+P minecraft:jigsaw -233 43 601 -233 43 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -233 43 601 clockwise_180
+P minecraft:jigsaw -225 32 602 -221 47 606 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 -221 32 602 clockwise_90
+P minecraft:jigsaw -249 32 607 -226 47 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -249 32 608 counterclockwise_90
+P minecraft:jigsaw -225 32 573 -221 47 577 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 -225 32 573 none
+P minecraft:jigsaw -241 46 579 -226 47 582 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_3 -226 46 579 clockwise_90
+P minecraft:jigsaw -223 38 598 -223 40 598 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -223 38 598 counterclockwise_90
+P minecraft:jigsaw -220 32 578 -219 47 601 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -219 32 601 clockwise_180
+P minecraft:jigsaw -223 38 579 -223 40 579 -1 0
+Q minecraft:bastion/mobs/sword_piglin -223 38 579 clockwise_180
+P minecraft:jigsaw -226 47 599 -226 47 599 -1 0
+Q minecraft:bastion/treasure/extensions/empty -226 47 599 clockwise_90
+P minecraft:jigsaw -249 32 571 -226 47 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -226 32 571 clockwise_90
+P minecraft:jigsaw -230 38 575 -230 40 575 -1 0
+Q minecraft:bastion/mobs/sword_piglin -230 38 575 clockwise_180
+P minecraft:jigsaw -246 38 575 -246 40 575 -1 0
+Q minecraft:bastion/mobs/sword_piglin -246 38 575 clockwise_180
+P minecraft:jigsaw -238 36 588 -238 38 588 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -238 36 588 none
+P minecraft:jigsaw -237 36 588 -237 38 588 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -237 36 588 clockwise_90
+P minecraft:jigsaw -236 63 590 -226 63 590 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -226 63 590 clockwise_180
+P minecraft:jigsaw -237 48 578 -237 48 588 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -237 48 578 clockwise_90
+P minecraft:jigsaw -249 63 589 -239 63 589 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top_entrance -249 63 589 none
+P minecraft:jigsaw -249 48 589 -239 48 589 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -249 48 589 none
+P minecraft:jigsaw -237 63 578 -237 63 588 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -237 63 578 clockwise_90
+P minecraft:jigsaw -249 78 578 -226 79 601 -1 0
+Q minecraft:bastion/treasure/roofs/center_roof -249 78 578 none
+P minecraft:jigsaw -236 48 590 -226 48 590 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -226 48 590 clockwise_180
+P minecraft:jigsaw -238 63 591 -238 63 601 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -238 63 601 counterclockwise_90
+P minecraft:jigsaw -238 48 591 -238 48 601 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -238 48 601 counterclockwise_90
+P minecraft:jigsaw -293 29 597 -278 52 610 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 -293 29 597 none
+P minecraft:jigsaw -283 81 606 -283 83 606 -1 0
+Q minecraft:bastion/mobs/melee_piglin -283 81 606 none
+P minecraft:jigsaw -279 62 604 -279 64 604 -1 0
+Q minecraft:bastion/mobs/sword_piglin -279 62 604 none
+P minecraft:jigsaw -283 81 602 -283 83 602 -1 0
+Q minecraft:bastion/mobs/melee_piglin -283 81 602 none
+P minecraft:jigsaw -277 29 597 -259 64 610 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_main -277 29 597 none
+P minecraft:jigsaw -294 84 597 -278 101 610 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall -294 84 597 none
+P minecraft:jigsaw -282 54 600 -282 56 600 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -282 54 600 clockwise_180
+P minecraft:jigsaw -281 81 604 -281 83 604 -1 0
+Q minecraft:bastion/mobs/melee_piglin -281 81 604 clockwise_180
+P minecraft:jigsaw -254 32 607 -250 47 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -250 32 607 clockwise_90
+P minecraft:jigsaw -256 32 602 -255 47 606 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -255 32 606 clockwise_180
+P minecraft:jigsaw -254 32 571 -250 47 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -254 32 572 counterclockwise_90
+P minecraft:jigsaw -256 32 573 -255 47 577 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -255 32 577 clockwise_180
+P minecraft:jigsaw -225 32 607 -221 47 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -221 32 607 clockwise_90
+P minecraft:jigsaw -220 32 602 -219 47 606 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -220 32 602 none
+P minecraft:jigsaw -225 32 571 -221 47 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -225 32 572 counterclockwise_90
+P minecraft:jigsaw -220 32 573 -219 47 577 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -220 32 573 none
+P minecraft:jigsaw -225 63 578 -221 77 601 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -221 63 601 clockwise_180
+P minecraft:jigsaw -249 48 573 -226 62 577 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_2 -226 48 573 clockwise_90
+P minecraft:jigsaw -254 63 578 -250 77 601 -1 0
+Q minecraft:bastion/treasure/walls/top/main_entrance -254 63 578 none
+P minecraft:jigsaw -254 48 578 -250 62 601 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_2 -254 48 578 none
+P minecraft:jigsaw -249 63 573 -226 77 577 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -226 63 573 clockwise_90
+P minecraft:jigsaw -225 48 578 -221 62 601 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_2 -221 48 601 clockwise_180
+P minecraft:jigsaw -249 63 602 -226 77 606 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -249 63 606 counterclockwise_90
+P minecraft:jigsaw -249 48 602 -226 62 606 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 -249 48 606 counterclockwise_90
+P minecraft:jigsaw -258 29 597 -257 64 610 -1 0
+Q minecraft:bastion/treasure/walls/lava_wall -258 29 597 none
+P minecraft:jigsaw -256 32 607 -255 47 608 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -255 32 607 clockwise_90
+P minecraft:jigsaw -256 32 571 -255 47 572 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -255 32 571 clockwise_90
+P minecraft:jigsaw -220 32 607 -219 47 608 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -220 32 608 counterclockwise_90
+P minecraft:jigsaw -220 32 571 -219 47 572 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -220 32 572 counterclockwise_90
+P minecraft:jigsaw -226 77 586 -226 77 586 -1 0
+Q minecraft:bastion/treasure/extensions/empty -226 77 586 clockwise_90
+P minecraft:jigsaw -225 63 602 -221 77 606 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -221 63 606 clockwise_180
+P minecraft:jigsaw -225 78 578 -221 79 601 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -221 78 601 clockwise_180
+P minecraft:jigsaw -232 76 597 -226 77 599 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -226 76 597 clockwise_90
+P minecraft:jigsaw -220 63 578 -219 79 601 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -219 63 601 clockwise_180
+P minecraft:jigsaw -226 77 582 -226 77 582 -1 0
+Q minecraft:bastion/treasure/extensions/empty -226 77 582 clockwise_90
+P minecraft:jigsaw -229 76 593 -226 77 595 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -226 76 593 clockwise_90
+P minecraft:jigsaw -225 63 573 -221 77 577 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_1 -221 63 573 clockwise_90
+P minecraft:jigsaw -249 48 571 -226 62 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -226 48 571 clockwise_90
+P minecraft:jigsaw -254 48 573 -250 62 577 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 -250 48 573 clockwise_90
+P minecraft:jigsaw -248 59 574 -248 61 574 -1 0
+Q minecraft:bastion/mobs/sword_piglin -248 59 574 counterclockwise_90
+P minecraft:jigsaw -230 57 578 -228 58 593 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -230 57 578 none
+P minecraft:jigsaw -247 57 578 -245 58 581 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -247 57 578 none
+P minecraft:jigsaw -225 48 573 -221 62 577 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 -221 48 577 clockwise_180
+P minecraft:jigsaw -242 59 574 -242 61 574 -1 0
+Q minecraft:bastion/mobs/sword_piglin -242 59 574 clockwise_180
+P minecraft:jigsaw -249 71 580 -234 72 582 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -249 71 582 counterclockwise_90
+P minecraft:jigsaw -251 68 589 -251 70 589 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -251 68 589 clockwise_180
+P minecraft:jigsaw -249 71 584 -245 72 586 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -249 71 586 counterclockwise_90
+P minecraft:jigsaw -249 66 597 -245 67 599 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -249 66 599 counterclockwise_90
+P minecraft:jigsaw -252 68 590 -252 70 590 -1 0
+Q minecraft:bastion/mobs/sword_piglin -252 68 590 clockwise_90
+P minecraft:jigsaw -249 66 593 -246 67 595 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -249 66 595 counterclockwise_90
+P minecraft:jigsaw -254 78 578 -250 79 601 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -254 78 578 none
+P minecraft:jigsaw -249 67 588 -249 67 588 -1 0
+Q minecraft:bastion/treasure/extensions/empty -249 67 588 counterclockwise_90
+P minecraft:jigsaw -254 63 602 -250 77 606 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_1 -254 63 606 counterclockwise_90
+P minecraft:jigsaw -252 68 588 -252 70 588 -1 0
+Q minecraft:bastion/mobs/melee_piglin -252 68 588 counterclockwise_90
+P minecraft:jigsaw -254 63 573 -250 77 577 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -254 63 573 none
+P minecraft:jigsaw -256 63 578 -255 79 601 -1 0
+Q minecraft:bastion/treasure/walls/entrance_wall -256 63 578 none
+P minecraft:jigsaw -254 48 602 -250 62 606 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 -254 48 602 none
+P minecraft:jigsaw -249 58 580 -249 58 580 -1 0
+Q minecraft:bastion/treasure/extensions/empty -249 58 580 counterclockwise_90
+P minecraft:jigsaw -253 59 600 -253 61 600 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -253 59 600 clockwise_180
+P minecraft:jigsaw -249 57 597 -246 58 599 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -249 57 599 counterclockwise_90
+P minecraft:jigsaw -256 48 578 -255 62 601 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -256 48 578 none
+P minecraft:jigsaw -253 59 594 -253 61 594 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -253 59 594 clockwise_180
+P minecraft:jigsaw -241 77 578 -241 77 578 -1 0
+Q minecraft:bastion/treasure/extensions/empty -241 77 578 none
+P minecraft:jigsaw -249 63 571 -226 79 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -226 63 571 clockwise_90
+P minecraft:jigsaw -230 76 578 -228 77 581 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -230 76 578 none
+P minecraft:jigsaw -247 76 578 -245 77 593 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -247 76 578 none
+P minecraft:jigsaw -249 78 573 -226 79 577 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -226 78 573 clockwise_90
+P minecraft:jigsaw -234 76 578 -232 77 593 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -234 76 578 none
+P minecraft:jigsaw -225 48 602 -221 62 606 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 -225 48 606 counterclockwise_90
+P minecraft:jigsaw -226 58 582 -226 58 582 -1 0
+Q minecraft:bastion/treasure/extensions/empty -226 58 582 clockwise_90
+P minecraft:jigsaw -222 59 585 -222 61 585 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -222 59 585 clockwise_90
+P minecraft:jigsaw -226 58 599 -226 58 599 -1 0
+Q minecraft:bastion/treasure/extensions/empty -226 58 599 clockwise_90
+P minecraft:jigsaw -220 48 578 -219 62 601 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -219 48 601 clockwise_180
+P minecraft:jigsaw -222 59 579 -222 61 579 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -222 59 579 clockwise_180
+P minecraft:jigsaw -249 78 602 -226 79 606 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -249 78 606 counterclockwise_90
+P minecraft:jigsaw -242 66 597 -233 77 601 -1 0
+Q minecraft:bastion/treasure/extensions/house_1 -242 66 601 counterclockwise_90
+P minecraft:jigsaw -230 77 601 -230 77 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -230 77 601 clockwise_180
+P minecraft:jigsaw -249 63 607 -226 79 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -249 63 608 counterclockwise_90
+P minecraft:jigsaw -247 77 601 -247 77 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -247 77 601 clockwise_180
+P minecraft:jigsaw -243 77 601 -243 77 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -243 77 601 clockwise_180
+P minecraft:jigsaw -249 48 607 -226 62 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -249 48 608 counterclockwise_90
+P minecraft:jigsaw -239 53 597 -236 54 601 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 -236 53 601 clockwise_180
+P minecraft:jigsaw -245 55 605 -245 55 605 -1 0
+Q minecraft:bastion/mobs/empty -245 55 605 none
+P minecraft:jigsaw -248 55 605 -248 57 605 -1 0
+Q minecraft:bastion/mobs/melee_piglin -248 55 605 clockwise_180
+P minecraft:jigsaw -229 59 604 -229 61 604 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -229 59 604 clockwise_180
+P minecraft:jigsaw -230 61 586 -228 62 601 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -228 61 601 clockwise_180
+P minecraft:jigsaw -243 61 597 -241 62 601 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -241 61 601 clockwise_180
+P minecraft:jigsaw -232 48 601 -232 48 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -232 48 601 clockwise_180
+P minecraft:jigsaw -234 61 586 -232 62 601 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -232 61 601 clockwise_180
+P minecraft:jigsaw -247 62 601 -247 62 601 -1 0
+Q minecraft:bastion/treasure/extensions/empty -247 62 601 clockwise_180
+P minecraft:jigsaw -225 78 602 -221 79 606 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -221 78 602 clockwise_90
+P minecraft:jigsaw -225 63 607 -221 79 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -221 63 607 clockwise_90
+P minecraft:jigsaw -220 63 602 -219 79 606 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -220 63 602 none
+P minecraft:jigsaw -220 63 573 -219 79 577 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -220 63 573 none
+P minecraft:jigsaw -225 78 573 -221 79 577 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -221 78 577 clockwise_180
+P minecraft:jigsaw -225 63 571 -221 79 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -225 63 572 counterclockwise_90
+P minecraft:jigsaw -254 48 571 -250 62 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -254 48 571 none
+P minecraft:jigsaw -256 48 573 -255 62 577 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -256 48 577 counterclockwise_90
+P minecraft:jigsaw -225 48 571 -221 62 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -225 48 571 none
+P minecraft:jigsaw -220 48 573 -219 62 577 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -219 48 573 clockwise_90
+P minecraft:jigsaw -254 78 602 -250 79 606 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -254 78 602 none
+P minecraft:jigsaw -256 63 602 -255 79 606 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -255 63 606 clockwise_180
+P minecraft:jigsaw -254 63 607 -250 79 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -250 63 607 clockwise_90
+P minecraft:jigsaw -256 63 573 -255 79 577 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -255 63 577 clockwise_180
+P minecraft:jigsaw -254 63 571 -250 79 572 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -254 63 572 counterclockwise_90
+P minecraft:jigsaw -254 78 573 -250 79 577 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -254 78 573 none
+P minecraft:jigsaw -256 48 602 -255 62 606 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -256 48 606 counterclockwise_90
+P minecraft:jigsaw -254 48 607 -250 62 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -250 48 608 clockwise_180
+P minecraft:jigsaw -220 48 602 -219 62 606 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -219 48 602 clockwise_90
+P minecraft:jigsaw -225 48 607 -221 62 608 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -221 48 608 clockwise_180
+C -281 82 589 minecraft:chest minecraft:chests/bastion_other -8253121532465175867
+C -279 82 591 minecraft:chest minecraft:chests/bastion_other 1904156292522513337
+C -283 82 603 minecraft:chest minecraft:chests/bastion_other -5543340498903569216
+C -283 82 604 minecraft:chest minecraft:chests/bastion_other -1178013865952497195
+C -235 36 589 minecraft:chest minecraft:chests/bastion_treasure 8498968998627597687
+C -235 36 591 minecraft:chest minecraft:chests/bastion_treasure -3061055982140997196
+C -224 38 599 minecraft:chest minecraft:chests/bastion_other 6634353169599428643
+S bastion_remnant -48 12 -805 29 190 -730 102 229
+P minecraft:jigsaw -805 32 192 -768 79 229 -1 0
+Q minecraft:bastion/treasure/big_air_full -768 32 192 clockwise_90
+P minecraft:jigsaw -767 65 198 -749 82 217 -1 0
+Q minecraft:bastion/treasure/entrances/entrance_0 -749 65 217 clockwise_180
+P minecraft:jigsaw -798 32 199 -775 42 222 -1 0
+Q minecraft:bastion/treasure/bases/lava_basin -775 32 199 clockwise_90
+P minecraft:jigsaw -748 53 204 -732 84 217 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_main -732 53 217 clockwise_180
+P minecraft:jigsaw -752 68 210 -752 70 210 -1 0
+Q minecraft:bastion/mobs/sword_piglin -752 68 210 counterclockwise_90
+P minecraft:jigsaw -798 32 194 -775 47 198 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 -775 32 194 clockwise_90
+P minecraft:jigsaw -790 33 207 -783 38 213 -1 0
+Q minecraft:bastion/treasure/bases/centers/center_1 -783 33 207 clockwise_90
+P minecraft:jigsaw -795 43 211 -795 45 211 -1 0
+Q minecraft:bastion/mobs/sword_piglin -795 43 211 clockwise_90
+P minecraft:jigsaw -798 32 223 -775 47 227 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_0 -798 32 227 counterclockwise_90
+P minecraft:jigsaw -783 43 211 -783 45 211 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -783 43 211 clockwise_90
+P minecraft:jigsaw -803 32 199 -799 47 222 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 -803 32 199 none
+P minecraft:jigsaw -774 32 199 -770 47 222 -1 0
+Q minecraft:bastion/treasure/walls/bottom/wall_1 -770 32 222 clockwise_180
+P minecraft:jigsaw -787 43 210 -786 77 211 -1 0
+Q minecraft:bastion/treasure/brains/center_brain -786 43 210 clockwise_90
+P minecraft:jigsaw -779 43 210 -775 47 211 -1 0
+Q minecraft:bastion/treasure/stairs/lower_stairs -775 43 210 clockwise_90
+P minecraft:jigsaw -746 53 190 -730 83 203 -1 0
+Q minecraft:bastion/treasure/ramparts/mid_wall_side -730 53 203 clockwise_180
+P minecraft:jigsaw -748 85 204 -732 102 217 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall -732 85 217 clockwise_180
+P minecraft:jigsaw -744 82 209 -744 84 209 -1 0
+Q minecraft:bastion/mobs/melee_piglin -744 82 209 clockwise_90
+P minecraft:jigsaw -744 82 211 -744 84 211 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -744 82 211 clockwise_180
+P minecraft:jigsaw -767 29 204 -749 64 217 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_side -749 29 217 clockwise_180
+P minecraft:jigsaw -745 54 212 -745 56 212 -1 0
+Q minecraft:bastion/mobs/sword_piglin -745 54 212 counterclockwise_90
+P minecraft:jigsaw -748 29 204 -733 52 217 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 -733 29 217 clockwise_180
+P minecraft:jigsaw -743 82 213 -743 84 213 -1 0
+Q minecraft:bastion/mobs/melee_piglin -743 82 213 clockwise_180
+P minecraft:jigsaw -784 46 199 -781 47 205 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_0 -784 46 199 none
+P minecraft:jigsaw -798 46 199 -789 55 208 -1 0
+Q minecraft:bastion/treasure/extensions/fire_room -789 46 199 clockwise_90
+P minecraft:jigsaw -774 32 194 -770 47 198 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -770 32 194 clockwise_90
+P minecraft:jigsaw -803 32 194 -799 47 198 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 -803 32 198 counterclockwise_90
+P minecraft:jigsaw -780 38 195 -780 40 195 -1 0
+Q minecraft:bastion/mobs/sword_piglin -780 38 195 none
+P minecraft:jigsaw -778 38 195 -778 40 195 -1 0
+Q minecraft:bastion/mobs/sword_piglin -778 38 195 clockwise_90
+P minecraft:jigsaw -780 43 199 -780 43 199 -1 0
+Q minecraft:bastion/treasure/extensions/empty -780 43 199 none
+P minecraft:jigsaw -798 32 192 -775 47 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -775 32 192 clockwise_90
+P minecraft:jigsaw -791 43 199 -791 43 199 -1 0
+Q minecraft:bastion/treasure/extensions/empty -791 43 199 none
+P minecraft:jigsaw -787 36 212 -787 38 212 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -787 36 212 clockwise_90
+P minecraft:jigsaw -786 36 212 -786 38 212 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -786 36 212 none
+P minecraft:jigsaw -798 32 228 -775 47 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -798 32 229 counterclockwise_90
+P minecraft:jigsaw -803 32 223 -799 47 227 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_0 -799 32 227 clockwise_180
+P minecraft:jigsaw -776 38 225 -776 38 225 -1 0
+Q minecraft:bastion/mobs/empty -776 38 225 counterclockwise_90
+P minecraft:jigsaw -779 47 222 -779 47 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -779 47 222 clockwise_180
+P minecraft:jigsaw -774 32 223 -770 47 227 -1 0
+Q minecraft:bastion/treasure/corners/bottom/corner_1 -770 32 227 clockwise_180
+P minecraft:jigsaw -796 47 222 -796 47 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -796 47 222 clockwise_180
+P minecraft:jigsaw -795 38 225 -795 40 225 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -795 38 225 clockwise_90
+P minecraft:jigsaw -802 38 204 -802 38 204 -1 0
+Q minecraft:bastion/mobs/empty -802 38 204 counterclockwise_90
+P minecraft:jigsaw -798 46 218 -783 47 221 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_3 -798 46 221 counterclockwise_90
+P minecraft:jigsaw -798 43 215 -798 43 215 -1 0
+Q minecraft:bastion/treasure/extensions/empty -798 43 215 counterclockwise_90
+P minecraft:jigsaw -798 43 204 -798 43 204 -1 0
+Q minecraft:bastion/treasure/extensions/empty -798 43 204 counterclockwise_90
+P minecraft:jigsaw -805 32 199 -804 47 222 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -805 32 199 none
+P minecraft:jigsaw -802 38 202 -802 40 202 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -802 38 202 counterclockwise_90
+P minecraft:jigsaw -769 32 199 -768 47 222 -1 0
+Q minecraft:bastion/treasure/walls/outer/medium_outer_wall -768 32 222 clockwise_180
+P minecraft:jigsaw -775 47 216 -775 47 216 -1 0
+Q minecraft:bastion/treasure/extensions/empty -775 47 216 clockwise_90
+P minecraft:jigsaw -779 46 200 -775 47 203 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 -775 46 200 clockwise_90
+P minecraft:jigsaw -771 38 219 -771 40 219 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -771 38 219 none
+P minecraft:jigsaw -775 43 206 -775 43 206 -1 0
+Q minecraft:bastion/treasure/extensions/empty -775 43 206 clockwise_90
+P minecraft:jigsaw -775 43 217 -775 43 217 -1 0
+Q minecraft:bastion/treasure/extensions/empty -775 43 217 clockwise_90
+P minecraft:jigsaw -771 38 217 -771 40 217 -1 0
+Q minecraft:bastion/mobs/sword_piglin -771 38 217 clockwise_180
+P minecraft:jigsaw -787 48 212 -787 48 222 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -787 48 222 counterclockwise_90
+P minecraft:jigsaw -798 48 210 -788 48 210 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -798 48 210 none
+P minecraft:jigsaw -798 63 210 -788 63 210 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -798 63 210 none
+P minecraft:jigsaw -787 63 212 -787 63 222 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -787 63 222 counterclockwise_90
+P minecraft:jigsaw -785 63 211 -775 63 211 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top_entrance -775 63 211 clockwise_180
+P minecraft:jigsaw -786 48 199 -786 48 209 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -786 48 199 clockwise_90
+P minecraft:jigsaw -798 78 199 -775 79 222 -1 0
+Q minecraft:bastion/treasure/roofs/center_roof -775 78 222 clockwise_180
+P minecraft:jigsaw -786 63 199 -786 63 209 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_top -786 63 199 clockwise_90
+P minecraft:jigsaw -785 48 211 -775 48 211 -1 0
+Q minecraft:bastion/treasure/connectors/center_to_wall_middle -775 48 211 clockwise_180
+P minecraft:jigsaw -741 81 198 -741 83 198 -1 0
+Q minecraft:bastion/mobs/sword_piglin -741 81 198 counterclockwise_90
+P minecraft:jigsaw -745 62 196 -745 62 196 -1 0
+Q minecraft:bastion/mobs/empty -745 62 196 clockwise_180
+P minecraft:jigsaw -746 29 190 -731 52 203 -1 0
+Q minecraft:bastion/treasure/ramparts/bottom_wall_0 -731 29 203 clockwise_180
+P minecraft:jigsaw -743 81 196 -743 83 196 -1 0
+Q minecraft:bastion/mobs/sword_piglin -743 81 196 clockwise_90
+P minecraft:jigsaw -765 29 190 -747 64 203 -1 0
+Q minecraft:bastion/treasure/ramparts/lava_basin_main -747 29 203 clockwise_180
+P minecraft:jigsaw -741 81 194 -741 83 194 -1 0
+Q minecraft:bastion/mobs/melee_piglin -741 81 194 clockwise_90
+P minecraft:jigsaw -742 54 200 -742 56 200 -1 0
+Q minecraft:bastion/mobs/sword_piglin -742 54 200 none
+P minecraft:jigsaw -746 84 190 -730 101 203 -1 0
+Q minecraft:bastion/treasure/ramparts/top_wall -730 84 203 clockwise_180
+P minecraft:jigsaw -774 32 192 -770 47 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -774 32 193 counterclockwise_90
+P minecraft:jigsaw -769 32 194 -768 47 198 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -769 32 194 none
+P minecraft:jigsaw -805 32 194 -804 47 198 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -804 32 198 clockwise_180
+P minecraft:jigsaw -803 32 192 -799 47 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -803 32 193 counterclockwise_90
+P minecraft:jigsaw -803 32 228 -799 47 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -799 32 228 clockwise_90
+P minecraft:jigsaw -805 32 223 -804 47 227 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -804 32 227 clockwise_180
+P minecraft:jigsaw -769 32 223 -768 47 227 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -769 32 223 none
+P minecraft:jigsaw -774 32 228 -770 47 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/bottom_corner -770 32 228 clockwise_90
+P minecraft:jigsaw -798 48 223 -775 62 227 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 -798 48 227 counterclockwise_90
+P minecraft:jigsaw -803 48 199 -799 62 222 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_0 -803 48 199 none
+P minecraft:jigsaw -803 63 199 -799 77 222 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -803 63 199 none
+P minecraft:jigsaw -798 63 223 -775 77 227 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -798 63 227 counterclockwise_90
+P minecraft:jigsaw -774 63 199 -770 77 222 -1 0
+Q minecraft:bastion/treasure/walls/top/main_entrance -770 63 222 clockwise_180
+P minecraft:jigsaw -798 48 194 -775 62 198 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_1 -775 48 194 clockwise_90
+P minecraft:jigsaw -798 63 194 -775 77 198 -1 0
+Q minecraft:bastion/treasure/walls/top/wall_0 -775 63 194 clockwise_90
+P minecraft:jigsaw -774 48 199 -770 62 222 -1 0
+Q minecraft:bastion/treasure/walls/mid/wall_2 -770 48 222 clockwise_180
+P minecraft:jigsaw -767 29 190 -766 64 203 -1 0
+Q minecraft:bastion/treasure/walls/lava_wall -766 29 203 clockwise_180
+P minecraft:jigsaw -769 32 192 -768 47 193 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -769 32 193 counterclockwise_90
+P minecraft:jigsaw -805 32 192 -804 47 193 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -804 32 193 clockwise_180
+P minecraft:jigsaw -805 32 228 -804 47 229 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -804 32 228 clockwise_90
+P minecraft:jigsaw -769 32 228 -768 47 229 -1 0
+Q minecraft:bastion/treasure/corners/edges/bottom -769 32 228 none
+P minecraft:jigsaw -803 48 223 -799 62 227 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 -803 48 223 none
+P minecraft:jigsaw -778 59 225 -778 61 225 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -778 59 225 none
+P minecraft:jigsaw -796 61 219 -794 62 222 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -794 61 222 clockwise_180
+P minecraft:jigsaw -798 48 228 -775 62 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -798 48 229 counterclockwise_90
+P minecraft:jigsaw -794 55 226 -794 57 226 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -794 55 226 none
+P minecraft:jigsaw -779 62 222 -779 62 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -779 62 222 clockwise_180
+P minecraft:jigsaw -797 55 226 -797 57 226 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -797 55 226 none
+P minecraft:jigsaw -781 48 222 -781 48 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -781 48 222 clockwise_180
+P minecraft:jigsaw -788 53 218 -785 54 222 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 -785 53 222 clockwise_180
+P minecraft:jigsaw -774 48 223 -770 62 227 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 -774 48 227 counterclockwise_90
+P minecraft:jigsaw -783 62 222 -783 62 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -783 62 222 clockwise_180
+P minecraft:jigsaw -792 62 222 -792 62 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -792 62 222 clockwise_180
+P minecraft:jigsaw -802 50 212 -802 50 212 -1 0
+Q minecraft:bastion/mobs/empty -802 50 212 counterclockwise_90
+P minecraft:jigsaw -798 62 216 -798 62 216 -1 0
+Q minecraft:bastion/treasure/extensions/empty -798 62 216 counterclockwise_90
+P minecraft:jigsaw -802 50 209 -802 52 209 -1 0
+Q minecraft:bastion/mobs/sword_piglin -802 50 209 none
+P minecraft:jigsaw -803 48 194 -799 62 198 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_0 -799 48 194 clockwise_90
+P minecraft:jigsaw -805 48 199 -804 62 222 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -805 48 199 none
+P minecraft:jigsaw -798 57 201 -794 58 203 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -798 57 203 counterclockwise_90
+P minecraft:jigsaw -798 57 214 -792 58 216 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -798 57 216 counterclockwise_90
+P minecraft:jigsaw -801 59 220 -801 61 220 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -801 59 220 none
+P minecraft:jigsaw -798 58 218 -798 58 218 -1 0
+Q minecraft:bastion/treasure/extensions/empty -798 58 218 counterclockwise_90
+P minecraft:jigsaw -798 54 209 -798 54 209 -1 0
+Q minecraft:bastion/treasure/extensions/empty -798 54 209 counterclockwise_90
+P minecraft:jigsaw -798 61 202 -792 62 205 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_0 -798 61 205 counterclockwise_90
+P minecraft:jigsaw -798 76 201 -794 77 203 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -798 76 203 counterclockwise_90
+P minecraft:jigsaw -798 77 205 -798 77 205 -1 0
+Q minecraft:bastion/treasure/extensions/empty -798 77 205 counterclockwise_90
+P minecraft:jigsaw -798 76 218 -783 77 220 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -798 76 220 counterclockwise_90
+P minecraft:jigsaw -803 78 199 -799 79 222 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -803 78 199 none
+P minecraft:jigsaw -798 76 214 -783 77 216 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -798 76 216 counterclockwise_90
+P minecraft:jigsaw -803 63 223 -799 77 227 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -803 63 227 counterclockwise_90
+P minecraft:jigsaw -805 63 199 -804 79 222 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -805 63 199 none
+P minecraft:jigsaw -803 63 194 -799 77 198 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -803 63 194 none
+P minecraft:jigsaw -792 77 222 -792 77 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -792 77 222 clockwise_180
+P minecraft:jigsaw -798 63 228 -775 79 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -798 63 229 counterclockwise_90
+P minecraft:jigsaw -779 76 207 -777 77 222 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -777 76 222 clockwise_180
+P minecraft:jigsaw -796 77 222 -796 77 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -796 77 222 clockwise_180
+P minecraft:jigsaw -774 63 223 -770 77 227 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -770 63 227 clockwise_180
+P minecraft:jigsaw -798 78 223 -775 79 227 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -798 78 227 counterclockwise_90
+P minecraft:jigsaw -783 77 222 -783 77 222 -1 0
+Q minecraft:bastion/treasure/extensions/empty -783 77 222 clockwise_180
+P minecraft:jigsaw -774 63 194 -770 77 198 -1 0
+Q minecraft:bastion/treasure/corners/top/corner_0 -770 63 194 clockwise_90
+P minecraft:jigsaw -772 68 212 -772 70 212 -1 0
+Q minecraft:bastion/mobs/sword_piglin -772 68 212 clockwise_90
+P minecraft:jigsaw -769 63 199 -768 79 222 -1 0
+Q minecraft:bastion/treasure/walls/entrance_wall -768 63 222 clockwise_180
+P minecraft:jigsaw -790 66 205 -775 67 207 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_3 -775 66 205 clockwise_90
+P minecraft:jigsaw -781 66 210 -775 67 212 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -775 66 210 clockwise_90
+P minecraft:jigsaw -774 78 199 -770 79 222 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -770 78 222 clockwise_180
+P minecraft:jigsaw -772 68 210 -772 70 210 -1 0
+Q minecraft:bastion/mobs/melee_piglin -772 68 210 counterclockwise_90
+P minecraft:jigsaw -779 71 218 -775 72 220 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_2 -775 71 218 clockwise_90
+P minecraft:jigsaw -781 66 201 -775 67 203 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -775 66 201 clockwise_90
+P minecraft:jigsaw -781 71 214 -775 72 216 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -775 71 214 clockwise_90
+P minecraft:jigsaw -773 68 211 -773 70 211 -1 0
+Q minecraft:bastion/mobs/melee_piglin_always -773 68 211 counterclockwise_90
+P minecraft:jigsaw -779 55 195 -779 57 195 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -779 55 195 clockwise_180
+P minecraft:jigsaw -798 48 192 -775 62 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -775 48 192 clockwise_90
+P minecraft:jigsaw -795 59 196 -795 61 196 -1 0
+Q minecraft:bastion/mobs/sword_piglin -795 59 196 none
+P minecraft:jigsaw -790 62 199 -790 62 199 -1 0
+Q minecraft:bastion/treasure/extensions/empty -790 62 199 none
+P minecraft:jigsaw -777 62 199 -777 62 199 -1 0
+Q minecraft:bastion/treasure/extensions/empty -777 62 199 none
+P minecraft:jigsaw -776 55 195 -776 57 195 -1 0
+Q minecraft:bastion/mobs/sword_piglin -776 55 195 none
+P minecraft:jigsaw -774 48 194 -770 62 198 -1 0
+Q minecraft:bastion/treasure/corners/middle/corner_1 -770 48 198 clockwise_180
+P minecraft:jigsaw -783 61 199 -781 62 202 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_0 -783 61 199 none
+P minecraft:jigsaw -788 53 199 -785 54 203 -1 0
+Q minecraft:bastion/treasure/extensions/large_bridge_1 -788 53 199 none
+P minecraft:jigsaw -794 62 199 -794 62 199 -1 0
+Q minecraft:bastion/treasure/extensions/empty -794 62 199 none
+P minecraft:jigsaw -779 76 199 -777 77 205 -1 0
+Q minecraft:bastion/treasure/extensions/small_bridge_1 -779 76 199 none
+P minecraft:jigsaw -794 77 199 -794 77 199 -1 0
+Q minecraft:bastion/treasure/extensions/empty -794 77 199 none
+P minecraft:jigsaw -791 66 199 -782 77 203 -1 0
+Q minecraft:bastion/treasure/extensions/house_0 -782 66 199 clockwise_90
+P minecraft:jigsaw -798 63 192 -775 79 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/tall_outer_wall -775 63 192 clockwise_90
+P minecraft:jigsaw -798 78 194 -775 79 198 -1 0
+Q minecraft:bastion/treasure/roofs/wall_roof -775 78 194 clockwise_90
+P minecraft:jigsaw -781 77 199 -781 77 199 -1 0
+Q minecraft:bastion/treasure/extensions/empty -781 77 199 none
+P minecraft:jigsaw -775 58 203 -775 58 203 -1 0
+Q minecraft:bastion/treasure/extensions/empty -775 58 203 clockwise_90
+P minecraft:jigsaw -769 48 199 -768 62 222 -1 0
+Q minecraft:bastion/treasure/walls/outer/outer_wall -768 48 222 clockwise_180
+P minecraft:jigsaw -775 58 220 -775 58 220 -1 0
+Q minecraft:bastion/treasure/extensions/empty -775 58 220 clockwise_90
+P minecraft:jigsaw -771 59 206 -771 61 206 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -771 59 206 clockwise_180
+P minecraft:jigsaw -771 59 200 -771 61 200 -1 0
+Q minecraft:bastion/mobs/crossbow_piglin -771 59 200 counterclockwise_90
+P minecraft:jigsaw -805 48 223 -804 62 227 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -805 48 227 counterclockwise_90
+P minecraft:jigsaw -803 48 228 -799 62 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -799 48 229 clockwise_180
+P minecraft:jigsaw -769 48 223 -768 62 227 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -768 48 223 clockwise_90
+P minecraft:jigsaw -774 48 228 -770 62 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -770 48 229 clockwise_180
+P minecraft:jigsaw -805 48 194 -804 62 198 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -805 48 198 counterclockwise_90
+P minecraft:jigsaw -803 48 192 -799 62 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -803 48 192 none
+P minecraft:jigsaw -803 63 228 -799 79 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -799 63 228 clockwise_90
+P minecraft:jigsaw -803 78 223 -799 79 227 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -799 78 227 clockwise_180
+P minecraft:jigsaw -805 63 223 -804 79 227 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -804 63 227 clockwise_180
+P minecraft:jigsaw -805 63 194 -804 79 198 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -804 63 198 clockwise_180
+P minecraft:jigsaw -803 78 194 -799 79 198 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -803 78 198 counterclockwise_90
+P minecraft:jigsaw -803 63 192 -799 79 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -803 63 193 counterclockwise_90
+P minecraft:jigsaw -774 63 228 -770 79 229 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -770 63 228 clockwise_90
+P minecraft:jigsaw -774 78 223 -770 79 227 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -774 78 227 counterclockwise_90
+P minecraft:jigsaw -769 63 223 -768 79 227 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -769 63 223 none
+P minecraft:jigsaw -774 78 194 -770 79 198 -1 0
+Q minecraft:bastion/treasure/roofs/corner_roof -774 78 194 none
+P minecraft:jigsaw -774 63 192 -770 79 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -774 63 193 counterclockwise_90
+P minecraft:jigsaw -769 63 194 -768 79 198 -1 0
+Q minecraft:bastion/treasure/walls/outer/top_corner -769 63 194 none
+P minecraft:jigsaw -769 48 194 -768 62 198 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -768 48 194 clockwise_90
+P minecraft:jigsaw -774 48 192 -770 62 193 -1 0
+Q minecraft:bastion/treasure/walls/outer/mid_corner -774 48 192 none
+C -800 59 221 minecraft:chest minecraft:chests/bastion_other 1734014746193374552
+C -789 36 211 minecraft:chest minecraft:chests/bastion_treasure 2616093622037973471
+C -789 36 209 minecraft:chest minecraft:chests/bastion_treasure 8354651508265680238
+C -796 38 224 minecraft:chest minecraft:chests/bastion_other -2019460935209042633
+C -741 82 197 minecraft:chest minecraft:chests/bastion_other -946966263957688487
+C -741 82 196 minecraft:chest minecraft:chests/bastion_other 2365812987862758628
+C -745 82 209 minecraft:chest minecraft:chests/bastion_other -7671981902458721625
+C -743 82 211 minecraft:chest minecraft:chests/bastion_other -7906149984050959168

@@ -307,7 +307,7 @@ int main(int argc, char **argv)
             ver[vlen - 10] = 0;
         }
         int mc = str2mc(ver);
-        if (mc < MC_1_18 || mc > MC_26_3)
+        if (mc < MC_1_18 || mc > MC_NEWEST)
         {
             printf("%s: version '%s' not supported, skipped\n", n, ver);
             continue;

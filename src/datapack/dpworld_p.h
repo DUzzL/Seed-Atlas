@@ -113,6 +113,8 @@ bool nativeOverworldEntries(int mc, std::vector<ClimateEntry> *entries, std::vec
 bool nativeOverworldList(int mc, std::vector<ClimateEntry> *entries, std::vector<int32_t> *ids);
 // children per node of the game's climate search tree: 10 before 1.19.4, 6, 19 from 26.3
 int climateArity(int mc);
+// Whether the game's climate search measures half-open ranges (26.4)
+bool climateHalfOpen(int mc);
 
 // The terrain of a sampler as the game's getBaseHeight() and getBaseColumn()
 // make it (the structures; see TerrainState::setBaseColumns())

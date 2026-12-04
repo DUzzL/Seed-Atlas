@@ -116,6 +116,9 @@ public:
 
     void addTempCat(int temp, QString name);
     void initComboY(QComboBox *cb, int y);
+    // the choice of the result column (see Condition::valueChoice()): the
+    // values the type can give, keeping the current choice
+    void updateValueChoices();
     void updateMode();
     // the condition as the editor shows it, as it would be accepted
     Condition currentCondition();
@@ -137,6 +140,10 @@ signals:
     void setCond(QListWidgetItem *item, Condition cond, int modified);
 
 private:
+    class QLabel *labelValue = nullptr;
+    class StyledComboBox *comboValue = nullptr;
+    int valueChoice = VALUE_AUTO;
+
     bool detailsGrow() const; // the details are a long list
     // the height of the content where it is short, the full height otherwise
     void fitHeight();
@@ -224,6 +231,16 @@ public:
     QListWidgetItem *item;
     Condition cond;
     WorldInfo wi;
+
+private:
+    // An edited condition as it came in, and as the dialog would give it back
+    // without any edit. The dialog writes some fields in its own way (e.g.
+    // climate limits that were never set, the height of a structure), so a
+    // condition from the quick row differs from the dialog's version of it
+    // even when nothing was changed (see onAccept()).
+    bool hasBaseline = false;
+    Condition original;
+    Condition baseline;
 };
 
 #endif // CONDITIONDIALOG_H

@@ -321,6 +321,19 @@ int getBiomeClimateBounds(BiomeClimateBounds *b, int mc, const uint64_t biomes[4
 /// of their noise costs (bounds that hardly rule anything out are left out).
 /// Returns how many.
 int getClimateBoundParas(const BiomeClimateBounds *b, int paras[NP_MAX]);
+/**
+ * A lower bound on the depth parameter (np[NP_DEPTH], as sampleBiomeNoise()
+ * and sampleBiomeNoiseDepth() give it) wherever the 1.18+ overworld biome
+ * lookup can return a biome of the set. It follows from the parameter tree:
+ * every leaf of the set has a single depth d and its other ranges inside
+ * [-1, 1], and the leaves of some lower single depth s (none in the set)
+ * cover the whole box [-1, 1] of the other parameters. Outside the box such
+ * a leaf is never farther than the set's leaf in those parameters, so below
+ * (d + s) / 2 it is nearer. Returns 0 (and no bound) where this does not
+ * hold, e.g. for surface biomes.
+ * @biomes: set of biome IDs, bit (id & 63) of biomes[id >> 6]
+ */
+int getBiomeDepthFloor(int mc, const uint64_t biomes[4], int64_t *floor);
 /// Can the biome at a 1:4 position, as sampleBiomeNoise() with the sample
 /// flags, be within the bounds? Tests only the given parameters; the noise
 /// has to be initialized for them and the shift.

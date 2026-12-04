@@ -1,0 +1,63 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S abandoned_camp_swamp -11 130 -183 62 2072 -165 71 2082
+P minecraft:jigsaw -183 63 2073 -176 70 2080 -1 0
+Q minecraft:abandoned_camp/tent/swamp/tent_swamp_10 -176 63 2080 clockwise_180
+P minecraft:jigsaw -175 62 2072 -165 71 2082 -1 0
+Q minecraft:abandoned_camp/camp/swamp/campsite_swamp_1 -165 62 2082 clockwise_180
+C -177 64 2075 minecraft:chest minecraft:chests/abandoned_camp_common_chest 4529797902445008833
+C -173 64 2074 minecraft:chest minecraft:chests/abandoned_camp_common_chest 8795223023123774264
+S abandoned_camp_swamp 4 156 56 62 2486 65 69 2501
+P minecraft:jigsaw 57 62 2496 64 69 2501 -1 0
+Q minecraft:abandoned_camp/tent/swamp/tent_swamp_8 64 62 2496 clockwise_90
+P minecraft:jigsaw 56 62 2486 65 64 2495 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_1 65 62 2486 clockwise_90
+C 62 63 2489 minecraft:chest minecraft:chests/abandoned_camp_common_chest -2572037158791643343
+C 62 62 2489 minecraft:chest minecraft:chests/abandoned_camp_secret_chest 2188421702497027669
+C 60 63 2497 minecraft:chest minecraft:chests/abandoned_camp_common_chest -3168006660960089734
+W 1
+S abandoned_camp_swamp 208 111 3318 61 1775 3335 69 1784
+P minecraft:jigsaw 3328 62 1776 3335 69 1783 -1 0
+Q minecraft:abandoned_camp/tent/swamp/tent_swamp_9 3328 62 1776 none
+P minecraft:jigsaw 3318 61 1775 3327 64 1784 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_6 3318 61 1775 none
+C 3323 61 1779 minecraft:chest minecraft:chests/abandoned_camp_secret_chest 1764726070768838794
+C 3327 63 1783 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 2971297040483811496
+C 3334 -25 1770 minecraft:chest minecraft:chests/simple_dungeon 1748750743414001756
+C 3334 63 1778 minecraft:chest minecraft:chests/abandoned_camp_common_chest 700530787369691369
+W 42
+S abandoned_camp_swamp -14 21 -229 61 328 -214 69 337
+P minecraft:jigsaw -229 62 329 -224 69 336 -1 0
+Q minecraft:abandoned_camp/tent/swamp/tent_swamp_8 -224 62 336 clockwise_180
+P minecraft:jigsaw -223 61 328 -214 64 337 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_6 -214 61 337 clockwise_180
+C -225 63 332 minecraft:chest minecraft:chests/abandoned_camp_common_chest 9118402288198584839
+C -221 61 332 minecraft:chest minecraft:chests/abandoned_camp_secret_chest 1503420828984519589
+C -219 63 333 minecraft:chest minecraft:chests/abandoned_camp_common_chest 71993769764107055
+S abandoned_camp_swamp 124 -61 1977 61 -984 1994 69 -975
+P minecraft:jigsaw 1977 62 -983 1984 69 -976 -1 0
+Q minecraft:abandoned_camp/tent/swamp/tent_swamp_9 1984 62 -976 clockwise_180
+P minecraft:jigsaw 1985 61 -984 1994 64 -975 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_9 1994 61 -975 clockwise_180
+C 1978 63 -978 minecraft:chest minecraft:chests/abandoned_camp_common_chest 3138090651522761698
+C 1987 61 -978 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -4256822367658059008
+C 1990 63 -979 minecraft:chest minecraft:chests/abandoned_camp_common_chest -6400446038753940613
+W 2024
+S abandoned_camp_swamp 298 -91 4758 62 -1457 4775 69 -1448
+P minecraft:jigsaw 4768 62 -1456 4775 69 -1449 -1 0
+Q minecraft:abandoned_camp/tent/swamp/tent_swamp_9 4768 62 -1456 none
+P minecraft:jigsaw 4758 62 -1457 4767 64 -1448 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_11 4758 62 -1457 none
+C 4764 63 -1453 minecraft:chest minecraft:chests/abandoned_camp_common_chest -4438055741220274042
+E 4774 4 -1469 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 5006984976244046038
+C 4774 63 -1454 minecraft:chest minecraft:chests/abandoned_camp_common_chest -3876131962348595311
+W -7777
+S abandoned_camp_swamp -140 48 -2245 83 760 -2228 92 769
+P minecraft:jigsaw -2245 84 761 -2240 91 768 -1 0
+Q minecraft:abandoned_camp/tent/swamp/tent_swamp_8 -2240 84 768 clockwise_180
+P minecraft:jigsaw -2239 83 760 -2228 92 769 -1 0
+Q minecraft:abandoned_camp/camp/swamp/campsite_swamp_3 -2228 83 769 clockwise_180
+C -2241 85 764 minecraft:chest minecraft:chests/abandoned_camp_common_chest 5863573747328833686
+C -2237 85 763 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -17843670287767144
+C -2235 85 765 minecraft:chest minecraft:chests/abandoned_camp_common_chest -98424481231589388

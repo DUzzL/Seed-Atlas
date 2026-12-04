@@ -4,6 +4,7 @@
 #include "dpcheck.h"
 #include "formdpconditions.h"
 #include "message.h"
+#include "qtworkarounds.h"
 #include "util.h"
 #include "vanilladata.h"
 #include "widgets.h"
@@ -319,8 +320,8 @@ TabDatapacks::TabDatapacks(MainWindow *parent, DatapackManager *manager)
         "supported, load time and speed), e.g. to report a problem."
         "</p><p>"
         "Packs build on Minecraft's own world generation data, which is not part of Seed "
-        "Atlas. It is read from your Minecraft installation, from a file you choose, or "
-        "downloaded from Mojang if you agree."
+        "Atlas. It is read from a file you choose, or downloaded from Mojang if you "
+        "agree."
         "</p><p>"
         "Supported are Overworld-like dimensions (noise terrain with a biome list, a single "
         "biome or a checkerboard). Other dimensions of a pack are listed but cannot be shown "
@@ -402,9 +403,9 @@ TabDatapacks::TabDatapacks(MainWindow *parent, DatapackManager *manager)
 
     VanillaData *vanilla = manager->vanillaData();
     connect(buttonCancel, &QPushButton::clicked, vanilla, &VanillaData::cancel);
-    connect(vanilla, &VanillaData::infoReady, this, [this, vanilla](int, qint64, const QString&) {
-        // the user agreed before the version list was asked for (downloadVanilla)
-        vanilla->startDownload();
+    connect(vanilla, &VanillaData::infoReady, this, [this](int, qint64, const QString&) {
+        // (VanillaData starts the download itself: the user agreed before the
+        // version list was asked for, here in downloadVanilla or in the Loot tool)
         updateVanilla();
     });
     connect(vanilla, &VanillaData::progress, this, [this](int mc, qint64 received, qint64 total) {
@@ -601,7 +602,10 @@ void TabDatapacks::rebuildPacks()
     while (QLayoutItem *item = packLayout->takeAt(0))
     {
         if (item->widget())
+        {   // hidden at once: until it is deleted it would still paint over the new rows
+            item->widget()->hide();
             item->widget()->deleteLater();
+        }
         delete item;
     }
     labelNoPacks->setVisible(entries.empty());
@@ -847,12 +851,9 @@ void TabDatapacks::updateVanilla()
     buttonChooseFolder->setVisible(false);
     buttonCancel->setVisible(busy);
     progress->setVisible(busy);
+    // (a download without packs is one of the Loot tool: it goes on)
     if (!relevant)
-    {
-        if (busy)
-            vanilla->cancel();
         return;
-    }
     if (busy)
     {   // (the version that downloads, which may not be the one picked now)
         if (progress->maximum() == 0 || progress->value() <= 0)
@@ -888,10 +889,6 @@ void TabDatapacks::updateVanilla()
         text = tr("Game data of Minecraft %1: the file you chose (%2).")
             .arg(version, QFileInfo(source.path).fileName().toHtmlEscaped());
         break;
-    case VanillaSource::Installation:
-        text = tr("Game data of Minecraft %1: found in your Minecraft installation (%2).")
-            .arg(version, source.detail.toHtmlEscaped());
-        break;
     case VanillaSource::Downloaded:
         text = tr("Game data of Minecraft %1: downloaded from Mojang.").arg(version);
         break;
@@ -905,8 +902,8 @@ void TabDatapacks::updateVanilla()
                 "data/minecraft/worldgen.").arg(version);
         else
             text = tr("Packs build on Minecraft's own world data, which is part of the game and "
-                "not of Seed Atlas. It was not found in a Minecraft installation on this "
-                "computer: download it from Mojang, or choose the game's file yourself.");
+                "not of Seed Atlas: download it from Mojang, or choose the game's file "
+                "yourself.");
         break;
     }
     if (!damage.isEmpty())
@@ -1129,7 +1126,7 @@ QString TabDatapacks::detailsText() const
         worldTypeName(wi.worldType()), manager->dimension());
     lines << QString("State: %1").arg(labelState->text());
     const VanillaSource source = manager->vanillaData()->find(wi.mc);
-    static const char *const kinds[] = {"missing", "chosen file", "Minecraft installation", "downloaded"};
+    static const char *const kinds[] = {"missing", "chosen file", "downloaded"};
     lines << QString("Game data: %1").arg(kinds[source.kind]);
     lines << QString();
     lines << "Packs (in load order):";
@@ -1211,7 +1208,7 @@ void TabDatapacks::chooseVanillaFile()
     if (file.isEmpty())
         return;
     QString error;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
+    QApplication::setOverrideCursor(busyCursorShape());
     const bool ok = manager->vanillaData()->choose(mc, file, &error);
     QApplication::restoreOverrideCursor();
     vanillaError = ok ? QString() : tr("\"%1\" cannot be used: %2")
@@ -1228,7 +1225,7 @@ void TabDatapacks::chooseVanillaFolder()
     if (dir.isEmpty())
         return;
     QString error;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
+    QApplication::setOverrideCursor(busyCursorShape());
     const bool ok = manager->vanillaData()->choose(mc, dir, &error);
     QApplication::restoreOverrideCursor();
     vanillaError = ok ? QString() : tr("\"%1\" cannot be used: %2")
@@ -1258,7 +1255,8 @@ void TabDatapacks::downloadVanilla()
         box.setInformativeText(tr("Download the game file of Minecraft %1 from Mojang now?\n\n"
             "From: Mojang's servers (piston-meta.mojang.com for the version list, "
             "piston-data.mojang.com for the file)\n"
-            "Size: about 20 to 40 MB, shown exactly once the download starts\n"
+            "Size: 22 to 43 MB depending on the version (newer ones are larger), shown "
+            "exactly once the download starts\n"
             "Saved in: %2\n\n"
             "Nothing is sent to Mojang before you agree. The file is only read on this "
             "computer, to compute the map.")

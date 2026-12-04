@@ -1,9 +1,9 @@
 // The datapack tools of the MCP server: load_datapacks, datapack_info and
 // unload_datapacks. The packs of a client are its own: they are loaded for
 // the session only and never enter the app's pack list or settings. The
-// vanilla data comes from where the app finds it (the file the user chose,
-// the Minecraft installation, the app's download cache); the server never
-// downloads it.
+// vanilla data comes from the app (the file the user chose there, the app's
+// download cache); the server never downloads it and never looks for it in
+// the folders of other programs.
 
 #include "mcptools.h"
 
@@ -143,9 +143,6 @@ QString vanillaData(int mc, QString *source)
     case VanillaSource::Chosen:
         *source = "the file chosen in the app";
         break;
-    case VanillaSource::Installation:
-        *source = QString("the Minecraft installation (%1)").arg(found.detail);
-        break;
     case VanillaSource::Downloaded:
         *source = "the app's download cache";
         break;
@@ -168,8 +165,8 @@ void McpRegistry::addDatapackTools()
             "only) for a Minecraft version and returns a world handle for the other tools "
             "(\"world\" argument), with the load report: errors, warnings, unsupported types. "
             "The packs belong to this MCP session only. The game's vanilla data is taken from "
-            "where the app finds it (the file chosen in the app, the Minecraft installation or "
-            "the app's download cache); if it is missing, get it in the app (Datapacks).";
+            "the app (the file chosen in the app or the app's download cache); if it is missing, "
+            "choose or download it in the app (Datapacks).";
         QJsonObject p;
         QJsonObject paths = prop("array", "Absolute paths of the packs in load order (later "
             "packs override earlier ones).");

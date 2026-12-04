@@ -1,0 +1,81 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S abandoned_camp_snowy_taiga 41 45 648 77 710 657 84 725
+P minecraft:jigsaw 649 77 720 656 84 725 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_3 656 77 720 clockwise_90
+P minecraft:jigsaw 648 77 710 657 79 719 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_13 657 77 710 clockwise_90
+C 653 78 716 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -8924891498486690015
+C 652 77 717 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -9125425253747345079
+C 651 78 724 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -6257568747123614783
+S abandoned_camp_snowy_taiga 157 61 2511 62 969 2520 69 986
+P minecraft:jigsaw 2512 62 969 2519 69 976 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_1 2512 62 976 counterclockwise_90
+P minecraft:jigsaw 2511 62 977 2520 64 986 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_1 2511 62 986 counterclockwise_90
+C 2517 63 970 minecraft:chest minecraft:chests/abandoned_camp_common_chest -5636943697365337293
+C 2514 63 983 minecraft:chest minecraft:chests/abandoned_camp_common_chest 4634276486861630500
+C 2514 62 983 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -6083970439892008182
+W 1
+S abandoned_camp_snowy_taiga -32 -61 -520 61 -986 -511 70 -971
+P minecraft:jigsaw -519 63 -976 -512 70 -971 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_8 -512 63 -976 clockwise_90
+P minecraft:jigsaw -520 61 -986 -511 65 -977 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_10 -511 61 -986 clockwise_90
+C -519 64 -980 minecraft:chest minecraft:chests/abandoned_camp_common_chest 6830926556572229637
+C -519 64 -979 minecraft:chest minecraft:chests/abandoned_camp_common_chest 6868120364459815025
+C -515 62 -983 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -3841507670641744634
+C -514 64 -974 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 8577468670855692472
+S abandoned_camp_snowy_taiga -21 -84 -343 67 -1352 -326 74 -1343
+P minecraft:jigsaw -343 67 -1351 -336 74 -1344 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_5 -336 67 -1344 clockwise_180
+P minecraft:jigsaw -335 67 -1352 -326 69 -1343 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_8 -326 67 -1343 clockwise_180
+C -340 68 -1349 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 3588305332599997506
+C -331 68 -1346 minecraft:chest minecraft:chests/abandoned_camp_common_chest 1688232079748229937
+C -331 67 -1346 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -890003033487886794
+W 42
+S abandoned_camp_snowy_taiga 347 8 5545 60 120 5562 71 129
+P minecraft:jigsaw 5545 62 121 5552 71 128 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_9 5552 62 128 clockwise_180
+P minecraft:jigsaw 5548 63 125 5548 63 125 -1 0
+Q feature:minecraft:spruce_on_snow 5548 63 125 clockwise_180
+P minecraft:jigsaw 5553 60 120 5562 64 129 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_10 5562 60 129 clockwise_180
+C 5549 63 125 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -4985960545705462745
+C 5559 61 125 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -3462550491304821114
+C 5555 63 121 minecraft:chest minecraft:chests/abandoned_camp_common_chest 2134015869364114513
+C 5556 63 121 minecraft:chest minecraft:chests/abandoned_camp_common_chest 7857654661325689687
+C 5565 -34 132 minecraft:chest minecraft:chests/simple_dungeon 3892435417431047867
+W 2024
+S abandoned_camp_snowy_taiga -252 158 -4040 123 2518 -4031 130 2535
+P minecraft:jigsaw -4039 123 2528 -4032 130 2535 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_6 -4032 123 2528 clockwise_90
+P minecraft:jigsaw -4040 123 2518 -4031 125 2527 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_4 -4031 123 2518 clockwise_90
+C -4034 124 2523 minecraft:chest minecraft:chests/abandoned_camp_common_chest -3105652639773044680
+C -4033 124 2532 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -6616384027528237069
+S abandoned_camp_snowy_taiga 311 37 4966 61 591 4983 69 600
+P minecraft:jigsaw 4976 62 592 4983 69 599 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_5 4976 62 592 none
+P minecraft:jigsaw 4966 61 591 4975 64 600 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_7 4966 61 591 none
+C 4973 63 597 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 6566849046152367534
+C 4980 63 597 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 781548416125763726
+W -7777
+S abandoned_camp_snowy_taiga -71 40 -1146 62 639 -1129 69 648
+P minecraft:jigsaw -1136 62 640 -1129 69 647 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_5 -1136 62 640 none
+P minecraft:jigsaw -1146 62 639 -1137 64 648 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_5 -1146 62 639 none
+C -1143 63 644 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -7468754589134395920
+C -1132 63 645 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -199519453653739780
+S abandoned_camp_snowy_taiga 273 21 4358 71 335 4375 78 344
+P minecraft:jigsaw 4368 71 336 4375 78 343 -1 0
+Q minecraft:abandoned_camp/tent/snowy_taiga/tent_snowy_taiga_5 4368 71 336 none
+P minecraft:jigsaw 4358 71 335 4367 73 344 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_1 4358 71 335 none
+C 4361 71 338 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -2974376875081953935
+C 4361 72 338 minecraft:chest minecraft:chests/abandoned_camp_common_chest -6296879525840808047
+C 4372 72 341 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -5275234070429671863

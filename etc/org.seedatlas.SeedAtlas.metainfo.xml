@@ -13,6 +13,11 @@
   </description>
 
   <releases>
+    <release version="1.4.0" date="2026-12-04">
+      <description>
+        <p>Minecraft 26.4, a Loot tool for the chests of structures, a reworked Seed Finder with random starts, value columns and searches around the spawn, and redesigned settings with colour themes.</p>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-11-23">
       <description>
         <p>Redesigned map and Seed Finder, End portal eye searches, support for Amplified and datapack worlds, and an MCP server.</p>

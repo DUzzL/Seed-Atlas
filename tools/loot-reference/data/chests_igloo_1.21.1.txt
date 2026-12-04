@@ -1,0 +1,99 @@
+# structure containers from the official 1.21.1 server jar (sha1 59353fb40c36d304f2035d51e7d6e6baa98dc05c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S igloo 36 41 576 85 656 582 89 663
+P minecraft:iglu 576 85 656 582 89 663 2 0
+E 587 36 669 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -3946600008378780144
+S igloo 171 6 2737 35 98 2746 75 104
+P minecraft:iglu 2738 35 98 2746 40 104 2 0
+P minecraft:iglu 2738 68 100 2740 70 102 2 0
+P minecraft:iglu 2738 65 100 2740 67 102 2 0
+P minecraft:iglu 2738 62 100 2740 64 102 2 0
+P minecraft:iglu 2738 59 100 2740 61 102 2 0
+P minecraft:iglu 2738 56 100 2740 58 102 2 0
+P minecraft:iglu 2738 53 100 2740 55 102 2 0
+P minecraft:iglu 2738 50 100 2740 52 102 2 0
+P minecraft:iglu 2738 47 100 2740 49 102 2 0
+P minecraft:iglu 2738 44 100 2740 46 102 2 0
+P minecraft:iglu 2738 41 100 2740 43 102 2 0
+P minecraft:iglu 2737 71 98 2744 75 104 2 0
+C 2740 36 99 minecraft:chest minecraft:chests/igloo_chest 415106041198154882
+S igloo -280 -85 -4479 50 -1358 -4470 78 -1352
+P minecraft:iglu -4478 50 -1358 -4470 55 -1352 2 0
+P minecraft:iglu -4478 71 -1356 -4476 73 -1354 2 0
+P minecraft:iglu -4478 68 -1356 -4476 70 -1354 2 0
+P minecraft:iglu -4478 65 -1356 -4476 67 -1354 2 0
+P minecraft:iglu -4478 62 -1356 -4476 64 -1354 2 0
+P minecraft:iglu -4478 59 -1356 -4476 61 -1354 2 0
+P minecraft:iglu -4478 56 -1356 -4476 58 -1354 2 0
+P minecraft:iglu -4479 74 -1358 -4472 78 -1352 2 0
+C -4480 -26 -1355 minecraft:chest minecraft:chests/simple_dungeon -8033227640143155504
+C -4476 51 -1357 minecraft:chest minecraft:chests/igloo_chest 7312485481533706501
+C -4477 -26 -1354 minecraft:chest minecraft:chests/simple_dungeon 2181557109363178428
+W 1
+S igloo -55 -64 -880 74 -1024 -874 78 -1017
+P minecraft:iglu -880 74 -1024 -874 78 -1017 2 0
+S igloo 11 -112 172 39 -1790 181 70 -1784
+P minecraft:iglu 172 39 -1790 180 44 -1784 2 0
+P minecraft:iglu 178 63 -1788 180 65 -1786 2 0
+P minecraft:iglu 178 60 -1788 180 62 -1786 2 0
+P minecraft:iglu 178 57 -1788 180 59 -1786 2 0
+P minecraft:iglu 178 54 -1788 180 56 -1786 2 0
+P minecraft:iglu 178 51 -1788 180 53 -1786 2 0
+P minecraft:iglu 178 48 -1788 180 50 -1786 2 0
+P minecraft:iglu 178 45 -1788 180 47 -1786 2 0
+P minecraft:iglu 174 66 -1790 181 70 -1784 2 0
+C 178 40 -1785 minecraft:chest minecraft:chests/igloo_chest -8293311311545392918
+S igloo -185 -22 -2960 166 -352 -2954 170 -345
+P minecraft:iglu -2960 166 -352 -2954 170 -345 2 0
+W 42
+S igloo 306 -26 4897 68 -414 4904 72 -408
+P minecraft:iglu 4897 68 -414 4904 72 -408 2 0
+S igloo -523 -299 -8372 118 -4782 -8363 152 -4776
+P minecraft:iglu -8372 118 -4782 -8364 123 -4776 2 0
+P minecraft:iglu -8366 145 -4780 -8364 147 -4778 2 0
+P minecraft:iglu -8366 142 -4780 -8364 144 -4778 2 0
+P minecraft:iglu -8366 139 -4780 -8364 141 -4778 2 0
+P minecraft:iglu -8366 136 -4780 -8364 138 -4778 2 0
+P minecraft:iglu -8366 133 -4780 -8364 135 -4778 2 0
+P minecraft:iglu -8366 130 -4780 -8364 132 -4778 2 0
+P minecraft:iglu -8366 127 -4780 -8364 129 -4778 2 0
+P minecraft:iglu -8366 124 -4780 -8364 126 -4778 2 0
+P minecraft:iglu -8370 148 -4782 -8363 152 -4776 2 0
+C -8366 119 -4777 minecraft:chest minecraft:chests/igloo_chest 5014714195866882036
+W 2024
+S igloo 76 -224 1214 130 -3582 1221 134 -3576
+P minecraft:iglu 1214 130 -3582 1221 134 -3576 2 0
+S igloo 292 5 4672 92 83 4678 96 90
+P minecraft:iglu 4672 92 83 4678 96 90 2 0
+S igloo -350 129 -5604 119 2066 -5595 144 2072
+P minecraft:iglu -5604 119 2066 -5596 124 2072 2 0
+P minecraft:iglu -5598 137 2068 -5596 139 2070 2 0
+P minecraft:iglu -5598 134 2068 -5596 136 2070 2 0
+P minecraft:iglu -5598 131 2068 -5596 133 2070 2 0
+P minecraft:iglu -5598 128 2068 -5596 130 2070 2 0
+P minecraft:iglu -5598 125 2068 -5596 127 2070 2 0
+P minecraft:iglu -5602 140 2066 -5595 144 2072 2 0
+C -5598 120 2071 minecraft:chest minecraft:chests/igloo_chest 1086241897313599962
+W -7777
+S igloo -25 5 -400 64 80 -394 68 87
+P minecraft:iglu -400 64 80 -394 68 87 2 0
+C -386 47 85 minecraft:chest minecraft:chests/simple_dungeon -1457027287408161633
+C -390 47 83 minecraft:chest minecraft:chests/simple_dungeon 7686147957077343667
+S igloo 275 19 4396 49 306 4405 71 312
+P minecraft:iglu 4396 49 306 4404 54 312 2 0
+P minecraft:iglu 4402 64 308 4404 66 310 2 0
+P minecraft:iglu 4402 61 308 4404 63 310 2 0
+P minecraft:iglu 4402 58 308 4404 60 310 2 0
+P minecraft:iglu 4402 55 308 4404 57 310 2 0
+P minecraft:iglu 4398 67 306 4405 71 312 2 0
+C 4402 50 311 minecraft:chest minecraft:chests/igloo_chest -3435385899666047478
+S igloo -78 -15 -1248 41 -237 -1242 66 -228
+P minecraft:iglu -1248 41 -236 -1242 46 -228 2 0
+P minecraft:iglu -1246 59 -236 -1244 61 -234 2 0
+P minecraft:iglu -1246 56 -236 -1244 58 -234 2 0
+P minecraft:iglu -1246 53 -236 -1244 55 -234 2 0
+P minecraft:iglu -1246 50 -236 -1244 52 -234 2 0
+P minecraft:iglu -1246 47 -236 -1244 49 -234 2 0
+P minecraft:iglu -1248 62 -237 -1242 66 -230 2 0
+C -1243 42 -234 minecraft:chest minecraft:chests/igloo_chest -4625532888067742935

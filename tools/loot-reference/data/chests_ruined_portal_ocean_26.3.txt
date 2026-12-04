@@ -1,0 +1,65 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ruined_portal_ocean 61 49 977 54 784 986 63 790
+P minecraft:rupo 977 54 784 986 63 790 2 0
+C 982 57 788 minecraft:chest minecraft:chests/ruined_portal 6835764472644645744
+S ruined_portal_ocean 136 -25 2176 36 -400 2180 42 -394
+P minecraft:rupo 2176 36 -400 2180 42 -394 2 0
+C 2178 -9 -397 minecraft:chest minecraft:chests/simple_dungeon -1974676544607486974
+C 2179 37 -398 minecraft:chest minecraft:chests/ruined_portal -854131097931018070
+C 2177 -9 -393 minecraft:chest minecraft:chests/simple_dungeon 1323544325712780496
+S ruined_portal_ocean -267 -21 -4281 34 -336 -4272 41 -328
+P minecraft:rupo -4281 34 -336 -4272 41 -328 2 0
+C -4276 35 -336 minecraft:chest minecraft:chests/ruined_portal -1312346796942088347
+W 1
+S ruined_portal_ocean -16 -36 -265 55 -576 -256 62 -568
+P minecraft:rupo -265 55 -576 -256 62 -568 2 0
+C -260 56 -576 minecraft:chest minecraft:chests/ruined_portal -3137443320859987463
+S ruined_portal_ocean 130 56 2080 51 896 2088 62 904
+P minecraft:rupo 2080 51 896 2088 62 904 2 0
+C 2091 -7 906 minecraft:chest minecraft:chests/simple_dungeon -960706039056533799
+C 2088 53 902 minecraft:chest minecraft:chests/ruined_portal -5677638303674773138
+S ruined_portal_ocean -140 91 -2238 47 1455 -2232 56 1464
+P minecraft:rupo -2238 47 1455 -2232 56 1464 2 0
+C -2236 50 1460 minecraft:chest minecraft:chests/ruined_portal 2185976080467687655
+W 42
+S ruined_portal_ocean 16 22 247 47 352 256 54 360
+P minecraft:rupo 247 47 352 256 54 360 2 0
+C 252 48 352 minecraft:chest minecraft:chests/ruined_portal -7564846773391153299
+S ruined_portal_ocean 130 64 2080 46 1024 2088 57 1032
+P minecraft:rupo 2080 46 1024 2088 57 1032 2 0
+C 2086 47 1032 minecraft:chest minecraft:chests/underwater_ruin_small 5514243478928802766
+C 2088 48 1030 minecraft:chest minecraft:chests/ruined_portal -7052011488545474808
+C 2088 47 1033 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1726221485195613963
+C 2086 47 1033 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3703983204318095818
+S ruined_portal_ocean -230 14 -3681 57 221 -3675 63 225
+P minecraft:rupo -3681 57 221 -3675 63 225 2 0
+C -3679 58 224 minecraft:chest minecraft:chests/ruined_portal -5616881053234203883
+W 2024
+S ruined_portal_ocean -77 60 -1234 46 963 -1219 62 973
+P minecraft:rupo -1234 46 963 -1219 62 973 2 0
+C -1222 49 967 minecraft:chest minecraft:chests/ruined_portal 7019909718901325482
+S ruined_portal_ocean 178 5 2848 51 80 2856 57 88
+P minecraft:rupo 2848 51 80 2856 57 88 2 0
+C 2850 52 88 minecraft:chest minecraft:chests/ruined_portal 4095670168227753621
+S ruined_portal_ocean -237 10 -3782 51 160 -3773 60 166
+P minecraft:rupo -3782 51 160 -3773 60 166 2 0
+C -3778 54 164 minecraft:chest minecraft:chests/ruined_portal 1016645195871702132
+C -3762 53 167 minecraft:chest minecraft:chests/underwater_ruin_small 3023017929013765129
+C -3761 53 164 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -4169319981931256049
+C -3761 53 165 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 6709821413098287701
+C -3762 54 167 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -4980819749441071761
+C -3763 53 167 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -5750069722839518228
+W -7777
+S ruined_portal_ocean 23 24 368 38 392 376 46 399
+P minecraft:rupo 368 38 392 376 46 399 2 0
+C 374 41 395 minecraft:chest minecraft:chests/ruined_portal -7569274001856817002
+S ruined_portal_ocean 134 -35 2137 47 -560 2144 55 -552
+P minecraft:rupo 2137 47 -560 2144 55 -552 2 0
+C 2141 50 -558 minecraft:chest minecraft:chests/ruined_portal 3220532748472944845
+S ruined_portal_ocean -196 -32 -3133 50 -528 -3125 58 -515
+P minecraft:rupo -3133 50 -528 -3125 58 -515 2 0
+C -3133 -48 -521 minecraft:chest minecraft:chests/simple_dungeon -5813753992476781884
+C -3127 54 -519 minecraft:chest minecraft:chests/ruined_portal -1913820218128337227
+C -3131 -48 -520 minecraft:chest minecraft:chests/simple_dungeon 5379557624769471370

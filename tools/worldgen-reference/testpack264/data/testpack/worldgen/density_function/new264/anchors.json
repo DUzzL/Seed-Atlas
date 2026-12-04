@@ -1,0 +1,42 @@
+{
+  "left": {
+    "axis": "y",
+    "from_coordinate": {
+      "above_bottom": 10
+    },
+    "from_value": -1.0,
+    "to_coordinate": {
+      "below_top": 20
+    },
+    "to_value": 1.0,
+    "type": "minecraft:gradient"
+  },
+  "right": {
+    "left": {
+      "axis": "y",
+      "from_coordinate": {
+        "relative_to_sea_level": -10
+      },
+      "from_value": 0.5,
+      "tiling": "repeat",
+      "to_coordinate": {
+        "absolute": 100
+      },
+      "to_value": -0.5,
+      "type": "minecraft:gradient"
+    },
+    "right": {
+      "axis": "y",
+      "from_coordinate": 64,
+      "from_value": 0.2,
+      "tiling": "mirrored_repeat",
+      "to_coordinate": {
+        "absolute": 64
+      },
+      "to_value": -0.2,
+      "type": "minecraft:gradient"
+    },
+    "type": "minecraft:add"
+  },
+  "type": "minecraft:add"
+}

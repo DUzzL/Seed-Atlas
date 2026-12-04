@@ -157,9 +157,10 @@ static void testLargeRanges(int quick)
         { MC_26_3,   0, 2, 4, 0x0000123456789abcULL, 1000 },
         { MC_1_21_1, 1, 2, 3, 0x00007a3b1c2d3e4fULL, 30000 },
         { MC_1_18,   0, 2, 4, 0x0000fedcba987654ULL, 0 },
+        { MC_26_4,   0, 2, 4, 0x0000271828182845ULL, 2000 },
         { MC_1_19_2, 0, 1, 5, 0x0000314159265358ULL, 60000 },
     };
-    int n = quick ? 2 : 4, len = 256;
+    int n = quick ? 3 : 5, len = 256;
     double tf = 0, tr = 0;
     long hits = 0;
     uint64_t tables = 0;
@@ -185,10 +186,10 @@ static void testLargeRanges(int quick)
  * (ring iteration, +/-112 block biome search); a change there fails here. */
 static void testCandidates(int quick)
 {
-    const int mcs[] = { MC_1_18, MC_1_19_2, MC_1_19_4, MC_1_21_1, MC_26_3 };
+    const int mcs[] = { MC_1_18, MC_1_19_2, MC_1_19_4, MC_1_21_1, MC_26_3, MC_26_4 };
     uint64_t rng = 99;
     long checked = 0;
-    for (int v = 0; v < 5; v++)
+    for (int v = 0; v < 6; v++)
     {
         for (int large = 0; large <= 1; large++)
         {
@@ -284,12 +285,12 @@ static void testKernel(int quick)
  * plans pass often (this covers the cascade without needing biome searches). */
 static void testFilter(int quick)
 {
-    const int mcs[] = { MC_26_3, MC_1_19_2, MC_1_18, MC_1_21_1 };
+    const int mcs[] = { MC_26_3, MC_1_19_2, MC_1_18, MC_1_21_1, MC_26_4 };
     uint64_t rng = 5;
     long total = 0;
     for (int c = 0; c < (quick ? 6 : 16); c++)
     {
-        int mc = mcs[c % 4];
+        int mc = mcs[c % 5];
         int minEyes = 2 + (c * 5) % 6;      // 2 .. 7
         int exactOnly = (c / 2) & 1;
         int nsh = mc > MC_1_19_2 ? 2 : 3;
@@ -346,6 +347,10 @@ static void testEquivalence(int quick)
         { MC_26_3,   0, 3, 12, 1,  0, 64 },
         { MC_26_3,   0, 3, 7, 0,   0, 64 },
         { MC_1_18,   0, 3, 8, 0,   0, 32 },
+        // 26.4 (the game's own climate tree with half-open ranges)
+        { MC_26_4,   0, 3, 3, 0,   0, 48 },
+        { MC_26_4,   1, 3, 3, 1, 100, 140 },
+        { MC_26_4,   0, 3, 5, 1,   0, 64 },
     };
     const int ncases = (int)(sizeof(cases) / sizeof(cases[0]));
     double tf = 0, tr = 0;
@@ -394,12 +399,13 @@ static void testSplit(int quick)
     const EyeSearchConfig cfgs[] = {
         { MC_26_3, 0, 3, 12, 1 }, { MC_26_3, 0, 8, 8, 0 }, { MC_1_21_1, 0, 3, 7, 1 },
         { MC_1_19_2, 0, 3, 11, 0 }, { MC_1_18, 1, 1, 7, 1 }, { MC_26_3, 1, 1, 9, 0 },
+        { MC_26_4, 0, 3, 12, 1 },
     };
     static EyePlan plans[4096];
     uint64_t rng = 31;
     int runs = 0;
     long hits = 0, keeps = 0;
-    for (int c = 0; c < 6; c++)
+    for (int c = 0; c < 7; c++)
     {
         if (quick && (c & 1))
             continue;
@@ -466,9 +472,10 @@ static void testSplit(int quick)
  * must be candidates too, independently of finders.c. */
 static void testVanillaCandidates(const char *dir)
 {
-    const char *files[] = { "portals_26.3.txt", "portals_1.21.1.txt", "portals_1.18.2.txt" };
+    const char *files[] = { "portals_26.4.txt", "portals_26.3.txt", "portals_1.21.1.txt",
+        "portals_1.18.2.txt" };
     long checked = 0;
-    for (int f = 0; f < 3; f++)
+    for (int f = 0; f < 4; f++)
     {
         char path[1024], line[4096];
         snprintf(path, sizeof(path), "%s/%s", dir, files[f]);

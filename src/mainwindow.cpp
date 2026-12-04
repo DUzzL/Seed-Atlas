@@ -3,6 +3,7 @@
 
 #include "aboutdialog.h"
 #include "biomecolordialog.h"
+#include "appearance.h"
 #include "configdialog.h"
 #include "datapackworld.h"
 #include "dpmap.h"
@@ -19,6 +20,8 @@
 #include "tablocations.h"
 #include "tabslime.h"
 #include "tabportals.h"
+#include "tabloot.h"
+#include "lootview.h"
 #include "tabstructures.h"
 #include "util.h"
 #include "vanilladata.h"
@@ -241,6 +244,8 @@ MainWindow::MainWindow(QString sessionpath, QString resultspath, QString openses
     ui->tabContainer->addTab(new TabStructures(this), tr("Structures"));
     ui->tabContainer->addTab(new TabSlime(this), tr("Slime chunks"));
     ui->tabContainer->addTab(new TabPortals(this), tr("End portals"));
+    tabLoot = new TabLoot(this);
+    ui->tabContainer->addTab(tabLoot, tr("Loot"));
     tabDatapacks = new TabDatapacks(this, datapacks);
     ui->tabContainer->addTab(tabDatapacks, tr("Datapacks"));
     setupToolRail();
@@ -286,6 +291,7 @@ MainWindow::MainWindow(QString sessionpath, QString resultspath, QString openses
         act->setActionGroup(grp);
     }
     connect(mapView, &MapView::layerChange, this, &MainWindow::onActionBiomeLayerSelect);
+    connect(mapView, &MapView::structureLootRequested, this, &MainWindow::showStructureLoot);
     for (int i = 0; i <= 9; i++)
     {
         QAction *act = new QAction(this);
@@ -503,6 +509,10 @@ MainWindow::MainWindow(QString sessionpath, QString resultspath, QString openses
 
     ui->collapseControl->init(tr("Matching seeds"), formControl, false);
     connect(formControl, &FormSearchControl::selectedSeedChanged, this, &MainWindow::onSelectedSeedChanged);
+    connect(formControl, &FormSearchControl::centerChanged, this, [this]() {
+        if (!shapeSelection.empty())
+            onConditionsSelect(shapeSelection);
+    });
     connect(formControl, &FormSearchControl::searchStatusChanged, this, &MainWindow::onSearchStatusChanged);
     if (!resultspath.isEmpty())
         formControl->setResultsPath(resultspath);
@@ -1390,6 +1400,9 @@ bool MainWindow::setSeed(WorldInfo wi, int dim)
     }
     else
         getMapView()->setSeed(wi, dim, lopt);
+    // the areas around the spawn follow the seed
+    if (!shapeSelection.empty() && formControl && formControl->spawnCenter())
+        onConditionsSelect(shapeSelection);
 
     ui->comboBoxMC->setEnabled(true);
     // a pack with its own dimension file does not use the world type
@@ -1632,7 +1645,10 @@ void MainWindow::loadSettings()
     showFullScreen();
 #else
     if (settings.value("mainwindow/maximized", isMaximized()).toBool()) {
-        showMaximized();
+        // Only record the state: the window must stay hidden until the
+        // constructor has built it, or a prompt of the session restore below
+        // shows a half-built window behind it. show() applies the state.
+        setWindowState(windowState() | Qt::WindowMaximized);
     } else if (config.restoreWindow) {
         resize(settings.value("mainwindow/size", size()).toSize());
         move(settings.value("mainwindow/pos", pos()).toPoint());
@@ -1812,8 +1828,13 @@ bool MainWindow::loadSession(QTextStream& stream, bool keepresults, bool quiet)
     session.sc = formControl->getSearchConfig();
     session.gen48 = formGen48->getConfig(false);
     // ...except the progress, which belongs to the filters being replaced:
-    // a filter template without "#Progress" starts from the beginning
+    // a filter template without "#Progress" starts from the beginning, without
+    // the origin of the run before (a session without one searches as older
+    // versions do), and around 0, 0 unless the session names the spawn
     session.sc.startseed = 0;
+    session.sc.hasOrigin = false;
+    session.sc.origin = 0;
+    session.sc.spawnCenter = false;
 
     if (!session.load(this, stream, quiet))
         return false;
@@ -2575,12 +2596,27 @@ void MainWindow::onConditionsChanged()
     std::vector<Condition> conds = formCond->getConditions();
     formGen48->updateAutoConditions(conds);
     if (formControl)
-        formControl->invalidateResults();
+        formControl->conditionsChanged(conds);
 }
 
 void MainWindow::onConditionsSelect(const std::vector<Condition>& selection)
 {
+    shapeSelection = selection;
     std::vector<Shape> shapes;
+    // around the spawn of the shown seed when the search is centered there
+    Pos center = {0, 0};
+    if (!selection.empty() && formControl && formControl->spawnCenter() && !datapackMode())
+    {
+        WorldInfo wi;
+        getSeed(&wi, false);
+        if (wi.mc >= g_filterinfo.list[F_SPAWN].mcmin)
+        {
+            Generator g;
+            setupGenerator(&g, wi.mc, wi.genFlags());
+            applySeed(&g, DIM_OVERWORLD, wi.seed);
+            center = getSpawn(&g);
+        }
+    }
     for (const Condition& c : selection)
     {
         if (c.meta & Condition::DISABLED)
@@ -2594,14 +2630,14 @@ void MainWindow::onConditionsSelect(const std::vector<Condition>& selection)
         if (c.rmax)
         {
             s.type = Shape::CIRCLE;
-            s.p1 = s.p2 = Pos{0,0};
+            s.p1 = s.p2 = center;
             s.r = c.rmax - 1;
         }
         else
         {
             s.type = Shape::RECT;
-            s.p1 = Pos{c.x1, c.z1};
-            s.p2 = Pos{c.x2+1, c.z2+1};
+            s.p1 = Pos{center.x + c.x1, center.z + c.z1};
+            s.p2 = Pos{center.x + c.x2+1, center.z + c.z2+1};
             s.r = 0;
         }
         shapes.push_back(s);
@@ -2675,14 +2711,20 @@ void MainWindow::onUpdateConfig()
     getMapView()->setConfig(config);
 
     if ((old.uistyle != config.uistyle) || (old.iconScale != config.iconScale) ||
+        old.themeLight != config.themeLight || old.themeDark != config.themeDark ||
+        old.uiContrast != config.uiContrast ||
         font_changed || qApp->styleSheet().isEmpty())
     {
         int s = qBound(20, (int) round(g_iconscale * 24), 40);
         ui->toolBar->setIconSize(QSize(s, s));
         onStyleChanged(config.uistyle);
     }
-    if (!old.biomeColorPath.isEmpty() || !config.biomeColorPath.isEmpty())
+    // (only when the file changes: the settings apply every change at once,
+    // and reading the colours refreshes the map and the current tab; the
+    // biome colour editor applies its own changes)
+    if (!biomeColorsRead || old.biomeColorPath != config.biomeColorPath)
     {
+        biomeColorsRead = true;
         onBiomeColorChange();
     }
 
@@ -2799,61 +2841,35 @@ void MainWindow::onStyleChanged(int style)
 #endif
     }
 
-    // "Atlas" palette: neutral chrome with grass green as the only accent.
-    // accentStrong is the accent for text on accentSoft (contrast >= 4.5:1).
-    struct ThemeColors {
-        const char *window, *surface, *mapSurface, *input, *popup, *subtle;
-        const char *text, *muted, *disabledText, *disabled;
-        const char *border, *borderHover, *controlBorder, *alternate;
-        const char *button, *buttonHover;
-        const char *accent, *accentHover, *accentSoft, *accentText, *accentStrong;
-        const char *scroll, *scrollHover;
-        const char *rail, *card, *danger;
-    };
-
-    const ThemeColors colors = dark
-            ? ThemeColors{
-                "#101311", "#161a17", "#0c0f0d", "#0d100e", "#1b201c", "#1d231f",
-                "#e9eee9", "#8f9b92", "#5c665e", "#131714",
-                "#2a322c", "#3c473f", "#4d5850", "#121613",
-                "#1c221e", "#252c27",
-                "#6cc070", "#80cf84", "#1c3323", "#07140a", "#8fd893",
-                "#323b34", "#4a564d",
-                "#0f1210", "#161a17", "#ff8a7a"
-              }
-            : ThemeColors{
-                "#f4f6f3", "#ffffff", "#e8ece7", "#ffffff", "#ffffff", "#eff2ee",
-                "#1b221d", "#5f6b62", "#9aa49c", "#f0f2ef",
-                "#d9dfd8", "#b4beb5", "#97a299", "#f7f9f6",
-                "#ffffff", "#eef2ed",
-                "#2b8139", "#236d2f", "#dff1e1", "#ffffff", "#1d6529",
-                "#c3cbc3", "#9ea99f",
-                "#eef1ed", "#ffffff", "#c62f1f"
-              };
+    // the theme of the Appearance page for this mode (appearance.h)
+    const ThemePalette colors = themePalette(dark ? config.themeDark : config.themeLight,
+                                             dark, config.uiContrast);
+    using R = ThemePalette;
+    setActivePalette(colors);
     darkTheme = dark;
-    colorDanger = QColor(colors.danger);
-    colorAccent = QColor(colors.accent);
-    colorAccentStrong = QColor(colors.accentStrong);
-    colorMuted = QColor(colors.muted);
+    colorDanger = colors[R::Danger];
+    colorAccent = colors[R::Accent];
+    colorAccentStrong = colors[R::AccentStrong];
+    colorMuted = colors[R::Muted];
 
     QPalette palette;
-    palette.setColor(QPalette::Window, QColor(colors.window));
-    palette.setColor(QPalette::WindowText, QColor(colors.text));
-    palette.setColor(QPalette::Base, QColor(colors.input));
-    palette.setColor(QPalette::AlternateBase, QColor(colors.alternate));
-    palette.setColor(QPalette::Text, QColor(colors.text));
-    palette.setColor(QPalette::PlaceholderText, QColor(colors.muted));
-    palette.setColor(QPalette::Button, QColor(colors.button));
-    palette.setColor(QPalette::ButtonText, QColor(colors.text));
-    palette.setColor(QPalette::Highlight, QColor(colors.accent));
-    palette.setColor(QPalette::HighlightedText, QColor(colors.accentText));
-    palette.setColor(QPalette::Link, QColor(colors.accentStrong));
-    palette.setColor(QPalette::Mid, QColor(colors.border));
-    palette.setColor(QPalette::ToolTipBase, QColor(colors.popup));
-    palette.setColor(QPalette::ToolTipText, QColor(colors.text));
-    palette.setColor(QPalette::Disabled, QPalette::Text, QColor(colors.disabledText));
-    palette.setColor(QPalette::Disabled, QPalette::WindowText, QColor(colors.disabledText));
-    palette.setColor(QPalette::Disabled, QPalette::ButtonText, QColor(colors.disabledText));
+    palette.setColor(QPalette::Window, colors[R::Window]);
+    palette.setColor(QPalette::WindowText, colors[R::Text]);
+    palette.setColor(QPalette::Base, colors[R::Input]);
+    palette.setColor(QPalette::AlternateBase, colors[R::Alternate]);
+    palette.setColor(QPalette::Text, colors[R::Text]);
+    palette.setColor(QPalette::PlaceholderText, colors[R::Muted]);
+    palette.setColor(QPalette::Button, colors[R::Button]);
+    palette.setColor(QPalette::ButtonText, colors[R::Text]);
+    palette.setColor(QPalette::Highlight, colors[R::Accent]);
+    palette.setColor(QPalette::HighlightedText, colors[R::AccentText]);
+    palette.setColor(QPalette::Link, colors[R::AccentStrong]);
+    palette.setColor(QPalette::Mid, colors[R::Border]);
+    palette.setColor(QPalette::ToolTipBase, colors[R::Popup]);
+    palette.setColor(QPalette::ToolTipText, colors[R::Text]);
+    palette.setColor(QPalette::Disabled, QPalette::Text, colors[R::DisabledText]);
+    palette.setColor(QPalette::Disabled, QPalette::WindowText, colors[R::DisabledText]);
+    palette.setColor(QPalette::Disabled, QPalette::ButtonText, colors[R::DisabledText]);
 
     if (QStyle *fusion = QStyleFactory::create("Fusion"))
         qApp->setStyle(fusion);
@@ -2867,23 +2883,9 @@ void MainWindow::onStyleChanged(int style)
         return;
     }
     QString st = QString::fromUtf8(file.readAll());
-    const QPair<const char *, const char *> replacements[] = {
-        {"@WINDOW@", colors.window}, {"@SURFACE@", colors.surface},
-        {"@MAP_SURFACE@", colors.mapSurface}, {"@INPUT@", colors.input},
-        {"@POPUP@", colors.popup}, {"@SUBTLE@", colors.subtle},
-        {"@TEXT@", colors.text}, {"@MUTED@", colors.muted},
-        {"@DISABLED_TEXT@", colors.disabledText}, {"@DISABLED@", colors.disabled},
-        {"@BORDER@", colors.border}, {"@BORDER_HOVER@", colors.borderHover},
-        {"@CONTROL_BORDER@", colors.controlBorder},
-        {"@ALTERNATE@", colors.alternate}, {"@BUTTON@", colors.button},
-        {"@BUTTON_HOVER@", colors.buttonHover}, {"@ACCENT@", colors.accent},
-        {"@ACCENT_HOVER@", colors.accentHover}, {"@ACCENT_SOFT@", colors.accentSoft},
-        {"@ACCENT_TEXT@", colors.accentText}, {"@ACCENT_STRONG@", colors.accentStrong},
-        {"@SCROLL@", colors.scroll}, {"@SCROLL_HOVER@", colors.scrollHover},
-        {"@RAIL@", colors.rail}, {"@CARD@", colors.card}, {"@DANGER@", colors.danger},
-    };
-    for (const auto& replacement : replacements)
-        st.replace(QLatin1String(replacement.first), QLatin1String(replacement.second));
+    for (int r = 0; r < R::RoleCount; r++)
+        st.replace(QLatin1String(R::token(R::Role(r))),
+                   colors.c[r].name(QColor::HexRgb));
     if (st.contains('@'))
         qWarning() << "Unreplaced token in the UI stylesheet";
 
@@ -2934,6 +2936,37 @@ void MainWindow::openDatapackStructures()
     dpStructDialog->show();
     dpStructDialog->raise();
     dpStructDialog->activateWindow();
+}
+
+void MainWindow::showStructureLoot(const WorldInfo& wi, int kind, int x, int z)
+{
+    LootStructureWindow::open(this, wi, kind, x, z);
+}
+
+void MainWindow::showStructureOnMap(const WorldInfo& world, int kind, int x, int z)
+{
+    WorldInfo wi;
+    getSeed(&wi, false);
+    const int dim = lootKindDim(kind);
+    if (wi.seed != world.seed || wi.mc != world.mc || wi.worldType() != world.worldType() || getDim() != dim)
+    {
+        wi.seed = world.seed;
+        wi.mc = world.mc;
+        wi.large = world.large;
+        wi.amplified = world.amplified;
+        setSeed(wi, dim);
+    }
+    getMapView()->setView(x + 0.5, z + 0.5);
+    Shape circle = { Shape::CIRCLE, dim, 24, Pos{x, z}, Pos{x, z} };
+    getMapView()->setShapes({circle});
+}
+
+void MainWindow::openStructureLootTab(const WorldInfo& wi, int kind, int x, int z)
+{
+    ui->tabContainer->setCurrentWidget(tabLoot);
+    if (sidePanelCollapsed)
+        setSidePanelCollapsed(false);
+    tabLoot->openStructure(wi, kind, x, z);
 }
 
 void MainWindow::openDatapacks()
@@ -3260,6 +3293,8 @@ void MainWindow::updateDatapackMode()
     updateConditionLists();
     const bool changed = datapackShown != datapack;
     datapackShown = datapack;
+    if (formControl)
+        formControl->setDatapackMode(datapack);
     if (worldSwitched && !changed && datapack)
         if (ISaveTab *tab = dynamic_cast<ISaveTab*>(ui->tabContainer->currentWidget()))
             tab->refresh();

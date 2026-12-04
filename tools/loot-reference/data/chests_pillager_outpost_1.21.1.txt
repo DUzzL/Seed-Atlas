@@ -1,0 +1,323 @@
+# structure containers from the official 1.21.1 server jar (sha1 59353fb40c36d304f2035d51e7d6e6baa98dc05c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S pillager_outpost 17 -60 256 70 -976 303 99 -929
+P minecraft:jigsaw 272 70 -960 287 99 -945 -1 0
+Q minecraft:pillager_outpost/base_plate 272 70 -960 none
+P minecraft:jigsaw 272 71 -944 303 76 -929 -1 0
+Q minecraft:pillager_outpost/feature_plate 272 71 -929 counterclockwise_90
+P minecraft:jigsaw 288 71 -976 303 76 -945 -1 0
+Q minecraft:pillager_outpost/feature_plate 303 71 -945 clockwise_180
+P minecraft:jigsaw 272 70 -960 286 92 -946 -1 0
+Q list:minecraft:pillager_outpost/watchtower 272 70 -960 none
+P minecraft:jigsaw 256 73 -960 271 78 -929 -1 0
+Q minecraft:pillager_outpost/feature_plate 256 73 -960 none
+P minecraft:jigsaw 294 74 -966 300 76 -964 -1 0
+Q minecraft:pillager_outpost/feature_targets 300 74 -966 clockwise_90
+P minecraft:jigsaw 297 72 -975 303 75 -969 -1 0
+Q minecraft:pillager_outpost/feature_cage1 303 72 -969 clockwise_180
+P minecraft:jigsaw 291 74 -974 296 76 -968 -1 0
+Q minecraft:pillager_outpost/feature_logs 291 74 -974 none
+P minecraft:jigsaw 288 72 -974 290 74 -968 -1 0
+Q minecraft:pillager_outpost/feature_targets 288 72 -974 none
+P minecraft:jigsaw 297 74 -962 302 76 -956 -1 0
+Q minecraft:pillager_outpost/feature_logs 302 74 -956 clockwise_180
+P minecraft:jigsaw 257 73 -937 263 76 -932 -1 0
+Q minecraft:pillager_outpost/feature_tent2 263 73 -937 clockwise_90
+C 281 84 -950 minecraft:chest minecraft:chests/pillager_outpost 7208778175090545248
+S pillager_outpost 247 76 3921 141 1200 3968 171 1247
+P minecraft:jigsaw 3937 142 1216 3952 171 1231 -1 0
+Q minecraft:pillager_outpost/base_plate 3952 142 1216 clockwise_90
+P minecraft:jigsaw 3938 142 1217 3952 164 1231 -1 0
+Q list:minecraft:pillager_outpost/watchtower 3952 142 1217 clockwise_90
+P minecraft:jigsaw 3921 141 1200 3952 146 1215 -1 0
+Q minecraft:pillager_outpost/feature_plate 3952 141 1200 clockwise_90
+P minecraft:jigsaw 3937 148 1232 3968 153 1247 -1 0
+Q minecraft:pillager_outpost/feature_plate 3937 148 1247 counterclockwise_90
+P minecraft:jigsaw 3921 142 1216 3936 147 1247 -1 0
+Q minecraft:pillager_outpost/feature_plate 3921 142 1216 none
+P minecraft:jigsaw 3958 151 1232 3963 153 1238 -1 0
+Q minecraft:pillager_outpost/feature_logs 3958 151 1232 none
+P minecraft:jigsaw 3957 150 1241 3963 153 1247 -1 0
+Q minecraft:pillager_outpost/feature_cage2 3963 150 1241 clockwise_90
+P minecraft:jigsaw 3964 148 1234 3966 150 1240 -1 0
+Q minecraft:pillager_outpost/feature_targets 3966 148 1240 clockwise_180
+C 3942 156 1226 minecraft:chest minecraft:chests/pillager_outpost 6962530263383908473
+C 3979 -50 1201 minecraft:chest minecraft:chests/ancient_city -556490717323435411
+S pillager_outpost -276 -96 -4447 80 -1567 -4400 109 -1520
+P minecraft:jigsaw -4431 80 -1551 -4416 109 -1536 -1 0
+Q minecraft:pillager_outpost/base_plate -4416 80 -1536 clockwise_180
+P minecraft:jigsaw -4447 81 -1567 -4416 84 -1552 -1 0
+Q minecraft:pillager_outpost/feature_plate -4416 81 -1567 clockwise_90
+P minecraft:jigsaw -4431 80 -1550 -4417 102 -1536 -1 0
+Q list:minecraft:pillager_outpost/watchtower -4417 80 -1536 clockwise_180
+P minecraft:jigsaw -4415 80 -1567 -4400 83 -1536 -1 0
+Q minecraft:pillager_outpost/feature_plate -4400 80 -1536 clockwise_180
+P minecraft:jigsaw -4447 81 -1551 -4432 84 -1520 -1 0
+Q minecraft:pillager_outpost/feature_plate -4447 81 -1551 none
+P minecraft:jigsaw -4412 80 -1563 -4406 83 -1558 -1 0
+Q minecraft:pillager_outpost/feature_tent2 -4406 80 -1563 clockwise_90
+P minecraft:jigsaw -4415 80 -1565 -4413 82 -1559 -1 0
+Q minecraft:pillager_outpost/feature_targets -4413 80 -1559 clockwise_180
+C -4426 94 -1546 minecraft:chest minecraft:chests/pillager_outpost -6470913209111110122
+E -4415 -35 -1532 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -946628471096841529
+W 1
+S pillager_outpost -119 -83 -1920 117 -1344 -1873 147 -1297
+P minecraft:jigsaw -1904 118 -1328 -1889 147 -1313 -1 0
+Q minecraft:pillager_outpost/base_plate -1904 118 -1328 none
+P minecraft:jigsaw -1920 117 -1328 -1905 122 -1297 -1 0
+Q minecraft:pillager_outpost/feature_plate -1920 117 -1328 none
+P minecraft:jigsaw -1888 119 -1344 -1873 124 -1313 -1 0
+Q minecraft:pillager_outpost/feature_plate -1873 119 -1313 clockwise_180
+P minecraft:jigsaw -1904 119 -1312 -1873 124 -1297 -1 0
+Q minecraft:pillager_outpost/feature_plate -1904 119 -1297 counterclockwise_90
+P minecraft:jigsaw -1903 118 -1328 -1889 140 -1314 -1 0
+Q list:minecraft:pillager_outpost/watchtower -1903 118 -1328 none
+P minecraft:jigsaw -1882 120 -1309 -1876 123 -1303 -1 0
+Q minecraft:pillager_outpost/feature_cage_with_allays -1882 120 -1303 counterclockwise_90
+P minecraft:jigsaw -1890 120 -1308 -1884 123 -1302 -1 0
+Q minecraft:pillager_outpost/feature_cage_with_allays -1884 120 -1302 clockwise_180
+P minecraft:jigsaw -1879 119 -1302 -1873 122 -1297 -1 0
+Q minecraft:pillager_outpost/feature_tent1 -1873 119 -1302 clockwise_90
+C -1913 0 -1327 minecraft:chest minecraft:chests/simple_dungeon -9101720715638749572
+C -1894 132 -1318 minecraft:chest minecraft:chests/pillager_outpost 313455002678619802
+S pillager_outpost 70 136 1104 63 2160 1151 92 2207
+P minecraft:jigsaw 1120 63 2176 1135 92 2191 -1 0
+Q minecraft:pillager_outpost/base_plate 1120 63 2176 none
+P minecraft:jigsaw 1136 64 2160 1151 69 2191 -1 0
+Q minecraft:pillager_outpost/feature_plate 1151 64 2191 clockwise_180
+P minecraft:jigsaw 1120 63 2176 1134 85 2190 -1 0
+Q list:minecraft:pillager_outpost/watchtower 1120 63 2176 none
+P minecraft:jigsaw 1120 63 2192 1151 68 2207 -1 0
+Q minecraft:pillager_outpost/feature_plate 1120 63 2207 counterclockwise_90
+P minecraft:jigsaw 1104 64 2176 1119 69 2207 -1 0
+Q minecraft:pillager_outpost/feature_plate 1104 64 2176 none
+P minecraft:jigsaw 1137 64 2163 1143 66 2165 -1 0
+Q minecraft:pillager_outpost/feature_targets 1143 64 2163 clockwise_90
+P minecraft:jigsaw 1137 64 2166 1143 67 2172 -1 0
+Q minecraft:pillager_outpost/feature_cage_with_allays 1143 64 2172 clockwise_180
+P minecraft:jigsaw 1145 64 2160 1151 67 2166 -1 0
+Q minecraft:pillager_outpost/feature_cage_with_allays 1151 64 2160 clockwise_90
+P minecraft:jigsaw 1144 64 2167 1149 67 2173 -1 0
+Q minecraft:pillager_outpost/feature_tent2 1149 64 2173 clockwise_180
+P minecraft:jigsaw 1138 63 2199 1144 66 2204 -1 0
+Q minecraft:pillager_outpost/feature_tent2 1138 63 2204 counterclockwise_90
+P minecraft:jigsaw 1131 63 2194 1137 66 2200 -1 0
+Q minecraft:pillager_outpost/feature_cage1 1131 63 2200 counterclockwise_90
+P minecraft:jigsaw 1145 63 2196 1151 66 2202 -1 0
+Q minecraft:pillager_outpost/feature_cage1 1145 63 2196 none
+C 1133 -14 2169 minecraft:chest minecraft:chests/simple_dungeon -6337027893513830519
+C 1129 77 2186 minecraft:chest minecraft:chests/pillager_outpost -3070640437591356214
+S pillager_outpost -187 107 -3023 63 1696 -2976 92 1743
+P minecraft:jigsaw -3007 63 1712 -2992 92 1727 -1 0
+Q minecraft:pillager_outpost/base_plate -2992 63 1712 clockwise_90
+P minecraft:jigsaw -3023 64 1712 -3008 69 1743 -1 0
+Q minecraft:pillager_outpost/feature_plate -3023 64 1712 none
+P minecraft:jigsaw -3006 63 1713 -2992 85 1727 -1 0
+Q list:minecraft:pillager_outpost/watchtower -2992 63 1713 clockwise_90
+P minecraft:jigsaw -3023 64 1696 -2992 69 1711 -1 0
+Q minecraft:pillager_outpost/feature_plate -2992 64 1696 clockwise_90
+P minecraft:jigsaw -3007 64 1728 -2976 69 1743 -1 0
+Q minecraft:pillager_outpost/feature_plate -3007 64 1743 counterclockwise_90
+P minecraft:jigsaw -2993 64 1729 -2987 66 1731 -1 0
+Q minecraft:pillager_outpost/feature_targets -2987 64 1729 clockwise_90
+P minecraft:jigsaw -2985 64 1736 -2979 67 1742 -1 0
+Q minecraft:pillager_outpost/feature_cage2 -2985 64 1742 counterclockwise_90
+P minecraft:jigsaw -2993 64 1735 -2988 67 1741 -1 0
+Q minecraft:pillager_outpost/feature_tent1 -2988 64 1741 clockwise_180
+P minecraft:jigsaw -2986 64 1728 -2984 66 1734 -1 0
+Q minecraft:pillager_outpost/feature_targets -2984 64 1734 clockwise_180
+P minecraft:jigsaw -2982 64 1729 -2977 67 1735 -1 0
+Q minecraft:pillager_outpost/feature_tent1 -2982 64 1729 none
+C -3002 77 1722 minecraft:chest minecraft:chests/pillager_outpost 8662685775384761332
+W 42
+S pillager_outpost 86 -46 1345 67 -767 1392 96 -720
+P minecraft:jigsaw 1361 67 -751 1376 96 -736 -1 0
+Q minecraft:pillager_outpost/base_plate 1376 67 -736 clockwise_180
+P minecraft:jigsaw 1361 67 -750 1375 89 -736 -1 0
+Q list:minecraft:pillager_outpost/watchtower 1375 67 -736 clockwise_180
+P minecraft:jigsaw 1345 70 -751 1360 75 -720 -1 0
+Q minecraft:pillager_outpost/feature_plate 1345 70 -751 none
+P minecraft:jigsaw 1377 67 -767 1392 72 -736 -1 0
+Q minecraft:pillager_outpost/feature_plate 1392 67 -736 clockwise_180
+P minecraft:jigsaw 1345 69 -767 1376 74 -752 -1 0
+Q minecraft:pillager_outpost/feature_plate 1376 69 -767 clockwise_90
+P minecraft:jigsaw 1350 70 -726 1356 72 -724 -1 0
+Q minecraft:pillager_outpost/feature_targets 1350 70 -724 counterclockwise_90
+P minecraft:jigsaw 1352 71 -733 1358 74 -727 -1 0
+Q minecraft:pillager_outpost/feature_cage2 1358 71 -727 clockwise_180
+P minecraft:jigsaw 1352 70 -722 1358 72 -720 -1 0
+Q minecraft:pillager_outpost/feature_targets 1352 70 -720 counterclockwise_90
+P minecraft:jigsaw 1349 71 -733 1351 73 -727 -1 0
+Q minecraft:pillager_outpost/feature_targets 1349 71 -733 none
+P minecraft:jigsaw 1346 71 -738 1348 73 -732 -1 0
+Q minecraft:pillager_outpost/feature_targets 1348 71 -732 clockwise_180
+P minecraft:jigsaw 1390 69 -756 1392 71 -750 -1 0
+Q minecraft:pillager_outpost/feature_targets 1390 69 -756 none
+P minecraft:jigsaw 1377 70 -753 1379 72 -747 -1 0
+Q minecraft:pillager_outpost/feature_targets 1377 70 -753 none
+P minecraft:jigsaw 1357 71 -762 1362 73 -756 -1 0
+Q minecraft:pillager_outpost/feature_logs 1357 71 -762 none
+P minecraft:jigsaw 1349 72 -762 1354 74 -756 -1 0
+Q minecraft:pillager_outpost/feature_logs 1349 72 -762 none
+P minecraft:jigsaw 1357 71 -766 1363 73 -764 -1 0
+Q minecraft:pillager_outpost/feature_targets 1363 71 -766 clockwise_90
+C 1366 81 -746 minecraft:chest minecraft:chests/pillager_outpost 8442558257017949233
+S pillager_outpost -219 -59 -3535 67 -960 -3488 97 -913
+P minecraft:jigsaw -3519 68 -944 -3504 97 -929 -1 0
+Q minecraft:pillager_outpost/base_plate -3504 68 -944 clockwise_90
+P minecraft:jigsaw -3519 68 -928 -3488 73 -913 -1 0
+Q minecraft:pillager_outpost/feature_plate -3519 68 -913 counterclockwise_90
+P minecraft:jigsaw -3518 68 -944 -3504 90 -930 -1 0
+Q list:minecraft:pillager_outpost/watchtower -3504 68 -944 clockwise_90
+P minecraft:jigsaw -3535 69 -944 -3520 74 -913 -1 0
+Q minecraft:pillager_outpost/feature_plate -3535 69 -944 none
+P minecraft:jigsaw -3535 67 -960 -3504 72 -945 -1 0
+Q minecraft:pillager_outpost/feature_plate -3504 67 -960 clockwise_90
+P minecraft:jigsaw -3495 68 -927 -3490 71 -921 -1 0
+Q minecraft:pillager_outpost/feature_tent1 -3495 68 -927 none
+P minecraft:jigsaw -3499 68 -918 -3493 70 -913 -1 0
+Q minecraft:pillager_outpost/feature_logs -3499 68 -913 counterclockwise_90
+P minecraft:jigsaw -3504 68 -927 -3498 71 -921 -1 0
+Q minecraft:pillager_outpost/feature_cage_with_allays -3504 68 -921 counterclockwise_90
+P minecraft:jigsaw -3532 69 -931 -3527 71 -925 -1 0
+Q minecraft:pillager_outpost/feature_logs -3532 69 -931 none
+P minecraft:jigsaw -3524 69 -933 -3522 71 -927 -1 0
+Q minecraft:pillager_outpost/feature_targets -3522 69 -927 clockwise_180
+P minecraft:jigsaw -3535 69 -921 -3533 71 -915 -1 0
+Q minecraft:pillager_outpost/feature_targets -3535 69 -921 none
+P minecraft:jigsaw -3527 69 -953 -3522 72 -947 -1 0
+Q minecraft:pillager_outpost/feature_tent2 -3522 69 -947 clockwise_180
+P minecraft:jigsaw -3534 69 -951 -3528 72 -946 -1 0
+Q minecraft:pillager_outpost/feature_tent1 -3528 69 -951 clockwise_90
+P minecraft:jigsaw -3534 69 -959 -3528 71 -957 -1 0
+Q minecraft:pillager_outpost/feature_targets -3534 69 -957 counterclockwise_90
+C -3524 44 -929 minecraft:chest minecraft:chests/simple_dungeon -3713322915601741372
+C -3525 44 -925 minecraft:chest minecraft:chests/simple_dungeon -4918656647255750285
+C -3514 82 -935 minecraft:chest minecraft:chests/pillager_outpost -171041244336938709
+C -3475 -37 -935 minecraft:chest minecraft:chests/simple_dungeon -4700425828999607214
+W 2024
+S pillager_outpost -114 -123 -1855 66 -1984 -1808 96 -1937
+P minecraft:jigsaw -1839 67 -1968 -1824 96 -1953 -1 0
+Q minecraft:pillager_outpost/base_plate -1824 67 -1968 clockwise_90
+P minecraft:jigsaw -1838 67 -1967 -1824 89 -1953 -1 0
+Q list:minecraft:pillager_outpost/watchtower -1824 67 -1967 clockwise_90
+P minecraft:jigsaw -1839 66 -1952 -1808 71 -1937 -1 0
+Q minecraft:pillager_outpost/feature_plate -1839 66 -1937 counterclockwise_90
+P minecraft:jigsaw -1855 69 -1984 -1824 74 -1969 -1 0
+Q minecraft:pillager_outpost/feature_plate -1824 69 -1984 clockwise_90
+P minecraft:jigsaw -1855 68 -1968 -1840 73 -1937 -1 0
+Q minecraft:pillager_outpost/feature_plate -1855 68 -1968 none
+P minecraft:jigsaw -1817 67 -1947 -1815 69 -1941 -1 0
+Q minecraft:pillager_outpost/feature_targets -1817 67 -1947 none
+P minecraft:jigsaw -1820 67 -1946 -1818 69 -1940 -1 0
+Q minecraft:pillager_outpost/feature_targets -1818 67 -1940 clockwise_180
+P minecraft:jigsaw -1816 69 -1952 -1810 71 -1950 -1 0
+Q minecraft:pillager_outpost/feature_targets -1816 69 -1950 counterclockwise_90
+P minecraft:jigsaw -1849 70 -1980 -1843 73 -1974 -1 0
+Q minecraft:pillager_outpost/feature_cage1 -1843 70 -1974 clockwise_180
+P minecraft:jigsaw -1855 70 -1979 -1850 72 -1973 -1 0
+Q minecraft:pillager_outpost/feature_logs -1855 70 -1979 none
+P minecraft:jigsaw -1847 71 -1984 -1841 73 -1982 -1 0
+Q minecraft:pillager_outpost/feature_targets -1841 71 -1984 clockwise_90
+C -1834 81 -1958 minecraft:chest minecraft:chests/pillager_outpost -6363989607510406756
+S pillager_outpost 226 70 3585 86 1104 3632 115 1151
+P minecraft:jigsaw 3601 86 1120 3616 115 1135 -1 0
+Q minecraft:pillager_outpost/base_plate 3616 86 1120 clockwise_90
+P minecraft:jigsaw 3585 86 1120 3600 91 1151 -1 0
+Q minecraft:pillager_outpost/feature_plate 3585 86 1120 none
+P minecraft:jigsaw 3601 86 1136 3632 91 1151 -1 0
+Q minecraft:pillager_outpost/feature_plate 3601 86 1151 counterclockwise_90
+P minecraft:jigsaw 3602 86 1120 3616 108 1134 -1 0
+Q list:minecraft:pillager_outpost/watchtower 3616 86 1120 clockwise_90
+P minecraft:jigsaw 3585 87 1104 3616 92 1119 -1 0
+Q minecraft:pillager_outpost/feature_plate 3616 87 1104 clockwise_90
+P minecraft:jigsaw 3624 86 1144 3629 89 1150 -1 0
+Q minecraft:pillager_outpost/feature_tent1 3624 86 1144 none
+P minecraft:jigsaw 3615 86 1139 3621 89 1145 -1 0
+Q minecraft:pillager_outpost/feature_cage_with_allays 3621 86 1139 clockwise_90
+P minecraft:jigsaw 3614 86 1146 3620 88 1148 -1 0
+Q minecraft:pillager_outpost/feature_targets 3620 86 1146 clockwise_90
+P minecraft:jigsaw 3625 86 1137 3631 89 1143 -1 0
+Q minecraft:pillager_outpost/feature_cage1 3631 86 1137 clockwise_90
+P minecraft:jigsaw 3622 86 1136 3624 88 1142 -1 0
+Q minecraft:pillager_outpost/feature_targets 3624 86 1142 clockwise_180
+P minecraft:jigsaw 3612 86 1136 3618 88 1138 -1 0
+Q minecraft:pillager_outpost/feature_targets 3618 86 1136 clockwise_90
+C 3606 100 1129 minecraft:chest minecraft:chests/pillager_outpost 368431666983625777
+S pillager_outpost -253 -42 -4079 62 -703 -4032 91 -656
+P minecraft:jigsaw -4063 62 -687 -4048 91 -672 -1 0
+Q minecraft:pillager_outpost/base_plate -4048 62 -672 clockwise_180
+P minecraft:jigsaw -4047 63 -703 -4032 66 -672 -1 0
+Q minecraft:pillager_outpost/feature_plate -4032 63 -672 clockwise_180
+P minecraft:jigsaw -4062 62 -686 -4048 84 -672 -1 0
+Q list:minecraft:pillager_outpost/watchtower -4048 62 -672 clockwise_180
+P minecraft:jigsaw -4079 63 -687 -4064 66 -656 -1 0
+Q minecraft:pillager_outpost/feature_plate -4079 63 -687 none
+P minecraft:jigsaw -4079 68 -703 -4048 71 -688 -1 0
+Q minecraft:pillager_outpost/feature_plate -4048 68 -703 clockwise_90
+P minecraft:jigsaw -4041 65 -692 -4035 68 -686 -1 0
+Q minecraft:pillager_outpost/feature_cage2 -4041 65 -692 none
+P minecraft:jigsaw -4039 66 -702 -4033 68 -700 -1 0
+Q minecraft:pillager_outpost/feature_targets -4033 66 -702 clockwise_90
+P minecraft:jigsaw -4072 66 -663 -4066 68 -658 -1 0
+Q minecraft:pillager_outpost/feature_logs -4066 66 -663 clockwise_90
+P minecraft:jigsaw -4072 64 -675 -4066 66 -670 -1 0
+Q minecraft:pillager_outpost/feature_logs -4066 64 -675 clockwise_90
+P minecraft:jigsaw -4079 65 -670 -4073 68 -664 -1 0
+Q minecraft:pillager_outpost/feature_cage1 -4079 65 -664 counterclockwise_90
+P minecraft:jigsaw -4068 71 -703 -4062 73 -701 -1 0
+Q minecraft:pillager_outpost/feature_targets -4062 71 -703 clockwise_90
+P minecraft:jigsaw -4074 69 -698 -4068 72 -693 -1 0
+Q minecraft:pillager_outpost/feature_tent2 -4068 69 -698 clockwise_90
+C -4057 76 -682 minecraft:chest minecraft:chests/pillager_outpost -8126813898882472533
+E -4037 41 -693 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 8873255696717312762
+W -7777
+S pillager_outpost -41 75 -687 69 1184 -640 103 1231
+P minecraft:jigsaw -671 74 1200 -656 103 1215 -1 0
+Q minecraft:pillager_outpost/base_plate -656 74 1200 clockwise_90
+P minecraft:jigsaw -671 77 1216 -640 82 1231 -1 0
+Q minecraft:pillager_outpost/feature_plate -671 77 1231 counterclockwise_90
+P minecraft:jigsaw -670 74 1200 -656 96 1214 -1 0
+Q list:minecraft:pillager_outpost/watchtower -656 74 1200 clockwise_90
+P minecraft:jigsaw -687 92 1200 -672 97 1231 -1 0
+Q minecraft:pillager_outpost/feature_plate -687 92 1200 none
+P minecraft:jigsaw -687 69 1184 -656 74 1199 -1 0
+Q minecraft:pillager_outpost/feature_plate -656 69 1184 clockwise_90
+P minecraft:jigsaw -680 69 1187 -674 72 1193 -1 0
+Q minecraft:pillager_outpost/feature_cage_with_allays -674 69 1193 clockwise_180
+C -666 88 1209 minecraft:chest minecraft:chests/pillager_outpost -5846697590589939988
+S pillager_outpost 41 -90 640 100 -1456 687 131 -1409
+P minecraft:jigsaw 656 102 -1440 671 131 -1425 -1 0
+Q minecraft:pillager_outpost/base_plate 656 102 -1440 none
+P minecraft:jigsaw 656 102 -1440 670 124 -1426 -1 0
+Q list:minecraft:pillager_outpost/watchtower 656 102 -1440 none
+P minecraft:jigsaw 672 104 -1456 687 109 -1425 -1 0
+Q minecraft:pillager_outpost/feature_plate 687 104 -1425 clockwise_180
+P minecraft:jigsaw 640 104 -1440 655 109 -1409 -1 0
+Q minecraft:pillager_outpost/feature_plate 640 104 -1440 none
+P minecraft:jigsaw 656 100 -1424 687 105 -1409 -1 0
+Q minecraft:pillager_outpost/feature_plate 656 100 -1409 counterclockwise_90
+P minecraft:jigsaw 675 101 -1420 681 103 -1418 -1 0
+Q minecraft:pillager_outpost/feature_targets 675 101 -1418 counterclockwise_90
+P minecraft:jigsaw 676 101 -1414 682 104 -1409 -1 0
+Q minecraft:pillager_outpost/feature_tent2 676 101 -1409 counterclockwise_90
+P minecraft:jigsaw 668 102 -1423 673 105 -1417 -1 0
+Q minecraft:pillager_outpost/feature_tent2 668 102 -1423 none
+P minecraft:jigsaw 679 101 -1423 685 103 -1421 -1 0
+Q minecraft:pillager_outpost/feature_targets 679 101 -1421 counterclockwise_90
+C 665 116 -1430 minecraft:chest minecraft:chests/pillager_outpost -7874620724332929349
+S pillager_outpost -186 12 -3007 72 176 -2960 101 223
+P minecraft:jigsaw -2991 72 192 -2976 101 207 -1 0
+Q minecraft:pillager_outpost/base_plate -2976 72 192 clockwise_90
+P minecraft:jigsaw -3007 74 176 -2976 77 191 -1 0
+Q minecraft:pillager_outpost/feature_plate -2976 74 176 clockwise_90
+P minecraft:jigsaw -2990 72 192 -2976 94 206 -1 0
+Q list:minecraft:pillager_outpost/watchtower -2976 72 192 clockwise_90
+P minecraft:jigsaw -2991 73 208 -2960 76 223 -1 0
+Q minecraft:pillager_outpost/feature_plate -2991 73 223 counterclockwise_90
+P minecraft:jigsaw -3007 73 192 -2992 76 223 -1 0
+Q minecraft:pillager_outpost/feature_plate -3007 73 192 none
+E -2998 -24 184 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -8058597350427566392
+C -2986 86 201 minecraft:chest minecraft:chests/pillager_outpost -160645096436043077
+E -2989 -28 203 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 2304984579664852299

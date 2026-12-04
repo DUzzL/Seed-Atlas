@@ -97,6 +97,8 @@ private:
 signals:
     void layerChange(int mode, int disp);
     void cursorInfoChanged(const QString& biome, int x, int z, qreal scale, bool hasWorld);
+    // "Show loot" on a structure (lootview.h: kinds)
+    void structureLootRequested(WorldInfo wi, int kind, int x, int z);
 
 public slots:
     void mapUpdate();

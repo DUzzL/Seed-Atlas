@@ -64,6 +64,8 @@ public:
     void sortRows(int column, Qt::SortOrder order);
     // the seed, dimension and position of a row, if it has a position
     bool position(const QModelIndex& index, uint64_t *seed, int *dim, Pos *pos) const;
+    // the same for a structure instance, with its map option (D_*) and type
+    bool instance(const QModelIndex& index, uint64_t *seed, int *dim, Pos *pos, int *sopt, int *stype) const;
     // the displayed text of a cell; "-" placeholders are kept
     QString text(const QModelIndex& index, int column) const;
 
@@ -101,6 +103,8 @@ public:
 signals:
     void exportRequested();
     void positionClicked(uint64_t seed, int dim, Pos pos);
+    // "Show loot" on a structure (lootview.h: kinds)
+    void lootRequested(uint64_t seed, int kind, Pos pos);
 
 protected:
     void contextMenuEvent(QContextMenuEvent *event) override;
@@ -138,6 +142,13 @@ public:
     // the structure starts of a datapack world (dpw), for all seeds
     void runDatapack();
     bool shouldStop() const { return stop || (cancel && *cancel); }
+    // The work units of one seed. Seeds analysed one after the other add up:
+    // the total counts the units of the seeds before (workBase) and this
+    // seed's units for it and every seed still to come (seedsLeft).
+    void setWorkTotal(size_t perSeed);
+    size_t workBase = 0;
+    size_t seedsLeft = 1;
+    size_t lastPerSeed = 0;
     void emitStructs(const StructSeedResultPtr& result);
 
 signals:
@@ -206,6 +217,7 @@ private slots:
 
     void onTreeItemClicked(QTreeWidgetItem *item, int column);
     void onPositionClicked(uint64_t seed, int dim, Pos pos);
+    void onLootRequested(uint64_t seed, int kind, Pos pos);
 
     void on_pushStart_clicked();
     void on_pushExport_clicked();

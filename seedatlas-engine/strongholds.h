@@ -133,7 +133,7 @@ const char *getStrongholdPieceName(int type);
  * docs/portal-eyes.md). Newer versions up to MC_NEWEST are computed with the
  * rules of this one; their results are unverified, and user interfaces
  * should say so. */
-#define PORTAL_EYES_VERIFIED MC_26_3
+#define PORTAL_EYES_VERIFIED MC_26_4
 
 #define PORTAL_ROOM_CALLS_BEFORE_EYES 760
 
@@ -271,6 +271,42 @@ int getEndPortal(EndPortal *ep, Stronghold *sh, int mc, uint64_t seed,
  * Optionally returns the start chunk. Returns 0 on failure. */
 int getEndPortalOfStronghold(EndPortal *ep, const Generator *g, int index,
     Pos *startChunk);
+
+
+//==============================================================================
+// Loot chests
+//==============================================================================
+
+/* The loot tables of stronghold chests. */
+enum StrongholdLootTable
+{
+    SH_LOOT_CORRIDOR,   // minecraft:chests/stronghold_corridor (ChestCorridor)
+    SH_LOOT_CROSSING,   // minecraft:chests/stronghold_crossing (RoomCrossing variant 2)
+    SH_LOOT_LIBRARY,    // minecraft:chests/stronghold_library
+};
+
+STRUCT(StrongholdChest)
+{
+    Pos3 pos;           // the chest block
+    int piece;          // index into Stronghold.pieces
+    int table;          // StrongholdLootTable
+    int chunkX, chunkZ; // the chunk whose decoration draws the loot seed
+    int skip;           // decoration RNG outputs before the loot seed is
+                        // drawn, if no wall cell in that chunk is air
+    int wallCells;      // part of 'skip' that depends on terrain: wall cells
+                        // of this and earlier pieces in the chunk (each draws
+                        // one output unless the block there is air)
+    int afterPortal;    // the portal room comes earlier in the chunk; its
+                        // silverfish spawner (after the eyes) is not counted
+};
+
+/* The loot chests of a complete layout (getStrongholdLayout()), in vanilla
+ * piece order. Writes at most @max chests and returns their number. */
+int getStrongholdChests(const Stronghold *sh, StrongholdChest *out, int max);
+
+/* The LootTableSeed vanilla gives a chest: the nextLong() of the stronghold's
+ * decoration RNG in the chest's chunk after chest->skip outputs. */
+int64_t getStrongholdChestLootSeed(int mc, uint64_t seed, const StrongholdChest *chest);
 
 
 #ifdef __cplusplus

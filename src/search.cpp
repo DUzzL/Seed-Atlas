@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <memory>
 #include <chrono>
 
@@ -811,6 +812,8 @@ int _testTreeAt(
     int rx1, rz1, rx2, rz2;
     Pos pos;
     Pos *inst = getPosBuf(node);
+    if (path && env->traceAt)
+        env->traceAt[node] = at;
 
     switch (c.type)
     {
@@ -958,6 +961,8 @@ int _testTreeAt(
                     st = sta;
                 if (st >= COND_MAYBE_POS_VALID)
                     b_ok = b;
+                if (sta == COND_OK && path && env->traceOr)
+                    env->traceOr[c.save] = b;
                 if (st == COND_OK)
                     break;
             }
@@ -1230,6 +1235,52 @@ int testTreeAt(
 int testTreeAt64Only(Pos at, SearchThreadEnv *env, Pos *path)
 {
     return testTreePass(at, env, PASS_FULL_64, path);
+}
+
+bool spawnCenteredConditions(const std::vector<Condition>& cv, int mc,
+                             std::vector<Condition> *out, QString *err, int *spawnId)
+{
+    if (mc < g_filterinfo.list[F_SPAWN].mcmin)
+    {
+        *err = QApplication::translate("Filter", "Minecraft %1 has no fixed world spawn: "
+            "search around 0, 0 instead.").arg(mc2str(mc));
+        return false;
+    }
+    bool used[100] = {};
+    for (const Condition& c : cv)
+        if (c.save >= 0 && c.save < 100)
+            used[c.save] = true;
+    int id = 99;
+    while (id > 0 && used[id])
+        id--;
+    if (id <= 0)
+    {
+        *err = QApplication::translate("Filter", "The search around the spawn needs a free "
+            "condition ID (1 to 99), but all are in use.");
+        return false;
+    }
+    Condition sp;
+    memset(&sp, 0, sizeof(sp));
+    sp.version = Condition::VER_CURRENT;
+    sp.type = F_SPAWN;
+    sp.save = id;
+    sp.relative = 0;
+    sp.count = 1;
+    // (the spawn is always within this area; see getSpawn())
+    sp.x1 = sp.z1 = -30000000;
+    sp.x2 = sp.z2 = 30000000;
+    out->clear();
+    out->reserve(cv.size() + 1);
+    out->push_back(sp);
+    for (Condition c : cv)
+    {
+        if (c.relative == 0)
+            c.relative = id;
+        out->push_back(c);
+    }
+    if (spawnId)
+        *spawnId = id;
+    return true;
 }
 
 bool treeFast48IsPure(const ConditionTree& tree)
@@ -2972,4 +3023,263 @@ void findQuadStructs(int styp, Generator *g, QVector<QuadInfo> *out)
 {
     const int r = 30000000 / 512;
     findQuadStructsInRegions(styp, g, out, -r, -r, 2*r, 2*r);
+}
+
+
+//==============================================================================
+// Values of the result columns
+//==============================================================================
+
+int Condition::valueChoice() const
+{
+    int v = (uint8_t) deps[0];
+    return v < VALUE_MAX ? v : VALUE_AUTO;
+}
+
+void Condition::setValueChoice(int choice)
+{
+    deps[0] = (int8_t)(choice >= 0 && choice < VALUE_MAX ? choice : VALUE_AUTO);
+}
+
+static bool conditionHasInstances(const Condition& c)
+{
+    const FilterInfo& fi = g_filterinfo.list[c.type];
+    if (fi.cat == CAT_STRUCT)
+        return true;
+    switch (c.type)
+    {
+    case F_SLIME:
+    case F_BIOME_CENTER:
+    case F_BIOME_CENTER_256:
+    case F_QH_IDEAL:
+    case F_QH_CLASSIC:
+    case F_QH_NORMAL:
+    case F_QH_BARELY:
+        return true;
+    }
+    return false;
+}
+
+int conditionValueKinds(const Condition& c)
+{
+    if (c.type <= F_SELECT || c.type >= FILTER_MAX)
+        return 0;
+    int k = 0;
+    // (an exclusion, count 0, has no instances to count or measure)
+    if (conditionHasInstances(c) && c.count >= 1)
+        k |= (1 << VALUE_COUNT) | (1 << VALUE_DISTANCE);
+    if (c.type == F_SPAWN || c.type == F_FIRST_STRONGHOLD || c.type == F_QM_95 || c.type == F_QM_90)
+        k |= 1 << VALUE_DISTANCE;
+    if ((c.type == F_BIOME || c.type == F_BIOME_NETHER || c.type == F_BIOME_END ||
+         c.type == F_BIOME_SAMPLE) && (c.biomeToFind || c.biomeToFindM))
+        k |= 1 << VALUE_COVERAGE;
+    return k;
+}
+
+int conditionValueKind(const Condition& c)
+{
+    int choice = c.valueChoice();
+    int kinds = conditionValueKinds(c);
+    if (choice == VALUE_AUTO)
+        return (kinds & (1 << VALUE_COUNT)) && c.count >= 2 ? VALUE_COUNT : VALUE_NONE;
+    if (choice == VALUE_NONE || !(kinds & (1 << choice)))
+        return VALUE_NONE;
+    return choice;
+}
+
+std::vector<ValueColumn> conditionValueColumns(const std::vector<Condition>& cv)
+{
+    std::vector<ValueColumn> cols;
+    for (const Condition& c : cv)
+    {
+        if (c.meta & Condition::DISABLED)
+            continue;
+        int kind = conditionValueKind(c);
+        if (kind != VALUE_NONE)
+            cols.push_back(ValueColumn{ c.save, kind });
+    }
+    return cols;
+}
+
+QString valueKindName(int kind)
+{
+    switch (kind)
+    {
+    case VALUE_COUNT:       return QApplication::translate("Filter", "count");
+    case VALUE_DISTANCE:    return QApplication::translate("Filter", "nearest");
+    case VALUE_COVERAGE:    return QApplication::translate("Filter", "cover %");
+    }
+    return QString();
+}
+
+QString valueColumnTitle(const ValueColumn& col)
+{
+    return QString("[%1] %2").arg(col.id, 2, 10, QChar('0')).arg(valueKindName(col.kind));
+}
+
+// The share of the area of a biome condition at @at that is in its included
+// biomes, in percent: every cell at the scale of the condition (1:4 for biome
+// samples), within the radius where there is one, counted as the Biomes tool
+// counts them; areas of more than 1024 cells are sampled on a regular grid of
+// at most 1024 of them.
+static double areaCoverage(SearchThreadEnv *env, const Condition *c, Pos at)
+{
+    const FilterInfo& fi = g_filterinfo.list[c->type];
+    int scale = c->type == F_BIOME_SAMPLE ? 4 : c->step;
+    int s;
+    switch (scale)
+    {
+    case 1:   s = 0; break;
+    case 4:   s = 2; break;
+    case 16:  s = 4; break;
+    case 64:  s = 6; break;
+    case 256: s = 8; break;
+    default: return NAN;
+    }
+    int x1, z1, x2, z2;
+    int64_t rmaxsq = 0;
+    if (c->rmax > 0)
+    {
+        int64_t r = c->rmax - 1;
+        x1 = at.x - r;
+        z1 = at.z - r;
+        x2 = at.x + r;
+        z2 = at.z + r;
+        rmaxsq = r * r + 1;
+    }
+    else
+    {
+        x1 = c->x1 + at.x;
+        z1 = c->z1 + at.z;
+        x2 = c->x2 + at.x;
+        z2 = c->z2 + at.z;
+    }
+    int rx1 = x1 >> s, rz1 = z1 >> s, rx2 = x2 >> s, rz2 = z2 >> s;
+    int64_t w = (int64_t)rx2 - rx1 + 1, h = (int64_t)rz2 - rz1 + 1;
+    if (w <= 0 || h <= 0)
+        return NAN;
+    // (each sample is a full biome lookup, for every matching seed)
+    // (a side narrower than the grid keeps one row of samples, in its middle)
+    int stride = 1;
+    while (std::max<int64_t>(1, w / stride) * std::max<int64_t>(1, h / stride) > 1024)
+        stride *= 2;
+    const int64_t i0 = w > stride / 2 ? stride / 2 : (w - 1) / 2;
+    const int64_t j0 = h > stride / 2 ? stride / 2 : (h - 1) / 2;
+    int y = s == 0 ? c->y : c->y >> 2;
+    env->init4Dim(fi.dim);
+    const bool exactNoise = fi.dim == DIM_OVERWORLD && env->mc >= MC_1_18 && scale > 4;
+    const int q = scale / 4;
+    int64_t n = 0, in = 0;
+    for (int64_t j = j0; j < h; j += stride)
+    {
+        for (int64_t i = i0; i < w; i += stride)
+        {
+            int x = rx1 + (int)i, z = rz1 + (int)j;
+            if (rmaxsq)
+            {   // as the biome sampler: the cell's corner within the radius
+                int64_t dx = (int64_t)x * scale - at.x;
+                int64_t dz = (int64_t)z * scale - at.z;
+                if (dx*dx + dz*dz >= rmaxsq)
+                    continue;
+            }
+            if (*env->stop)
+                return NAN;
+            // (from 1:16 on, 1.18+ samples the exact biome at the middle of the
+            // cell, as the Biomes tool counts: the generator's path there is a
+            // faster approximation)
+            int id = exactNoise
+                ? sampleBiomeNoise(&env->g.bn, NULL, x*q + q/2, y, z*q + q/2, NULL, 0)
+                : getBiomeAt(&env->g, scale, x, y, z);
+            bool inc = id >= 0 && (id < 128 ? (c->biomeToFind >> id) & 1
+                                            : (c->biomeToFindM >> (id - 128)) & 1);
+            n++;
+            in += inc;
+        }
+    }
+    return n ? 100.0 * in / n : NAN;
+}
+
+bool testTreeValues(Pos at, SearchThreadEnv *env, const std::vector<ValueColumn>& cols,
+                    double *out)
+{
+    for (size_t i = 0; i < cols.size(); i++)
+        out[i] = NAN;
+    const ConditionTree& tree = env->condtree;
+    const int n = (int) tree.condvec.size();
+    std::vector<Pos> path(std::max(n, 100));
+    std::vector<Pos> trace(std::max(n, 100), Pos{0, 0});
+    std::vector<int> orchoice(std::max(n, 100), -1);
+    env->traceAt = trace.data();
+    env->traceOr = orchoice.data();
+    int st = testTreeAt(at, env, PASS_FULL_64, path.data());
+    env->traceAt = nullptr;
+    env->traceOr = nullptr;
+    if (st != COND_OK || *env->stop)
+        return false;
+
+    // the conditions on the path that met the tree
+    std::vector<int> onpath(n, -1); // -1: not known yet
+    std::function<bool(int)> isOn = [&](int id) -> bool {
+        if (id <= 0)
+            return true;
+        if (id >= n)
+            return false;
+        if (onpath[id] >= 0)
+            return onpath[id];
+        const Condition& c = tree.condvec[id];
+        bool on = false;
+        int p = c.relative;
+        if (p >= 0 && p < n && isOn(p))
+        {
+            const Condition& pc = tree.condvec[p];
+            if (pc.type == F_LOGIC_NOT)
+                on = false;
+            else if (pc.type == F_LOGIC_OR)
+                on = orchoice[p] == id;
+            else
+                on = true;
+        }
+        onpath[id] = on;
+        return on;
+    };
+
+    std::vector<Pos> inst(MAX_INSTANCES);
+    env->searchpass = PASS_FULL_64;
+    for (size_t i = 0; i < cols.size(); i++)
+    {
+        const int id = cols[i].id;
+        if (id <= 0 || id >= n || !isOn(id))
+            continue;
+        const Condition *c = &tree.condvec[id];
+        const Pos a = trace[id];
+        if (cols[i].kind == VALUE_COVERAGE)
+        {
+            out[i] = areaCoverage(env, c, a);
+            continue;
+        }
+        int imax = MAX_INSTANCES;
+        if (testCondAt(a, env, inst.data(), &imax, c) != COND_OK)
+            continue;
+        if (cols[i].kind == VALUE_COUNT)
+        {
+            out[i] = imax;
+        }
+        else if (cols[i].kind == VALUE_DISTANCE)
+        {
+            // (a slime chunk is stored by its corner, measured from its middle)
+            const int off = c->type == F_SLIME ? 8 : 0;
+            int64_t best = -1;
+            for (int j = 0; j < std::max(imax, 1); j++)
+            {
+                int64_t dx = (int64_t)inst[j].x + off - a.x;
+                int64_t dz = (int64_t)inst[j].z + off - a.z;
+                int64_t d = dx*dx + dz*dz;
+                if (best < 0 || d < best)
+                    best = d;
+            }
+            if (best >= 0)
+                out[i] = std::round(std::sqrt((double)best));
+        }
+    }
+    return !*env->stop;
 }

@@ -1,0 +1,51 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ruined_portal_mountain 83 89 1329 62 1424 1336 70 1432
+P minecraft:rupo 1329 62 1424 1336 70 1432 2 0
+C 1333 65 1430 minecraft:chest minecraft:chests/ruined_portal 2016780016166503736
+S ruined_portal_mountain -158 -115 -2526 83 -1841 -2520 92 -1832
+P minecraft:rupo -2526 83 -1841 -2520 92 -1832 2 0
+C -2519 -21 -1850 minecraft:chest minecraft:chests/trial_chambers/intersection -952556657092405396
+C -2524 -11 -1836 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber 2937241523792209079
+C -2524 86 -1836 minecraft:chest minecraft:chests/ruined_portal 8626309923167822284
+W 1
+S ruined_portal_mountain -112 -33 -1776 74 -527 -1761 89 -512
+P minecraft:rupo -1776 74 -527 -1761 89 -512 2 0
+C -1767 76 -515 minecraft:chest minecraft:chests/ruined_portal -4446225389806175400
+S ruined_portal_mountain 224 182 3584 85 2913 3592 93 2920
+P minecraft:rupo 3584 85 2913 3592 93 2920 2 0
+C 3586 88 2917 minecraft:chest minecraft:chests/ruined_portal -6179941654833211519
+S ruined_portal_mountain -193 -19 -3087 115 -304 -3074 123 -296
+P minecraft:rupo -3087 115 -304 -3074 123 -296 2 0
+C -3078 119 -298 minecraft:chest minecraft:chests/ruined_portal -5256535948069014647
+W 42
+S ruined_portal_mountain -79 -71 -1264 57 -1136 -1260 63 -1130
+P minecraft:rupo -1264 57 -1136 -1260 63 -1130 2 0
+C -1261 58 -1134 minecraft:chest minecraft:chests/ruined_portal 6190265813276669661
+S ruined_portal_mountain 285 95 4576 121 1521 4591 136 1536
+P minecraft:rupo 4576 121 1521 4591 136 1536 2 0
+C 4585 123 1533 minecraft:chest minecraft:chests/ruined_portal 2878702636452857994
+S ruined_portal_mountain -115 95 -1840 130 1520 -1832 141 1528
+P minecraft:rupo -1840 130 1520 -1832 141 1528 2 0
+C -1840 132 1522 minecraft:chest minecraft:chests/ruined_portal -1051346662739791442
+W 2024
+S ruined_portal_mountain 57 -29 911 95 -459 917 101 -455
+P minecraft:rupo 911 95 -459 917 101 -455 2 0
+C 915 96 -458 minecraft:chest minecraft:chests/ruined_portal 6659696203049009988
+S ruined_portal_mountain 139 -29 2227 54 -480 2235 62 -467
+P minecraft:rupo 2227 54 -480 2235 62 -467 2 0
+C 2233 58 -471 minecraft:chest minecraft:chests/ruined_portal 2361881220894925060
+S ruined_portal_mountain -195 12 -3121 82 189 -3115 88 193
+P minecraft:rupo -3121 82 189 -3115 88 193 2 0
+C -3119 83 192 minecraft:chest minecraft:chests/ruined_portal -2418720352540343585
+W -7777
+S ruined_portal_mountain 20 -60 320 106 -954 325 115 -949
+P minecraft:rupo 320 106 -954 325 115 -949 2 0
+C 320 108 -952 minecraft:chest minecraft:chests/ruined_portal 7834211212923608008
+S ruined_portal_mountain 123 53 1976 67 848 1984 78 856
+P minecraft:rupo 1976 67 848 1984 78 856 2 0
+C 1984 69 850 minecraft:chest minecraft:chests/ruined_portal -4526823769853382015
+S ruined_portal_mountain -188 0 -3008 76 0 -3000 82 8
+P minecraft:rupo -3008 76 0 -3000 82 8 2 0
+C -3000 77 6 minecraft:chest minecraft:chests/ruined_portal 3742504822164245484

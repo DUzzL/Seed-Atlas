@@ -7,7 +7,10 @@
  * cases were sampled from 13,824 strongholds of 26.3 (108 seeds) and 3,072 to
  * 5,120 strongholds (24 to 40 seeds) of each of 1.18.2, 1.19.2, 1.19.4,
  * 1.20.1, 1.20.6, 1.21.1, 1.21.2, 1.21.4, 1.21.5, 1.21.8, 1.21.9, 1.21.11,
- * 26.1 and 26.2.
+ * 26.1 and 26.2, and from 3,072 strongholds of 26.4 Pre-Release 1 (24 seeds;
+ * all match since the engine searches the game's tree for 26.4; Release
+ * Candidate 1 has the same world generation data and code, and its 144
+ * reference strongholds are the same).
  *
  * Comments: "fixed" = wrong before the stronghold_biased_to corrections
  * (cherry_grove only from 1.21.9, never dappled_forest), "cherry" = 1.21.9+
@@ -204,6 +207,12 @@ static const ShPosCase g_cases[] = {
     { MC_26_3,   7302286388936974606LL,  14,  -495,   138 },  // fixed
     { MC_26_3,   8239240105686726951LL,  11,    74,   512 },  // fixed
     { MC_26_3,   8239240105686726951LL,  15,  -379,  -378 },  // fixed
+    // 26.4 (since Pre-Release 1): half-open parameter ranges (Climate.Parameter.
+    // distance()); each differed before the engine searched the game's tree
+    { MC_26_4, -9222931979998300906LL,   2,   130,   -11 },  // ref
+    { MC_26_4, -7852870374369532782LL,   2,  -115,    41 },  // ref
+    { MC_26_4, -6695163795316312869LL,   7,   311,    45 },  // ref
+    { MC_26_4, -4009611042014201934LL,   1,  -141,    63 },  // ref
 };
 
 static const ShPosKnown g_known[] = {

@@ -1,0 +1,21 @@
+{
+  "left": {
+    "left": {
+      "left": {
+        "left": 0.55,
+        "right": "minecraft:overworld/continents",
+        "type": "minecraft:mul"
+      },
+      "right": "testpack:continents/bias",
+      "type": "minecraft:add"
+    },
+    "right": "testpack:continents/local",
+    "type": "minecraft:add"
+  },
+  "right": {
+    "left": 0.05,
+    "right": "testpack:new264/nested",
+    "type": "minecraft:mul"
+  },
+  "type": "minecraft:add"
+}

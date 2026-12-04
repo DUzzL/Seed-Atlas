@@ -235,10 +235,10 @@ static void testVersions(void)
     int idx, step;
     assert(getStrongholdLayout(&sh, MC_1_17_1, 1, 0, 0) == 0);
     assert(!getStrongholdFeatureParams(MC_1_17_1, &idx, &step));
-    for (int mc = MC_1_18; mc <= MC_26_3; mc++)
+    for (int mc = MC_1_18; mc <= MC_NEWEST; mc++)
     {
         assert(getStrongholdFeatureParams(mc, &idx, &step));
-        // the layout does not depend on the version within 1.18 .. 26.3
+        // the layout does not depend on the version from 1.18 on
         assert(getStrongholdLayout(&sh, mc, 12345, 10, -20) == 102);
     }
     // step and index per version, established by running each version's
@@ -249,6 +249,7 @@ static void testVersions(void)
     assert(getStrongholdFeatureParams(MC_1_21_1, &idx, &step) && step == 4 && idx == 19);
     assert(getStrongholdFeatureParams(MC_26_2, &idx, &step) && step == 4 && idx == 19);
     assert(getStrongholdFeatureParams(MC_26_3, &idx, &step) && step == 4 && idx == 37);
+    assert(getStrongholdFeatureParams(MC_26_4, &idx, &step) && step == 4 && idx == 37);
     assert(getStrongholdDecoSeed(MC_26_3, 12345, 9, -23) ==
         getPopulationSeed(MC_26_3, 12345, 144, -368) + 37 + 40000);
 }

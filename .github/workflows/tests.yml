@@ -32,7 +32,7 @@ jobs:
         run: >
           make -C seedatlas-engine CFLAGS=-O3
           test-strongholds test-portal-reference test-stronghold-positions test-eyesearch
-          test-amplified
+          test-amplified test-loot
       - name: Stronghold layouts and portal eyes
         run: ./seedatlas-engine/test-strongholds
       - name: Vanilla reference data
@@ -43,6 +43,8 @@ jobs:
         run: ./seedatlas-engine/test-eyesearch -quick -real tools/portal-reference/data
       - name: Amplified world type
         run: ./seedatlas-engine/test-amplified tools/worldgen-reference/data
+      - name: End city layouts and stronghold chests (loot)
+        run: ./seedatlas-engine/test-loot tools/loot-reference/data
 
   engine-other-os:
     name: Engine tests (${{ matrix.os }})

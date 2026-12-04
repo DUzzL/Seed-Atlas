@@ -6,9 +6,13 @@
 #include "formsearchcontrol.h"
 #include "exportdialog.h"
 #include "headless.h"
+#include "searchselftest.h"
 #include "mcpserver.h"
 #include "fortresslayout.h"
 #include "mainwindow.h"
+#include "appearance.h"
+#include "configdialog.h"
+#include "settingswidgets.h"
 #include "dpstructuresdialog.h"
 #include "dpmap.h"
 #include "dpcheck.h"
@@ -18,6 +22,12 @@
 #include "tabdatapacks.h"
 #include "tablocations.h"
 #include "tabportals.h"
+#include "tabloot.h"
+#include "lootinventory.h"
+#include "lootview.h"
+#include "message.h"
+#include "qtworkarounds.h"
+#include <QTableWidget>
 #include "tabslime.h"
 #include "resultlist.h"
 #include "tabstructures.h"
@@ -34,6 +44,7 @@
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QAbstractButton>
 #include <QComboBox>
 #include <QCryptographicHash>
 #include <QDir>
@@ -48,6 +59,8 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMessageBox>
+#include <QMouseEvent>
+#include <QAbstractItemView>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QSettings>
@@ -1141,6 +1154,566 @@ static void selectDialogType(ConditionDialog *dialog, int type)
     dialog->applyTestPreset(QString::number(type));
 }
 
+// SEED_ATLAS_UI_TEST_SEARCH: the result columns and the start of the Seed
+// Finder in the window: a search with two value columns (count, nearest), the
+// order of the list when sorted by them (best first, seeds without a value
+// last, both directions), the values of pasted seeds worked out in the
+// background against those of the search, a change of a result column alone
+// (the results stay), the random start (a new search somewhere else, a
+// stopped one continues) and the center switch (it discards the results);
+// at the end a quick condition over a small range: the progress line of the
+// range, the status after a run in another range (new results counted), the
+// result column changed in the editor (the results stay) and the status after
+// a new condition.
+static bool testSearchValues(MainWindow& mw)
+{
+    bool allOk = true;
+    const auto check = [&](bool ok, const QString& what) {
+        fprintf(stderr, "search test: %s: %s\n", ok ? "ok" : "FAIL", qPrintable(what));
+        allOk &= ok;
+        return ok;
+    };
+    const auto pump = [](int ms) {
+        QElapsedTimer t;
+        t.start();
+        while (t.elapsed() < ms)
+        {
+            QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+            QThread::msleep(5);
+        }
+    };
+    FormSearchControl *control = mw.formControl;
+    QTableView *table = control->findChild<QTableView*>("results");
+    QPushButton *start = control->findChild<QPushButton*>("buttonStart");
+    QLineEdit *lineStart = control->findChild<QLineEdit*>("lineStart");
+    QComboBox *center = control->findChild<QComboBox*>("comboCenter");
+    if (!check(table && start && lineStart && center, "the Seed Finder widgets"))
+        return false;
+    control->setRandomStart(false);
+    QTemporaryDir tmp;
+    // sessions through files (the window's own way to open and save them)
+    const auto load = [&](const QString& text) {
+        const QString path = tmp.filePath("test.session");
+        QFile f(path);
+        if (f.open(QIODevice::WriteOnly | QIODevice::Text))
+            f.write(text.toUtf8());
+        f.close();
+        return mw.loadSession(path, false);
+    };
+    const auto save = [&]() {
+        const QString path = tmp.filePath("saved.session");
+        mw.saveSession(path, true);
+        QFile f(path);
+        return f.open(QIODevice::ReadOnly | QIODevice::Text) ? QString::fromUtf8(f.readAll()) : QString();
+    };
+    const auto waitSearch = [&](int limit) {
+        QElapsedTimer t;
+        t.start();
+        while (control->isSearching() && t.elapsed() < limit)
+            pump(20);
+        pump(50);
+        return !control->isSearching();
+    };
+    // the origin and the center of a saved session ("#Search:   0 origin N center
+    // spawn"; files of builds before that had lines "#Origin:" and "#Center:")
+    const auto searchLine = [](const QString& text) {
+        for (const QString& line : text.split('\n'))
+            if (line.startsWith("#Search:"))
+                return line.mid(8).simplified().split(' ');
+        return QStringList();
+    };
+    const auto originOf = [&](const QString& text) {
+        const QStringList w = searchLine(text);
+        const int i = w.indexOf("origin");
+        if (i >= 0 && i + 1 < w.size())
+            return w[i + 1];
+        for (const QString& line : text.split('\n'))
+            if (line.startsWith("#Origin:"))
+                return line.mid(8).trimmed();
+        return QString();
+    };
+    const auto spawnOf = [&](const QString& text) {
+        const QStringList w = searchLine(text);
+        const int i = w.indexOf("center");
+        return (i >= 0 && i + 1 < w.size() && w[i + 1] == "spawn") || text.contains("#Center:   spawn");
+    };
+    const auto condition = [](int type, int id, int count, int r, int value) {
+        Condition c;
+        memset(&c, 0, sizeof(c));
+        c.version = Condition::VER_CURRENT;
+        c.type = int16_t(type);
+        c.save = id;
+        c.count = count;
+        c.rmax = r + 1;
+        c.x1 = c.z1 = -r;
+        c.x2 = c.z2 = r;
+        c.setValueChoice(value);
+        return c;
+    };
+    // at least two villages within 1500 blocks (automatic: a count column), the
+    // nearest desert temple within 2000 blocks
+    const std::vector<Condition> cv = {
+        condition(F_VILLAGE, 1, 2, 1500, VALUE_AUTO),
+        condition(F_DESERT, 2, 1, 2000, VALUE_DISTANCE),
+    };
+    QString text = "#Version:  4.3.-1\n#MC:       1.21.1\n#Search:   0\n#ResStop:  0\n"
+        "#SMax:     40000\n";
+    for (const Condition& c : cv)
+        text += "#Cond: " + c.toHex() + "\n";
+    check(load(text), "the session loads");
+    pump(100);
+    start->click();
+    check(waitSearch(180000), "the search ends");
+    QAbstractItemModel *m = table->model();
+    const int c0 = SeedTableModel::COL_MAX;
+    check(m->columnCount() == c0 + 2
+        && m->headerData(c0, Qt::Horizontal).toString() == "[01] count"
+        && m->headerData(c0 + 1, Qt::Horizontal).toString() == "[02] nearest",
+        QString("two value columns: %1, %2").arg(m->headerData(c0, Qt::Horizontal).toString(),
+            m->headerData(c0 + 1, Qt::Horizontal).toString()));
+    const auto column = [&](int col) {
+        std::vector<double> v;
+        for (int r = 0; r < m->rowCount(); r++)
+            v.push_back(m->data(m->index(r, col), Qt::UserRole).toDouble());
+        return v;
+    };
+    // sorted: better before worse, seeds without a value last
+    const auto ordered = [](const std::vector<double>& v, bool down) {
+        bool seenNan = false;
+        for (size_t i = 0; i < v.size(); i++)
+        {
+            if (std::isnan(v[i]))
+            {
+                seenNan = true;
+                continue;
+            }
+            if (seenNan)
+                return false;
+            if (i && !std::isnan(v[i-1]) && (down ? v[i] > v[i-1] : v[i] < v[i-1]))
+                return false;
+        }
+        return true;
+    };
+    const int rows = m->rowCount();
+    check(rows >= 5, QString("the search found %1 seeds").arg(rows));
+    std::map<uint64_t, std::pair<double, double>> found;
+    for (int r = 0; r < rows; r++)
+        found[m->data(m->index(r, 0), Qt::UserRole).toULongLong()] = {
+            m->data(m->index(r, c0), Qt::UserRole).toDouble(),
+            m->data(m->index(r, c0 + 1), Qt::UserRole).toDouble() };
+    bool counts = true;
+    for (const auto& f : found)
+        counts &= f.second.first >= 2 && f.second.second <= 2000;
+    check(counts, "every seed has two or more villages and a temple within 2000 blocks");
+    check(ordered(column(c0), true), "sorted by the count at first, the most first");
+    table->sortByColumn(c0, Qt::AscendingOrder);
+    check(ordered(column(c0), false), "sorted by the count, the fewest first");
+    table->sortByColumn(c0 + 1, Qt::DescendingOrder);
+    check(ordered(column(c0 + 1), false), "sorted by the distance, the nearest first");
+    table->sortByColumn(c0 + 1, Qt::AscendingOrder);
+    check(ordered(column(c0 + 1), true), "sorted by the distance, the farthest first");
+    // the third click on a header goes back to the order found
+    table->sortByColumn(c0 + 1, Qt::DescendingOrder);
+    bool found_order = !table->horizontalHeader()->isSortIndicatorShown();
+    if (auto *px = qobject_cast<QSortFilterProxyModel*>(m))
+        for (int r = 0; r < m->rowCount(); r++)
+            found_order &= px->mapToSource(m->index(r, 0)).row() == r;
+    else
+        found_order = false;
+    check(found_order, "the third click on a header goes back to the order found");
+
+    // pasted seeds: values in the background, the same as the search's; a
+    // seed that does not match gets none and goes last
+    std::vector<uint64_t> seeds;
+    for (const auto& f : found)
+        seeds.push_back(f.first);
+    uint64_t other = 1;
+    while (found.count(other))
+        other++;
+    seeds.push_back(other);
+    control->on_buttonClear_clicked();
+    control->searchResultsAdd(seeds, false);
+    QElapsedTimer wait;
+    wait.start();
+    while (control->valuesPending() && wait.elapsed() < 120000)
+        pump(20);
+    table->sortByColumn(c0, Qt::DescendingOrder);
+    bool same = m->rowCount() == (int)seeds.size();
+    int nomatch = 0;
+    for (int r = 0; r < m->rowCount(); r++)
+    {
+        const uint64_t seed = m->data(m->index(r, 0), Qt::UserRole).toULongLong();
+        const double a = m->data(m->index(r, c0), Qt::UserRole).toDouble();
+        const double b = m->data(m->index(r, c0 + 1), Qt::UserRole).toDouble();
+        if (seed == other)
+        {
+            nomatch += m->data(m->index(r, c0), Qt::DisplayRole).toString() == QString::fromUtf8("—");
+            same &= r == m->rowCount() - 1;
+            continue;
+        }
+        auto it = found.find(seed);
+        same &= it != found.end() && it->second.first == a && it->second.second == b;
+    }
+    check(same && nomatch == 1, "pasted seeds: the values of the search, the seed without "
+        "a match last and marked");
+
+    // a new result column alone keeps the results
+    QListWidget *list = mw.formCond->findChild<QListWidget*>("listConditions");
+    bool changedOne = false;
+    for (int i = 0; list && i < list->count(); i++)
+    {
+        Condition c = qvariant_cast<Condition>(list->item(i)->data(Qt::UserRole));
+        if (c.save != 1)
+            continue;
+        c.setValueChoice(VALUE_DISTANCE);
+        list->item(i)->setData(Qt::UserRole, QVariant::fromValue(c));
+        changedOne = true;
+    }
+    QMetaObject::invokeMethod(mw.formCond, "changed", Qt::DirectConnection);
+    wait.start();
+    while (control->valuesPending() && wait.elapsed() < 120000)
+        pump(20);
+    bool kept = changedOne && m->rowCount() == (int)seeds.size()
+        && m->headerData(c0, Qt::Horizontal).toString() == "[01] nearest";
+    for (int r = 0; kept && r < m->rowCount(); r++)
+    {
+        const uint64_t seed = m->data(m->index(r, 0), Qt::UserRole).toULongLong();
+        const double d = m->data(m->index(r, c0), Qt::UserRole).toDouble();
+        kept &= seed == other ? std::isnan(d) : d >= 0 && d <= 1500;
+    }
+    check(kept, "a new result column alone keeps the results and works out the distances");
+
+    // the random start: a new search starts somewhere else, a stopped one continues
+    control->on_buttonClear_clicked();
+    control->setRandomStart(true);
+    text = "#Version:  4.3.-1\n#MC:       1.21.1\n#Search:   0\n#ResStop:  0\n"
+        "#SMax:     18446744073709551615\n#Cond: "
+        + condition(F_MANSION, 1, 1, 64, VALUE_AUTO).toHex() + "\n"; // (rare: no result limit)
+    load(text);
+    pump(100);
+    start->click();
+    pump(800);
+    start->click(); // stop
+    waitSearch(30000);
+    const uint64_t first = (uint64_t) lineStart->text().toLongLong();
+    const QString saved = save();
+    const QString origin1 = originOf(saved);
+    check(first > 1000000 && !origin1.isEmpty(), QString("a random start (at %1, the session "
+        "keeps its origin %2)").arg((qint64)first).arg(origin1));
+    start->click();
+    pump(500);
+    start->click();
+    waitSearch(30000);
+    const uint64_t second = (uint64_t) lineStart->text().toLongLong();
+    check(second > first && second - first < (1ULL << 40), QString("the stopped search continues (%1, then %2)")
+        .arg((qint64)first).arg((qint64)second));
+    // the run's own positions keep its origin
+    const QString origin2 = originOf(save());
+    check(origin2 == origin1, QString("the origin stays after a second stop (%1, then %2)")
+        .arg(origin1, origin2));
+
+    // the center: a change discards the results and the position
+    control->searchResultsAdd({12345}, false);
+    center->setCurrentIndex(1);
+    QMetaObject::invokeMethod(center, "activated", Qt::DirectConnection, Q_ARG(int, 1));
+    const QString savedSpawn = save();
+    check(m->rowCount() == 0 && lineStart->text() == "0" && spawnOf(savedSpawn)
+        && originOf(savedSpawn).isEmpty(), "the center switch discards the results and the "
+        "position, and the session keeps it");
+    center->setCurrentIndex(0);
+    QMetaObject::invokeMethod(center, "activated", Qt::DirectConnection, Q_ARG(int, 0));
+    control->setRandomStart(false);
+
+    // --- an origin holds only with the space and the position of its run ---
+    // (every seed passes: the results show which seeds a run tested)
+    Condition any;
+    memset(&any, 0, sizeof(any));
+    any.version = Condition::VER_CURRENT;
+    any.type = F_LOGIC_OR;
+    any.save = 1;
+    const QString anyHead = "#Version:  4.3.-1\n#MC:       1.21.1\n#Search:   0\n#ResStop:  0\n"
+        "#Cond: " + any.toHex() + "\n";
+    const auto seedsIn = [&](uint64_t lo, uint64_t hi) {
+        int n = 0;
+        for (int r = 0; r < m->rowCount(); r++)
+        {
+            const uint64_t v = m->data(m->index(r, 0), Qt::UserRole).toULongLong();
+            n += v >= lo && v <= hi;
+        }
+        return n;
+    };
+    // a run over 0..smax that began at @origin and stopped at @pos (with the
+    // seeds it found listed, as a stopped run has them)
+    const auto stoppedRun = [&](uint64_t smax, uint64_t origin, uint64_t pos, bool found = false) {
+        control->on_buttonClear_clicked();
+        QString listed;
+        for (uint64_t v = origin; found && v != pos; v = v == smax ? 0 : v + 1)
+            listed += QString::number(v) + "\n";
+        load(anyHead + QString("#SMax:     %1\n#Origin:   %2\n#Progress: %3\n").arg(smax).arg(origin).arg(pos)
+            + listed);
+        pump(50);
+        return originOf(save()) == QString::number(origin);
+    };
+    QLabel *status = control->findChild<QLabel*>("labelStatus");
+    const auto runToEnd = [&]() {
+        start->click();
+        return waitSearch(180000) && status && status->text().startsWith("Search complete");
+    };
+    {   // a session without "#Origin" and "#Progress": the whole space
+        const bool had = stoppedRun(39999, 30000, 10000);
+        load(anyHead + "#SMax:     39999\n");
+        pump(50);
+        const QString after = save();
+        const bool done = runToEnd();
+        check(had && originOf(after).isEmpty() && done && seedsIn(0, 39999) == 40000,
+            QString("a loaded session without an origin searches all of it: %1 of 40000 seeds")
+                .arg(seedsIn(0, 39999)));
+    }
+    {   // a session of an older version, "#Progress" only: from there to the end
+        const bool had = stoppedRun(39999, 30000, 10000);
+        load(anyHead + "#SMax:     39999\n#Progress: 20000\n");
+        pump(50);
+        const QString after = save();
+        const bool done = runToEnd();
+        check(had && originOf(after).isEmpty() && done && seedsIn(20000, 39999) == 20000
+            && seedsIn(0, 19999) == 0, QString("a loaded session with \"#Progress\" only goes on from "
+                "it to the end: %1 seeds of 20000..39999, %2 of 0..19999")
+                .arg(seedsIn(20000, 39999)).arg(seedsIn(0, 19999)));
+    }
+    for (uint64_t pos : {5000, 17000})
+    {   // a larger range: a new run over all of it (wrapped and not wrapped yet;
+        // the seeds the run found stay listed, once; list and run stay below
+        // the result limit)
+        const bool had = stoppedRun(19999, 15000, pos, true);
+        const int listed = m->rowCount();
+        control->setSearchRange(0, 29999);
+        const QString after = save();
+        const bool done = runToEnd();
+        check(had && listed > 0 && originOf(after).isEmpty() && done && seedsIn(0, 29999) == 30000
+            && m->rowCount() == 30000, QString("a larger range after a run that stopped at %1 with "
+                "%2 seeds listed: %3 rows, %4 of 30000 seeds")
+                .arg(pos).arg(listed).arg(m->rowCount()).arg(seedsIn(0, 29999)));
+    }
+    {   // a start seed typed in: from there to the end, without the origin
+        const bool had = stoppedRun(39999, 30000, 35000);
+        lineStart->setText("0");
+        const QString after = save();
+        const bool done = runToEnd();
+        check(had && originOf(after).isEmpty() && done && seedsIn(0, 39999) == 40000,
+            QString("a start seed typed in: %1 of 40000 seeds").arg(seedsIn(0, 39999)));
+    }
+    {   // another seed generator: a new run
+        const bool had = stoppedRun(39999, 30000, 10000);
+        const Gen48Config before = mw.formGen48->getConfig(false);
+        Gen48Config other = before;
+        other.mode = before.mode == GEN48_QM ? GEN48_QH : GEN48_QM;
+        mw.formGen48->setConfig(other, true);
+        const QString after = save();
+        mw.formGen48->setConfig(before, true);
+        check(had && originOf(after).isEmpty() && after.contains("#Progress: 0\n"),
+            "another seed generator: the run starts over\n" + after);
+    }
+    control->on_buttonClear_clicked();
+
+    // a session without "#Center" searches around 0, 0
+    center->setCurrentIndex(1);
+    QMetaObject::invokeMethod(center, "activated", Qt::DirectConnection, Q_ARG(int, 1));
+    load(anyHead + "#SMax:     39999\n15\n22\n");
+    pump(50);
+    check(!control->spawnCenter() && !spawnOf(save()) && m->rowCount() == 2,
+        "a loaded session without a center searches around 0, 0");
+    center->setCurrentIndex(0);
+    QMetaObject::invokeMethod(center, "activated", Qt::DirectConnection, Q_ARG(int, 0));
+
+    {   // a quad condition with the seed generator at "Auto" searches around the spawn
+        // as headless and MCP do (the generator is not used there)
+        QFile ex(":/examples/quadhut_stronghold_mushroom.txt");
+        QString exText;
+        if (ex.open(QIODevice::ReadOnly | QIODevice::Text))
+            exText = QString::fromUtf8(ex.readAll());
+        control->on_buttonClear_clicked();
+        load("#Version:  4.3.-1\n#MC:       1.21.1\n#Search:   0\n#ResStop:  0\n#Mode48:   0\n"
+            + exText.mid(exText.indexOf("#Cond:")));
+        pump(50);
+        center->setCurrentIndex(1);
+        QMetaObject::invokeMethod(center, "activated", Qt::DirectConnection, Q_ARG(int, 1));
+        MessageCapture capture;
+        start->click();
+        pump(300);
+        const bool running = control->isSearching();
+        if (running)
+            start->click();
+        waitSearch(30000);
+        check(exText.contains("#Cond:") && running && capture.texts.isEmpty(),
+            "a quad condition, the generator at Auto, around the spawn: the search starts "
+            + capture.texts.join(" | "));
+        center->setCurrentIndex(0);
+        QMetaObject::invokeMethod(center, "activated", Qt::DirectConnection, Q_ARG(int, 0));
+        control->on_buttonClear_clicked();
+    }
+
+    {   // older versions read the origin and the center as part of known lines:
+        // every line of a session with both starts as one of the lines they know
+        const QStringList known = { "#Version:", "#Time:", "#Title:", "#Desc:", "#Search:",
+            "#List64:", "#Threads:", "#Progress:", "#ResStop:", "#SMin:", "#SMax:", "#EstTerrain:",
+            "#StructSalt:", "#Mode48:", "#List48:", "#HutQual:", "#MonArea:", "#Salt:", "#LSalt:",
+            "#Gen48X1:", "#Gen48Z1:", "#Gen48X2:", "#Gen48Z2:", "#MC:", "#Large:", "#Amplified:",
+            "#Cond:" };  // (Session::load() and the read() functions of 7622537)
+        control->on_buttonClear_clicked();
+        load(anyHead + "#SMax:     39999\n#Origin:   30000\n#Progress: 10000\n#Center:   spawn\n");
+        pump(50);
+        const QString written = save();
+        QStringList unknown;
+        for (const QString& line : written.split('\n'))
+        {
+            if (!line.startsWith('#'))
+                continue;
+            bool ok = false;
+            for (const QString& k : known)
+                ok |= line.startsWith(k);
+            if (!ok)
+                unknown << line;
+        }
+        check(originOf(written) == "30000" && spawnOf(written) && unknown.isEmpty(),
+            "a session with an origin and the center at the spawn has no line older versions "
+            "do not know: " + unknown.join(" | "));
+        center->setCurrentIndex(0);
+        QMetaObject::invokeMethod(center, "activated", Qt::DirectConnection, Q_ARG(int, 0));
+        control->on_buttonClear_clicked();
+    }
+
+    {   // a condition of the quick row over a small range (the cases of the
+        // review of 27.11.2026): the progress line of the range, the status
+        // after a run in another range, the result column changed in the
+        // editor, the status after the conditions changed
+        QLabel *status = control->findChild<QLabel*>("labelStatus");
+        QLabel *progress = control->findChild<QLabel*>("labelProgress");
+        QPushButton *quickAdd = mw.formCond->findChild<QPushButton*>("quickAdd");
+        QListWidget *conds = mw.formCond->findChild<QListWidget*>("listConditions");
+        mw.formCond->clearConditions();
+        if (quickAdd)
+            quickAdd->click(); // the first quick choice: a structure near the origin
+        pump(50);
+        SearchConfig sc = control->getSearchConfig();
+        sc.searchtype = SEARCH_INC;
+        sc.stoponres = false;
+        sc.startseed = 0;
+        sc.smin = 0;
+        sc.smax = 30;
+        control->setSearchConfig(sc, true);
+        control->setSearchRange(0, 30);
+        control->on_buttonClear_clicked();
+        pump(50);
+        const QString range = progress ? progress->text() : QString();
+        check(range.contains("0 / 31 (0.00%)") && !range.contains("%%"),
+            "the progress of the range 0 to 30 before the start: " + range);
+        start->click();
+        waitSearch(120000);
+        const int inRange = table->model()->rowCount();
+        const QString first = status ? status->text() : QString();
+        check(inRange > 0 && first == QString("Search complete. %1 result(s).").arg(inRange),
+            "a search over 0 to 30: " + first);
+
+        // another range: the list keeps the earlier results, the status
+        // counts the new ones
+        sc = control->getSearchConfig();
+        sc.smin = 31;
+        sc.smax = 60;
+        sc.startseed = 31;
+        control->setSearchConfig(sc, true);
+        control->setSearchRange(31, 60);
+        start->click();
+        waitSearch(120000);
+        const int both = table->model()->rowCount();
+        const QString second = status ? status->text() : QString();
+        check(both > inRange && second == QString("Search complete. %1 new result(s), %2 in the list.")
+            .arg(both - inRange).arg(both), "a search over 31 to 60 after 0 to 30: " + second);
+
+        // the result column changed in the editor, for a condition of the
+        // quick row: the results stay
+        bool edited = false;
+        if (conds && conds->count() == 1)
+        {   // the way of the window: select it, "Edit...", OK
+            QListWidgetItem *item = conds->item(0);
+            const Condition before = qvariant_cast<Condition>(item->data(Qt::UserRole));
+            conds->clearSelection();
+            item->setSelected(true);
+            mw.formCond->conditionsEdit();
+            pump(100);
+            ConditionDialog *dialog = nullptr;
+            for (ConditionDialog *d : mw.formCond->findChildren<ConditionDialog*>())
+                if (d->isVisible())
+                    dialog = d;
+            Condition after;
+            bool got = false;
+            if (dialog)
+            {
+                QObject::connect(dialog, &ConditionDialog::setCond, mw.formCond,
+                    [&](QListWidgetItem *, Condition c, int) { after = c; got = true; });
+                if (QComboBox *value = dialog->findChild<QComboBox*>("comboValue"))
+                    value->setCurrentIndex(std::max(0, value->findData(VALUE_COUNT)));
+                dialog->onAccept(); // (closes and deletes itself)
+            }
+            pump(200);
+            Condition a = after, b = before;
+            a.setValueChoice(VALUE_AUTO);
+            b.setValueChoice(VALUE_AUTO);
+            edited = got && after.valueChoice() == VALUE_COUNT && a.toHex() == b.toHex();
+            check(edited, "the editor changes the result column of a quick condition and nothing else");
+        }
+        waitSearch(1000);
+        check(edited && table->model()->rowCount() == both,
+            QString("a new result column in the editor keeps the results (%1 of %2)")
+                .arg(table->model()->rowCount()).arg(both));
+
+        // another condition: the list starts over, the status no longer
+        // speaks of the results
+        if (quickAdd)
+            quickAdd->click();
+        pump(100);
+        const QString third = status ? status->text() : QString();
+        check(table->model()->rowCount() == 0 && !third.contains("result"),
+            "a new condition clears the list and the status: \"" + third + "\"");
+        mw.formCond->clearConditions();
+        control->on_buttonClear_clicked();
+    }
+
+    {   // "Stop on results", resumed: the session of the review (a village
+        // within 500 blocks in 1.12, two results, the position still at the
+        // origin of the run because both stops came before a progress tick;
+        // the whole 64-bit range, as the session of the review had it). A
+        // start has to find a third seed, not stop at the two again.
+        const QString village = "160000000000000000000000000000000000000001000000000000000000000056696c6c616765000000"
+            "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            "040000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            "000000000000000000000000010000000000000000000000f50100000000000000000000000000000000"
+            "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            "0000000000000000000000000000000000000000000000000000";
+        Condition vc;
+        const bool parsed = vc.readHex(village);
+        control->on_buttonClear_clicked();
+        check(parsed && load("#Version:  4.3.-1\n#MC:       1.12\n#Large:    0\n"
+            "#Search:   0 origin 8799848108052156363\n#Progress: 8799848108052156363\n"
+            "#ResStop:  1\n#Mode48:   0\n#SMin:     0\n#SMax:     18446744073709551615\n"
+            "#Cond: " + village + "\n"
+            "8799848108052156364\n8799848108052156366\n"), "the session of the stuck search loads");
+        pump(100);
+        const int before = table->model()->rowCount();
+        start->click();
+        const bool ended = waitSearch(120000);
+        const int after = table->model()->rowCount();
+        QLabel *status = control->findChild<QLabel*>("labelStatus");
+        check(before == 2 && ended && after == 3, QString("a resumed stop on results finds a new "
+            "seed (%1 before, %2 after: %3)").arg(before).arg(after)
+            .arg(status ? status->text() : QString()));
+        mw.formCond->clearConditions();
+        control->on_buttonClear_clicked();
+    }
+    return allOk;
+}
+
 static bool testConditionEditor(MainWindow& mw, const QString& inpath, const QString& outpath)
 {
     QFile in(inpath), out(outpath);
@@ -2059,6 +2632,9 @@ bool testDatapackSearch(DatapackTest& t, const std::shared_ptr<const dp::World>&
 
     // --- sessions: written and read again, and read without the packs ---
     {
+        // the whole seed range again (the searches above left a short one,
+        // which a search starts at instead of a start seed before it)
+        control->setSearchRange(0, ~(uint64_t)0);
         const std::vector<DpCondition> cv = {c1, c2, c3, c4};
         conditions->setConditions(cv);
         const QString path = appConfigDir() + "/datapack-search-session.txt";
@@ -3276,6 +3852,15 @@ bool runDatapackTiming(DatapackTest& t, const QString& outPath)
 
 bool testDatapacks(MainWindow& mw)
 {
+    // A window of its own size: the test settings may hold a maximized
+    // window from an earlier run, which the offscreen screen (800 x 800)
+    // leaves too narrow for the map beside the side panel.
+    mw.setWindowState(Qt::WindowNoState);
+    mw.resize(1600, 900);
+    QElapsedTimer settle;
+    settle.start();
+    while (settle.elapsed() < 300)
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
     if (qgetenv("SEED_ATLAS_UI_TEST_DATAPACK") == "restore")
         return testDatapackRestore(mw);
     if (qgetenv("SEED_ATLAS_UI_TEST_DATAPACK") == "structures")
@@ -3359,8 +3944,9 @@ bool testDatapacks(MainWindow& mw)
     t.check(spawnShown && t.map->world && t.map->world->sshow[D_SPAWN],
         "the spawn is shown in the vanilla world");
 
-    // --- 2. vanilla data: none at first (test runs do not look into the
-    // Minecraft installation of the machine), then the given path ---
+    // --- 2. vanilla data: none at first (the app only knows chosen and
+    // downloaded files, and a test run has a cache of its own), then the
+    // given path ---
     t.check(mw.vanillaData->find(mc).kind == VanillaSource::None, "no vanilla data at first");
     t.packs->addPacks({packPath});
     t.waitLoaded();
@@ -3904,6 +4490,9 @@ int main(int argc, char *argv[])
     bool reset = false;
     bool usage = false;
     bool mappingSelfTest = false;
+    bool searchSelfTest = false;
+    bool appearanceSelfTest = false;
+    QString searchSelfTestReport;
     bool mcp = false;
     QString sessionpath;
     QString resultspath;
@@ -3920,6 +4509,14 @@ int main(int argc, char *argv[])
             reset = true;
         else if (strcmp(argv[i], "--mapping-self-test") == 0)
             mappingSelfTest = true;
+        else if (strcmp(argv[i], "--search-self-test") == 0)
+        {   // (a test of the build, not listed in --help)
+            searchSelfTest = true;
+            if (i+1 < argc && argv[i+1][0] != '-')
+                searchSelfTestReport = argv[++i];
+        }
+        else if (strcmp(argv[i], "--appearance-self-test") == 0)
+            appearanceSelfTest = true; // (a test of the build, not listed in --help)
         else if (strcmp(argv[i], "--mcp") == 0)
             mcp = true;
         else if (strncmp(argv[i], "--session=", 10) == 0)
@@ -3973,6 +4570,24 @@ int main(int argc, char *argv[])
         return runMappingSelfTest(reportPath);
     }
 
+    if (appearanceSelfTest)
+    {   // the colour themes: Atlas unchanged, readable text in every theme
+        QCoreApplication app(argc, argv);
+        const QStringList fails = ::appearanceSelfTest();
+        QTextStream out(stdout);
+        for (const QString& f : fails)
+            out << "FAIL: " << f << "\n";
+        out << (fails.isEmpty() ? "ok: appearance" : "appearance: failures") << "\n";
+        return fails.isEmpty() ? 0 : 1;
+    }
+
+    if (searchSelfTest)
+    {
+        QCoreApplication app(argc, argv);
+        QThreadPool::globalInstance()->setMaxThreadCount(configuredThreadCount());
+        return runSearchSelfTest(searchSelfTestReport);
+    }
+
     if (reset)
     {
         QSettings settings(appSettingsId(), appSettingsId());
@@ -4011,6 +4626,7 @@ int main(int argc, char *argv[])
 
         QApplication app(argc, argv);
         QThreadPool::globalInstance()->setMaxThreadCount(configuredThreadCount());
+        installQtWorkarounds();
 
         // Installed before any windows are constructed so dynamically created
         // dialogs, menus, stacked pages and tabs share the same motion language.
@@ -4056,6 +4672,9 @@ int main(int argc, char *argv[])
         {
             QTimer::singleShot(750, &app, [&app, &mw, snapshotPath]() {
                 bool interactionOk = true;
+                // searches of the hooks start at their first seed, so that
+                // they can be compared (the search test sets it as it needs)
+                mw.formControl->setRandomStart(false);
                 // Hooks that change the pack list, the choice of game data or
                 // files only run with settings of their own: without them they
                 // would act on the user's real settings.
@@ -4064,7 +4683,8 @@ int main(int argc, char *argv[])
                     for (const char *name : {"SEED_ATLAS_UI_TEST_DATAPACK", "SEED_ATLAS_UI_VANILLA",
                             "SEED_ATLAS_UI_DATAPACKS", "SEED_ATLAS_UI_DATAPACK_VANISH",
                             "SEED_ATLAS_TEST_VANILLA_DOWNLOAD", "SEED_ATLAS_UI_DP_DIMENSION",
-                            "SEED_ATLAS_UI_TEST_VANILLA_CONSENT", "SEED_ATLAS_UI_DP_TIMING"})
+                            "SEED_ATLAS_UI_TEST_VANILLA_CONSENT", "SEED_ATLAS_UI_DP_TIMING",
+                            "SEED_ATLAS_UI_LOOT_FILES"})
                     {
                         if (!qEnvironmentVariableIsSet(name))
                             continue;
@@ -4412,6 +5032,8 @@ int main(int argc, char *argv[])
                     }
                 }
                 // the structure analysis of the visible area, run before the shot
+                // ("=all": of all seeds of the Seed Finder's list); its status
+                // line goes to stderr ("structures: ...")
                 if (qEnvironmentVariableIsSet("SEED_ATLAS_UI_STRUCTURES_RUN"))
                 {
                     TabStructures *structures = mw.findChild<TabStructures*>();
@@ -4423,14 +5045,261 @@ int main(int argc, char *argv[])
                         DatapackTest::pump(100);
                         if (QPushButton *visible = structures->findChild<QPushButton*>("buttonFromVisible"))
                             visible->click();
+                        if (qgetenv("SEED_ATLAS_UI_STRUCTURES_RUN") == "all")
+                            if (QComboBox *source = structures->findChild<QComboBox*>("comboSeedSource"))
+                                source->setCurrentIndex(1);
                         analyze->click();
                         QElapsedTimer limit;
                         limit.start();
                         while (analyze->text() != QLatin1String("Analyze") && limit.elapsed() < 300000)
                             DatapackTest::pump(20);
+                        if (QLabel *status = structures->findChild<QLabel*>("labelStatus"))
+                            fprintf(stderr, "structures: %s\n", qPrintable(status->text()));
                         if (StructureResultView *view = structures->findChild<StructureResultView*>("treeStructs"))
                             if (view->resultModel()->rowCount())
                                 view->expand(view->resultModel()->index(0, 0));
+                    }
+                    else
+                        interactionOk = false;
+                }
+                // the Loot tool, run before the shot: "<version>:<seed>" analyses
+                // the seed (the game files of the version must be found, or be
+                // given in SEED_ATLAS_UI_LOOT_FILES); a third part with "window"
+                // opens the "Show loot" window of the first structure and from
+                // there "Open in Loot tab"; with "search" it also runs its
+                // search for three seconds (a fourth part: the structure kind).
+                // It always clicks through the list of Overworld structures
+                // (SEED_ATLAS_UI_LOOT_KINDS_SHOT: a picture of the open list).
+                const QByteArray lootTest = qgetenv("SEED_ATLAS_UI_TEST_LOOT");
+                if (!lootTest.isEmpty())
+                {
+                    const QList<QByteArray> parts = lootTest.split(':');
+                    TabLoot *tab = mw.findChild<TabLoot*>();
+                    QPushButton *analyze = tab ? tab->findChild<QPushButton*>("pushLootAnalyze") : nullptr;
+                    QTableWidget *table = tab ? tab->findChild<QTableWidget*>("tableLootStructures") : nullptr;
+                    if (tab && analyze && table && parts.size() >= 2)
+                    {
+                        WorldInfo wi;
+                        mw.getSeed(&wi, false);
+                        wi.mc = str2mc(parts[0].constData());
+                        wi.seed = (uint64_t) parts[1].toLongLong();
+                        wi.large = wi.amplified = false;
+                        // the game files of the version under test
+                        const QByteArray files = qgetenv("SEED_ATLAS_UI_LOOT_FILES");
+                        QString error;
+                        if (!files.isEmpty() && !mw.vanillaData->choose(wi.mc, QString::fromLocal8Bit(files), &error))
+                        {
+                            fprintf(stderr, "loot: game files: %s\n", qPrintable(error));
+                            interactionOk = false;
+                        }
+                        mw.setSeed(wi, DIM_END);
+                        if (QTabWidget *tools = mw.findChild<QTabWidget*>("tabContainer"))
+                            tools->setCurrentWidget(tab);
+                        DatapackTest::pump(200);
+                        analyze->click();
+                        QElapsedTimer limit;
+                        limit.start();
+                        DatapackTest::pump(100);
+                        while (!analyze->isEnabled() && limit.elapsed() < 120000)
+                            DatapackTest::pump(20);
+                        DatapackTest::pump(200);
+                        const int inventories = tab->findChildren<LootInventory*>().size();
+                        fprintf(stderr, "loot: %d structures, %d inventories shown\n", table->rowCount(), inventories);
+                        interactionOk &= table->rowCount() > 0 && inventories >= 2;
+                        // the structure list of the Overworld: clicks into its
+                        // popup ("None", "All", one type, the mineshaft warning
+                        // answered with Cancel), then the choice as it was
+                        // (only with test settings: it changes the choice and the
+                        // mineshaft warning's "Do not show again")
+                        CheckableComboBox *kinds = tab->findChild<CheckableComboBox*>("comboLootKinds");
+                        QComboBox *lootDim = tab->findChild<QComboBox*>("comboLootDim");
+                        if (qEnvironmentVariableIsEmpty("SEED_ATLAS_TEST_SETTINGS_DIR"))
+                            fprintf(stderr, "loot kinds: not checked without SEED_ATLAS_TEST_SETTINGS_DIR\n");
+                        else if (kinds && lootDim)
+                        {
+                            const int dimBefore = lootDim->currentIndex();
+                            lootDim->setCurrentIndex(lootDim->findData(int(DIM_OVERWORLD)));
+                            const QVector<int> before = kinds->checkedData();
+                            auto click = [&](int row) {
+                                kinds->showPopup();
+                                DatapackTest::pump(50);
+                                QWidget *port = kinds->view()->viewport();
+                                const QPoint at = kinds->view()->visualRect(kinds->model()->index(row, 0)).center();
+                                QMouseEvent release(QEvent::MouseButtonRelease, at, port->mapToGlobal(at),
+                                    Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+                                QCoreApplication::sendEvent(port, &release);
+                                DatapackTest::pump(50);
+                            };
+                            int types = 0, rough = 0, mineshaftRow = -1;
+                            for (int i = 0; i < kinds->count(); i++)
+                                if (kinds->itemData(i).isValid())
+                                {
+                                    types++;
+                                    rough += lootKindRough(kinds->itemData(i).toInt());
+                                    if (kinds->itemData(i).toInt() == loot::STRUCT_MINESHAFT)
+                                        mineshaftRow = i;
+                                }
+                            const QByteArray kindsShot = qgetenv("SEED_ATLAS_UI_LOOT_KINDS_SHOT");
+                            if (!kindsShot.isEmpty())
+                            {   // the open list
+                                kinds->showPopup();
+                                DatapackTest::pump(100);
+                                kinds->view()->window()->grab().save(QString::fromLocal8Bit(kindsShot));
+                                kinds->StyledComboBox::hidePopup();
+                            }
+                            click(kinds->count() - 1);          // None
+                            const int afterNone = kinds->checkedData().size();
+                            click(kinds->count() - 2);          // All
+                            const int afterAll = kinds->checkedData().size();
+                            click(0);                           // the first type off
+                            const int afterOne = kinds->checkedData().size();
+                            int warned = 0;
+                            bool mineshaftOn = true;
+                            if (mineshaftRow >= 0)
+                            {
+                                QSettings(appSettingsId(), appSettingsId())
+                                    .remove(QStringLiteral("loot/roughConfirmed%1").arg(int(loot::STRUCT_MINESHAFT)));
+                                QTimer::singleShot(400, [&warned]() {
+                                    for (QWidget *w : QApplication::topLevelWidgets())
+                                        if (QMessageBox *box = qobject_cast<QMessageBox*>(w))
+                                            if (box->isVisible())
+                                            {
+                                                warned++;
+                                                box->reject();
+                                            }
+                                });
+                                click(mineshaftRow);
+                                DatapackTest::pump(800);
+                                mineshaftOn = kinds->checkedData().contains(int(loot::STRUCT_MINESHAFT));
+                            }
+                            kinds->StyledComboBox::hidePopup();
+                            kinds->setCheckedData(before);
+                            emit kinds->selectionChanged();     // the tool takes it as chosen
+                            DatapackTest::pump(50);
+                            lootDim->setCurrentIndex(dimBefore);
+                            fprintf(stderr, "loot kinds: %d types (%d rough), none %d, all %d, one off %d, "
+                                "mineshaft warning %d, mineshaft checked %d\n", types, rough, afterNone, afterAll,
+                                afterOne, warned, mineshaftOn);
+                            interactionOk &= types > 1 && afterNone == 0 && afterAll == types - rough
+                                && afterOne == afterAll - 1 && (mineshaftRow < 0 || (warned == 1 && !mineshaftOn));
+                        }
+                        else
+                            interactionOk = false;
+                        if (parts.size() >= 3 && parts[2].contains("window") && table->rowCount() > 0)
+                        {   // "Show loot" of the first structure, as the map's context menu does
+                            const QStringList pos = table->item(0, 1)->text().split(QStringLiteral(", "));
+                            const int kind = table->item(0, 0)->data(Qt::UserRole + 1).toInt();
+                            const int x = pos.value(0).toInt(), z = pos.value(1).toInt();
+                            mw.showStructureLoot(wi, kind, x, z);
+                            LootStructureWindow *win = mw.findChild<LootStructureWindow*>();
+                            limit.restart();
+                            while (win && !win->done() && limit.elapsed() < 60000)
+                                DatapackTest::pump(20);
+                            DatapackTest::pump(200);
+                            const int shown = win ? win->findChildren<LootInventory*>().size() : 0;
+                            const QByteArray winShot = qgetenv("SEED_ATLAS_UI_LOOT_WINDOW_SHOT");
+                            if (win && !winShot.isEmpty())
+                                win->grab().save(QString::fromLocal8Bit(winShot));
+                            fprintf(stderr, "loot window: %s at %d %d, %d containers, %d inventories\n",
+                                qPrintable(lootKindText(kind)), x, z, win ? win->chestCount() : -1, shown);
+                            interactionOk &= win && win->chestCount() > 0 && shown == win->chestCount() + 1;
+                            // "Open in Loot tab" selects the same structure there
+                            QPushButton *openTab = win ? win->findChild<QPushButton*>("pushLootOpenTab") : nullptr;
+                            if (openTab)
+                            {
+                                openTab->click();
+                                limit.restart();
+                                DatapackTest::pump(200);
+                                while (!analyze->isEnabled() && limit.elapsed() < 120000)
+                                    DatapackTest::pump(20);
+                                DatapackTest::pump(200);
+                                const QList<QTableWidgetItem*> sel = table->selectedItems();
+                                const QString at = sel.isEmpty() ? QString() : table->item(sel.first()->row(), 1)->text();
+                                fprintf(stderr, "loot tab after window: selected %s\n", qPrintable(at));
+                                interactionOk &= at == QStringLiteral("%1, %2").arg(x).arg(z);
+                                win->close();
+                            }
+                            else
+                                interactionOk = false;
+                        }
+                        if (parts.size() >= 3 && parts[2].contains("rough"))
+                        {   // the mineshaft warning: shown, "Do not show again", then not shown
+                            int shown = 0;
+                            QSettings(appSettingsId(), appSettingsId())
+                                .remove(QStringLiteral("loot/roughConfirmed%1").arg(int(loot::STRUCT_MINESHAFT)));
+                            auto answer = [&](bool cancel) {
+                                QTimer::singleShot(300, [&shown, cancel]() {
+                                    for (QWidget *w : QApplication::topLevelWidgets())
+                                        if (QMessageBox *box = qobject_cast<QMessageBox*>(w))
+                                        {
+                                            if (!box->isVisible())
+                                                continue;
+                                            shown++;
+                                            if (cancel)
+                                                box->reject();
+                                            else
+                                            {
+                                                if (box->checkBox())
+                                                    box->checkBox()->setChecked(true);
+                                                for (QAbstractButton *b : box->buttons())
+                                                    if (box->buttonRole(b) == QMessageBox::AcceptRole)
+                                                        b->click();
+                                            }
+                                        }
+                                });
+                            };
+                            answer(true);
+                            const bool cancelled = !lootConfirmRough(&mw, loot::STRUCT_MINESHAFT);
+                            answer(false);
+                            const bool accepted = lootConfirmRough(&mw, loot::STRUCT_MINESHAFT);
+                            const int before = shown;
+                            const bool again = lootConfirmRough(&mw, loot::STRUCT_MINESHAFT);
+                            DatapackTest::pump(500);
+                            fprintf(stderr, "loot rough: cancel %d, continue %d, again %d without a dialog %d (dialogs %d)\n",
+                                cancelled, accepted, again, shown == before, shown);
+                            interactionOk &= cancelled && accepted && again && shown == 2;
+                        }
+                        if (parts.size() >= 3 && parts[2].contains("search"))
+                        {
+                            QTabWidget *pages = tab->findChild<QTabWidget*>("lootPages");
+                            QPushButton *start = tab->findChild<QPushButton*>("pushLootSearch");
+                            QLabel *status = tab->findChild<QLabel*>("labelSearchStatus");
+                            if (pages && start && status)
+                            {
+                                pages->setCurrentIndex(1);
+                                // a fourth part: the structure kind to search (loot::StructureKind)
+                                if (parts.size() >= 4)
+                                    if (QComboBox *kinds = tab->findChild<QComboBox*>("comboLootKind"))
+                                        kinds->setCurrentIndex(std::max(0, kinds->findData(parts[3].toInt())));
+                                DatapackTest::pump(200);
+                                // SEED_ATLAS_UI_LOOT_CONDITION=<item id>,<count>,<whole 0/1>,<radius> (profiling)
+                                const QStringList cond = QString::fromLocal8Bit(
+                                    qgetenv("SEED_ATLAS_UI_LOOT_CONDITION")).split(',');
+                                if (cond.size() == 4)
+                                {
+                                    if (QComboBox *items = tab->findChild<QComboBox*>("comboLootItem"))
+                                        items->setCurrentIndex(std::max(0, items->findData(cond[0])));
+                                    if (QSpinBox *count = tab->findChild<QSpinBox*>("spinLootMinCount"))
+                                        count->setValue(cond[1].toInt());
+                                    if (QComboBox *scope = tab->findChild<QComboBox*>("comboLootScope"))
+                                        scope->setCurrentIndex(cond[2].toInt());
+                                    if (QSpinBox *radius = tab->findChild<QSpinBox*>("spinLootSearchRadius"))
+                                        radius->setValue(cond[3].toInt());
+                                    DatapackTest::pump(100);
+                                }
+                                start->click();
+                                // SEED_ATLAS_UI_LOOT_SEARCH_MS: how long (for profiling)
+                                const int ms = qEnvironmentVariableIntValue("SEED_ATLAS_UI_LOOT_SEARCH_MS");
+                                DatapackTest::pump(ms > 0 ? ms : 3000);
+                                fprintf(stderr, "loot search running: %s\n", qPrintable(status->text()));
+                                start->click();
+                                DatapackTest::pump(400);
+                                fprintf(stderr, "loot search: %s\n", qPrintable(status->text()));
+                                interactionOk &= status->text().contains(QLatin1String("continues at seed"));
+                            }
+                            else
+                                interactionOk = false;
+                        }
                     }
                     else
                         interactionOk = false;
@@ -4692,6 +5561,8 @@ int main(int argc, char *argv[])
                     const QString in = QString::fromLocal8Bit(conditionTest);
                     interactionOk &= testConditionEditor(mw, in, in + ".out");
                 }
+                if (qEnvironmentVariableIsSet("SEED_ATLAS_UI_TEST_SEARCH"))
+                    interactionOk &= testSearchValues(mw);
                 if (qEnvironmentVariableIsSet("SEED_ATLAS_UI_TEST_AUDIT"))
                 {
                     // Regression: changing filters must invalidate matching seeds and export.
@@ -4883,6 +5754,49 @@ int main(int argc, char *argv[])
                             ConditionDialog *dialog = qobject_cast<ConditionDialog *>(top);
                             if (dialog && dialog->isVisible() && !spec.isEmpty())
                                 dialog->applyTestPreset(spec);
+                        }
+                    }
+                    else if (dialogName == "settings" || dialogName.startsWith("settings:"))
+                    {   // the settings window, on the page of that key
+                        // (ConfigDialog::showPage), optionally filtered:
+                        // "settings:<page>[:<search text>]"
+                        // an application font the font list cannot show, as the
+                        // hidden system font of macOS (".AppleSystemUIFont")
+                        mw.config.fontNorm.setFamilies({ QStringLiteral(".SeedAtlasHiddenTestFont") });
+                        const QString wantNorm = mw.config.fontNorm.family();
+                        const QString wantMono = mw.config.fontMono.family();
+                        if (QAction *action = mw.findChild<QAction *>("actionPreferences"))
+                            action->trigger();
+                        const QString spec = QString::fromLocal8Bit(dialogName);
+                        for (QWidget *top : QApplication::topLevelWidgets())
+                        {
+                            ConfigDialog *dialog = qobject_cast<ConfigDialog *>(top);
+                            if (!dialog || !dialog->isVisible())
+                                continue;
+                            // a switch turned on and off again saves the settings: the
+                            // fonts stay what they were, also where a font list cannot
+                            // show the font (the hidden system font of macOS)
+                            const QList<ToggleSwitch *> toggles = dialog->findChildren<ToggleSwitch *>();
+                            if (!toggles.isEmpty())
+                            {
+                                toggles.front()->click();
+                                toggles.front()->click();
+                                settle(500);
+                            }
+                            Config after;
+                            after.load();
+                            const bool kept = !toggles.isEmpty()
+                                && after.fontNorm.family() == wantNorm
+                                && after.fontMono.family() == wantMono;
+                            fprintf(stderr, "settings: fonts kept after a change: %d (%s, %s)\n", kept,
+                                qPrintable(after.fontNorm.family()), qPrintable(after.fontMono.family()));
+                            interactionOk &= kept;
+                            const QString page = spec.section(':', 1, 1);
+                            if (!page.isEmpty())
+                                interactionOk &= dialog->showPage(page);
+                            const QString text = spec.section(':', 2);
+                            if (QLineEdit *find = dialog->findChild<QLineEdit *>("settingsSearch"))
+                                find->setText(text);
                         }
                     }
                     else if (QAction *action = mw.findChild<QAction *>(QString::fromLocal8Bit(dialogName)))

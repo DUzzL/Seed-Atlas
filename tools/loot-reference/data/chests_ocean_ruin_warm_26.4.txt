@@ -1,0 +1,151 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ocean_ruin_warm -109 91 -1744 46 1451 -1738 52 1456
+P minecraft:orp -1744 46 1451 -1738 52 1456 2 0
+C -1738 47 1454 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -6955339431437424083
+C -1738 46 1452 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -6040731366741277061
+C -1741 46 1453 minecraft:chest minecraft:chests/underwater_ruin_small 2891261583615957765
+C -1744 46 1453 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -5883350002382592304
+C -1743 46 1451 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 9135410874935692549
+C -1742 46 1456 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3149250632460816165
+S ocean_ruin_warm 264 -100 4218 41 -1600 4224 47 -1595
+P minecraft:orp 4218 41 -1600 4224 47 -1595 2 0
+C 4222 41 -1597 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 8647637815736935475
+C 4221 41 -1599 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -5440428059226972903
+C 4219 41 -1596 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 2976106748813230307
+C 4220 42 -1596 minecraft:chest minecraft:chests/underwater_ruin_small -4260738647226243427
+W 1
+S ocean_ruin_warm -36 49 -581 50 778 -576 56 784
+P minecraft:orp -581 50 778 -576 56 784 2 0
+C -579 50 782 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 2789731709094128143
+C -579 50 780 minecraft:chest minecraft:chests/underwater_ruin_small -2357481208432207852
+C -578 50 784 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -5556106803679143729
+S ocean_ruin_warm 6 141 90 51 2256 96 57 2261
+P minecraft:orp 90 51 2256 96 57 2261 2 0
+C 92 52 2258 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 7542627295132459461
+C 92 51 2257 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8697581034709351511
+C 93 51 2259 minecraft:chest minecraft:chests/underwater_ruin_small 5242921211352120252
+C 91 51 2260 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8097917345412222230
+C 92 51 2259 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 2435848244683167701
+C 96 51 2257 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3050060450736521388
+S ocean_ruin_warm -140 103 -2240 48 1643 -2234 54 1648
+P minecraft:orp -2240 48 1643 -2234 54 1648 2 0
+C -2240 48 1644 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -6681375768062495943
+C -2237 48 1645 minecraft:chest minecraft:chests/underwater_ruin_small 7962195631998046423
+C -2237 48 1646 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 5844669815644279359
+C -2238 48 1647 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -4658068930592198361
+C -2236 48 1645 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -4655458748109921353
+W 42
+S ocean_ruin_warm -54 -78 -870 48 -1248 -864 54 -1243
+P minecraft:orp -870 48 -1248 -864 54 -1243 2 0
+C -869 48 -1246 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1623222252705563440
+C -867 48 -1248 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1577065041422396557
+C -866 48 -1247 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7259095430607818166
+C -868 49 -1245 minecraft:chest minecraft:chests/underwater_ruin_small 7780209946626266874
+C -866 49 -1247 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7961851149429803672
+C -864 48 -1245 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8918844633932850837
+S ocean_ruin_warm 130 66 2059 47 1026 2108 63 1070
+P minecraft:orp 2080 48 1041 2095 63 1056 2 0
+P minecraft:orp 2100 48 1064 2105 54 1070 2 0
+P minecraft:orp 2062 49 1046 2068 55 1051 2 0
+P minecraft:orp 2078 48 1058 2083 54 1064 2 0
+P minecraft:orp 2102 49 1026 2108 55 1031 2 0
+P minecraft:orp 2069 49 1056 2075 55 1061 2 0
+P minecraft:orp 2083 47 1029 2088 53 1035 2 0
+P minecraft:orp 2059 48 1031 2065 54 1036 2 0
+C 2063 48 1034 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -3829069874811329434
+C 2062 49 1035 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -5212148160816490474
+C 2062 48 1034 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -6392026614923800324
+C 2062 48 1033 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3111473064602573446
+C 2061 49 1035 minecraft:chest minecraft:chests/underwater_ruin_small 1277997992032141973
+C 2060 48 1031 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 6154074543031148121
+C 2066 49 1048 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 6912023307714310783
+C 2064 50 1050 minecraft:chest minecraft:chests/underwater_ruin_small 4642354226107958303
+C 2064 49 1049 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 8378230641923285243
+C 2067 49 1046 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 8794033636385575679
+C 2066 49 1047 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -5835734544328825774
+C 2064 50 1049 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7570507172944878228
+C 2072 49 1058 minecraft:chest minecraft:chests/underwater_ruin_small -3093057807948736668
+C 2069 49 1059 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1328008783129966534
+C 2079 48 1059 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 252881481580762736
+C 2086 47 1032 minecraft:chest minecraft:chests/underwater_ruin_small 5514243478928802766
+C 2088 48 1030 minecraft:chest minecraft:chests/ruined_portal -7052011488545474808
+C 2088 47 1033 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1726221485195613963
+C 2086 47 1033 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3703983204318095818
+C 2090 48 1044 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8129740455918605138
+C 2085 48 1046 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 4877240024773854119
+C 2081 48 1047 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 7831141586082065484
+C 2084 48 1054 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1022789774931343377
+C 2089 48 1048 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -2144290916274095931
+C 2087 48 1049 minecraft:chest minecraft:chests/underwater_ruin_big 735182242359722134
+C 2082 48 1063 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 4572329186194755827
+C 2080 48 1064 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3631930369369400419
+C 2080 48 1062 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 2520448415432935538
+C 2080 49 1060 minecraft:chest minecraft:chests/underwater_ruin_small -857080560026337386
+C 2080 48 1058 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 8141823276077929051
+C 2105 49 1030 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 535943796346786723
+C 2106 49 1028 minecraft:chest minecraft:chests/underwater_ruin_small -5769359960978381905
+C 2104 49 1029 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8971945031868544167
+C 2106 49 1027 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 7154129904825603764
+C 2102 49 1029 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -6183611110664616728
+C 2102 49 1028 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -4292135600150906719
+C 2100 48 1067 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3969633196376923660
+C 2104 48 1069 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 8016553004450436382
+C 2103 48 1068 minecraft:chest minecraft:chests/underwater_ruin_small -7673616659545565064
+C 2104 48 1067 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7818590348430990237
+C 2103 48 1066 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8789542348254069433
+S ocean_ruin_warm -240 -10 -3840 48 -165 -3834 54 -160
+P minecraft:orp -3840 48 -165 -3834 54 -160 2 0
+C -3838 48 -164 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 6466171416712502504
+C -3836 50 -161 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 6783535381803005265
+C -3837 48 -163 minecraft:chest minecraft:chests/underwater_ruin_small 1278445876210045670
+C -3836 48 -161 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 6427037691835100707
+C -3835 48 -163 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8482353318731626794
+C -3826 21 -147 minecraft:chest minecraft:chests/simple_dungeon -6357163055100091787
+C -3837 48 -160 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1901391830652671837
+W 2024
+S ocean_ruin_warm 42 71 672 45 1136 677 51 1142
+P minecraft:orp 672 45 1136 677 51 1142 2 0
+C 672 45 1139 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7005729185723011231
+C 673 45 1139 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 2216281827359705760
+C 675 45 1138 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -6150474292447559168
+C 675 45 1140 minecraft:chest minecraft:chests/underwater_ruin_small -6417978132192199196
+C 674 45 1141 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 8917727500689514165
+C 675 45 1141 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 5203718285784812095
+S ocean_ruin_warm 160 3 2560 12 48 2565 18 54
+P minecraft:orp 2560 12 48 2565 18 54 2 0
+C 2560 12 49 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 4280839463231092690
+C 2561 12 49 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8954596913184895363
+C 2563 12 51 minecraft:chest minecraft:chests/underwater_ruin_small -6230002005742318277
+C 2562 12 52 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 2189584100831666060
+C 2564 12 53 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -4982486579150557907
+S ocean_ruin_warm -191 0 -3056 48 0 -3051 54 6
+P minecraft:orp -3056 48 0 -3051 54 6 2 0
+C -3053 49 2 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 4122369591093208114
+C -3053 48 3 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7621398660548506418
+C -3053 49 4 minecraft:chest minecraft:chests/underwater_ruin_small -3367866275025768590
+C -3054 49 1 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -6133627139835429672
+C -3056 48 1 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7647204078144000497
+W -7777
+S ocean_ruin_warm 62 120 992 53 1920 997 59 1926
+P minecraft:orp 992 53 1920 997 59 1926 2 0
+C 994 53 1922 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1232554525134506319
+C 996 53 1925 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -7128521893224080342
+C 994 54 1924 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 3297619548536941844
+C 995 53 1923 minecraft:chest minecraft:chests/underwater_ruin_small 2770588471408845469
+C 994 53 1925 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 855148367391070954
+C 996 53 1923 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 5381301314145093474
+S ocean_ruin_warm 143 -51 2288 44 -816 2293 50 -810
+P minecraft:orp 2288 44 -816 2293 50 -810 2 0
+C 2289 45 -813 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1226101475348712263
+C 2291 45 -815 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1333600173970067844
+C 2291 44 -810 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 1333608901132293832
+C 2289 44 -813 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 2451455452443372694
+C 2290 45 -813 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm -8334238520697073714
+C 2291 44 -813 minecraft:chest minecraft:chests/underwater_ruin_small -3079497819395302988
+S ocean_ruin_warm -211 -35 -3381 53 -566 -3376 59 -560
+P minecraft:orp -3381 53 -566 -3376 59 -560 2 0
+C -3380 53 -563 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 4892553341167374318
+C -3381 53 -562 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 4817917186997226800
+C -3377 53 -562 minecraft:chest minecraft:chests/underwater_ruin_small -515843375240819401

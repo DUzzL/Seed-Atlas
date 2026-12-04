@@ -1,0 +1,81 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S shipwreck 11 10 176 44 160 184 52 183
+P minecraft:shipwreck 176 44 160 184 52 183 2 0
+C 181 47 168 minecraft:chest minecraft:chests/shipwreck_supply -8045708817011002206
+S shipwreck 155 -22 2469 55 -341 2496 63 -333
+P minecraft:shipwreck 2469 55 -341 2496 63 -333 2 0
+C 2477 60 -337 minecraft:chest minecraft:chests/shipwreck_supply -8022873977018737358
+C 2486 60 -336 minecraft:chest minecraft:chests/shipwreck_map -6699052631310128280
+C 2493 57 -335 minecraft:chest minecraft:chests/shipwreck_treasure -6722510804300445823
+S shipwreck -223 -36 -3579 48 -565 -3552 56 -557
+P minecraft:shipwreck -3579 48 -565 -3552 56 -557 2 0
+C -3571 53 -561 minecraft:chest minecraft:chests/shipwreck_supply -8126921981818446638
+C -3562 53 -560 minecraft:chest minecraft:chests/shipwreck_map -926571702822236717
+C -3555 50 -559 minecraft:chest minecraft:chests/shipwreck_treasure 5635585852666443115
+W 1
+S shipwreck -13 -20 -208 35 -320 -200 43 -293
+P minecraft:shipwreck -208 35 -320 -200 43 -293 2 0
+C -204 37 -312 minecraft:chest minecraft:chests/shipwreck_supply -5749362097918550839
+C -203 37 -302 minecraft:chest minecraft:chests/shipwreck_map 7397865139627261171
+C -202 39 -296 minecraft:chest minecraft:chests/shipwreck_treasure 914502551403194887
+S shipwreck 136 65 2168 41 1051 2195 61 1059
+P minecraft:shipwreck 2168 41 1051 2195 61 1059 2 0
+C 2171 45 1057 minecraft:chest minecraft:chests/shipwreck_treasure -1851686317662293611
+C 2186 43 1055 minecraft:chest minecraft:chests/shipwreck_supply 3164939954492064132
+C 2177 43 1056 minecraft:chest minecraft:chests/shipwreck_map 4515540643408730728
+S shipwreck -231 -6 -3707 48 -85 -3684 56 -77
+P minecraft:shipwreck -3707 48 -85 -3684 56 -77 2 0
+C -3699 51 -82 minecraft:chest minecraft:chests/shipwreck_supply -6105850880655448796
+W 42
+S shipwreck 12 28 184 50 459 211 58 467
+P minecraft:shipwreck 184 50 459 211 58 467 2 0
+C 187 52 462 minecraft:chest minecraft:chests/shipwreck_treasure -1291473143888193654
+C 203 53 464 minecraft:chest minecraft:chests/shipwreck_supply -7110456119210075200
+C 192 53 465 minecraft:chest minecraft:chests/shipwreck_map -3582683555003284938
+S shipwreck 171 13 2725 36 219 2748 44 227
+P minecraft:shipwreck 2725 36 219 2748 44 227 2 0
+C 2733 39 222 minecraft:chest minecraft:chests/shipwreck_supply -7092667715075814347
+S shipwreck -208 42 -3328 47 672 -3320 55 693
+P minecraft:shipwreck -3328 47 672 -3320 55 693 2 0
+C -3324 52 680 minecraft:chest minecraft:chests/shipwreck_supply 5485239272629101288
+C -3325 52 689 minecraft:chest minecraft:chests/shipwreck_map 475797080329293674
+W 2024
+S shipwreck 49 16 784 56 256 792 64 271
+P minecraft:shipwreck 784 56 256 792 64 271 2 0
+C 784 -34 270 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 804945469853390408
+C 784 -49 262 minecraft:chest minecraft:chests/trial_chambers/reward -5128596982400431183
+C 786 58 268 minecraft:chest minecraft:chests/shipwreck_treasure -5838023464579220515
+C 784 -29 260 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 1173966214254043367
+C 784 -29 259 minecraft:barrel minecraft:chests/trial_chambers/corridor 1460684513792760168
+C 787 -24 268 minecraft:chest minecraft:chests/simple_dungeon -4649034311267916190
+C 784 -29 263 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 5785045066927225656
+C 784 -29 270 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -6184909630261500939
+C 787 61 261 minecraft:chest minecraft:chests/shipwreck_map -2924143077779162647
+C 790 -24 268 minecraft:chest minecraft:chests/simple_dungeon -3628282888399023276
+C 784 -29 269 minecraft:barrel minecraft:chests/trial_chambers/corridor 8296595378453320848
+C 784 -29 268 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -4581027184217653540
+S shipwreck 174 15 2788 42 251 2803 50 259
+P minecraft:shipwreck 2788 42 251 2803 50 259 2 0
+C 2797 44 256 minecraft:chest minecraft:chests/shipwreck_map 8862878134042444733
+C 2791 46 257 minecraft:chest minecraft:chests/shipwreck_treasure 1385301724158119295
+S shipwreck -188 5 -3008 51 80 -3000 59 107
+P minecraft:shipwreck -3008 51 80 -3000 59 107 2 0
+C -3004 56 88 minecraft:chest minecraft:chests/shipwreck_supply -7918307113123140204
+C -3006 53 104 minecraft:chest minecraft:chests/shipwreck_treasure -7423604465480359585
+C -3005 56 97 minecraft:chest minecraft:chests/shipwreck_map -6780871736849995163
+W -7777
+S shipwreck -6 -15 -96 56 -240 -88 64 -219
+P minecraft:shipwreck -96 56 -240 -88 64 -219 2 0
+C -92 61 -232 minecraft:chest minecraft:chests/shipwreck_supply 5080793258906573083
+C -93 61 -223 minecraft:chest minecraft:chests/shipwreck_map 4544999905311696157
+S shipwreck 135 -47 2160 45 -752 2168 65 -725
+P minecraft:shipwreck 2160 45 -752 2168 65 -725 2 0
+C 2164 47 -743 minecraft:chest minecraft:chests/shipwreck_supply 3522518550419556524
+C 2166 49 -728 minecraft:chest minecraft:chests/shipwreck_treasure 8969319889261756304
+C 2165 47 -734 minecraft:chest minecraft:chests/shipwreck_map 1375015969176553353
+S shipwreck -210 -43 -3371 36 -677 -3355 44 -669
+P minecraft:shipwreck -3371 36 -677 -3355 44 -669 2 0
+C -3363 39 -675 minecraft:chest minecraft:chests/shipwreck_map 8042085595625914087
+C -3358 38 -672 minecraft:chest minecraft:chests/shipwreck_treasure 1714671970305615941

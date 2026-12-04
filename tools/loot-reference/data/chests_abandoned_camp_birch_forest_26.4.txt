@@ -1,0 +1,78 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S abandoned_camp_birch_forest -65 84 -1048 69 1334 -1039 76 1351
+P minecraft:jigsaw -1047 69 1344 -1040 76 1351 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_9 -1040 69 1344 clockwise_90
+P minecraft:jigsaw -1048 69 1334 -1039 71 1343 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_3 -1039 69 1334 clockwise_90
+C -1042 70 1336 minecraft:chest minecraft:chests/abandoned_camp_common_chest -2787296700277348494
+C -1042 70 1347 minecraft:chest minecraft:chests/abandoned_camp_common_chest -1967733394511076457
+S abandoned_camp_birch_forest 307 101 4902 69 1615 4919 76 1624
+P minecraft:jigsaw 4912 69 1616 4919 76 1623 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_5 4912 69 1616 none
+P minecraft:jigsaw 4902 69 1615 4911 71 1624 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_12 4902 69 1615 none
+C 4904 70 1618 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -2131071651827942895
+C 4916 70 1618 minecraft:chest minecraft:chests/abandoned_camp_common_chest -31142667184489484
+W 1
+S abandoned_camp_birch_forest -19 201 -312 62 3206 -303 69 3223
+P minecraft:jigsaw -311 62 3216 -304 69 3223 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_5 -304 62 3216 clockwise_90
+P minecraft:jigsaw -312 62 3206 -303 64 3215 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_8 -303 62 3206 clockwise_90
+C -310 63 3212 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -4040901252512348478
+C -306 63 3220 minecraft:chest minecraft:chests/abandoned_camp_common_chest 1677311144523313283
+S abandoned_camp_birch_forest 319 9 5099 68 136 5114 76 145
+P minecraft:jigsaw 5099 69 137 5104 76 144 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_8 5104 69 144 clockwise_180
+P minecraft:jigsaw 5105 68 136 5114 71 145 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_5 5114 68 145 clockwise_180
+C 5101 70 142 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -4999986588945179390
+C 5113 -15 138 minecraft:chest minecraft:chests/simple_dungeon -4397187324231781882
+C 5113 -15 136 minecraft:chest minecraft:chests/simple_dungeon -1612721074288791290
+C 5108 70 142 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -3677097067866504888
+W 42
+S abandoned_camp_birch_forest 163 -36 2607 61 -583 2616 69 -566
+P minecraft:jigsaw 2608 62 -583 2615 69 -576 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_7 2608 62 -576 counterclockwise_90
+P minecraft:jigsaw 2607 61 -575 2616 64 -566 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_9 2607 61 -566 counterclockwise_90
+C 2614 63 -578 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -6330701366263803760
+C 2611 63 -570 minecraft:chest minecraft:chests/abandoned_camp_common_chest 49163783203313486
+C 2610 61 -573 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -4865159872137361390
+W 2024
+S abandoned_camp_birch_forest -210 58 -3368 63 918 -3359 70 935
+P minecraft:jigsaw -3367 63 928 -3360 70 935 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_2 -3360 63 928 clockwise_90
+P minecraft:jigsaw -3368 63 918 -3359 65 927 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_2 -3359 63 918 clockwise_90
+C -3364 64 923 minecraft:chest minecraft:chests/abandoned_camp_common_chest 6760400739296130276
+C -3363 64 932 minecraft:chest minecraft:chests/abandoned_camp_common_chest -88794661389015616
+S abandoned_camp_birch_forest 265 118 4230 70 1887 4247 77 1896
+P minecraft:jigsaw 4240 70 1888 4247 77 1895 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_1 4240 70 1888 none
+P minecraft:jigsaw 4243 71 1892 4243 71 1892 -1 0
+Q feature:minecraft:birch_checked 4243 71 1892 none
+P minecraft:jigsaw 4230 70 1887 4239 72 1896 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_14 4230 70 1887 none
+C 4237 -26 1891 minecraft:chest minecraft:chests/simple_dungeon 6965419225125209865
+C 4238 71 1888 minecraft:chest minecraft:chests/abandoned_camp_common_chest -8707725944535156199
+C 4243 71 1893 minecraft:chest minecraft:chests/abandoned_camp_common_chest 3468302238215693262
+W -7777
+S abandoned_camp_birch_forest -73 97 -1169 62 1545 -1160 69 1562
+P minecraft:jigsaw -1168 62 1545 -1161 69 1552 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_9 -1168 62 1552 counterclockwise_90
+P minecraft:jigsaw -1169 62 1553 -1160 64 1562 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_8 -1169 62 1562 counterclockwise_90
+C -1183 -43 1541 minecraft:chest minecraft:chests/simple_dungeon 5698442783492717417
+C -1166 63 1549 minecraft:chest minecraft:chests/abandoned_camp_common_chest 8644020222555306035
+C -1162 63 1556 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 5453790482241041450
+E -1158 -42 1559 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 5919549445055647681
+S abandoned_camp_birch_forest 262 -180 4187 80 -2888 4202 87 -2879
+P minecraft:jigsaw 4187 80 -2887 4192 87 -2880 -1 0
+Q minecraft:abandoned_camp/tent/birch_forest/tent_birch_forest_3 4192 80 -2880 clockwise_180
+P minecraft:jigsaw 4193 80 -2888 4202 82 -2879 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_7 4202 80 -2879 clockwise_180
+C 4190 81 -2881 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 7461492248161899453
+C 4200 81 -2882 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -6332613622600057901

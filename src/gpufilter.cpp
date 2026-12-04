@@ -436,7 +436,8 @@ bool GpuClimateFilter::selfTest()
     st.confidence = 0.95f;
     uint64_t desert[4] = { 1ULL << 2, 0, 0, 0 };
     BiomeClimateBounds cb;
-    if (getBiomeClimateBounds(&cb, MC_NEWEST, desert))
+    // (any version with bounds: the test is of the kernel, not of a version)
+    if (getBiomeClimateBounds(&cb, MC_26_3, desert))
     {
         for (int p : { NP_TEMPERATURE, NP_HUMIDITY })
         {

@@ -155,6 +155,9 @@ enum DensityOp : uint8_t
     // it has (the preliminary surface scan takes the argument's value at the
     // scan's first height, as the game's Cache2D keeps it per column)
     OP_CACHE_2D,
+    // 26.4 (dpformats.cpp)
+    OP_UPSCALE,         // upscale: a input, p[0..2] cell size x, y, z, p[3] modes x + 5 y + 25 z (UpscaleMode)
+    OP_DOMAIN_WARP,     // domain_warp: a input at the warped position, b, c, d offset x, y, z
 
     // internal ops after the public ones: add and mul with a literal
     // constant (the game's MulOrAdd), p[0] is the constant
@@ -175,11 +178,18 @@ enum
     DF_QUART    = 4,
 };
 
+// The modes of upscale (UpscaleFunction.Mode of 26.4)
+enum UpscaleMode
+{
+    UPSCALE_NEAREST, UPSCALE_LINEAR, UPSCALE_COSINE, UPSCALE_CUBIC, UPSCALE_BSPLINE
+};
+
 struct DensityNode
 {
     DensityOp op = OP_CONSTANT;
     uint8_t flags = 0;
     int32_t a = -1, b = -1, c = -1;     // argument nodes
+    int32_t d = -1;                     // a fourth argument (OP_DOMAIN_WARP)
     int32_t noise = -1;                 // index into DensityGraph::noises
     int32_t spline = -1;                // index into DensityGraph::splines
     double p[5] = {};                   // parameters, by op
@@ -240,6 +250,31 @@ public:
     // per node: how many OP_INTERPOLATE (26.3) are nested on a path from it
     // (spline coordinates are not followed: interpolated is not allowed there)
     std::vector<int32_t> interpNesting;
+    // 26.4, per node: the axes its value depends on, as the game's
+    // DensityFunction.domainAxes() (1 x, 2 y, 4 z): the game samples a
+    // function at coordinate 0 on the axes its parent has and it has not
+    // (DfRewriteRule.SLICE_UNIFORM_AXES), which upscale sees
+    std::vector<uint8_t> domains;
+    // 26.4, per node: how many times one evaluation of it evaluates its
+    // leaves at most (upscale samples its input at 1 to 64 positions, more
+    // when nested), and whether an upscale is inside a domain_warp whose
+    // offsets are not constant (not supported: the game samples it there in
+    // one of two ways, depending on the offsets of the whole chunk)
+    std::vector<double> sampleCost;
+    std::vector<uint8_t> warpedUpscale;
+    std::vector<uint8_t> hasUpscale;    // an upscale in the node or below it
+
+    // 26.4: the vertical anchors of gradient resolve against the dimension
+    // (VerticalAnchor.Context: the higher bottom and the lower height of the
+    // dimension type and the noise settings, the sea level of the settings).
+    // Set before compiling the functions of a dimension.
+    void setAnchors(int minY, int height, int seaLevel)
+    {
+        anchorMinY = minY;
+        anchorHeight = height;
+        anchorSeaLevel = seaLevel;
+    }
+    int anchorMinY = -64, anchorHeight = 384, anchorSeaLevel = 63;
 
     // The deepest nesting compile() accepts: the height of a compiled node
     // (the evaluators recurse along it) and the recursion of the compiler
@@ -366,6 +401,22 @@ public:
     // was aborted. The caller sets it for the duration of a call.
     const std::atomic_bool *abort = nullptr;
 
+    // 26.4: the volume the game samples a function in, per axis (x, y, z):
+    // first block, number of samples, blocks between them. Outside of upscale
+    // and domain_warp it is the chunk's volume of biomes at the position.
+    struct VolumeAxis
+    {
+        int min, size, step;
+    };
+
+    // 26.4: the bottom and the height of the dimension, whose chunks the game
+    // samples as one volume (upscale depends on it, see upscale26()).
+    void setVolume(int minY, int height)
+    {
+        volMinY = minY;
+        volHeight = height;
+    }
+
     // The values of the column part can be kept and put back, to return to a
     // column without sampling its noises again.
     size_t columnSize() const { return program.column.size(); }
@@ -386,6 +437,13 @@ private:
 
     friend class TerrainState;
     friend class AquiferState;
+
+    int volMinY = -64, volHeight = 384;
+    bool inVolume = false;
+    VolumeAxis vol[3] = {};
+    float upscale26(int32_t idx, const DensityNode& n, int x, int y, int z);
+    float domainWarp26(int32_t idx, const DensityNode& n, int x, int y, int z);
+    const DensityProgram::Scan *scanOf(int32_t idx) const;
 
     void run(const int32_t *list, size_t count, int y);
     void run26(const int32_t *list, size_t count, int y);

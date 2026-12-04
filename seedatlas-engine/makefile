@@ -23,7 +23,7 @@ override CFLAGS += -fwrapv -ffp-contract=off
 #   release (default, used by the app)  *.o next to the sources, -O3 -g3
 #   debug                                obj-debug/, -O0 -g3 -DDEBUG
 #   test-versions, test-strongholds,     obj-test-<CFLAGS>/, the caller's CFLAGS
-#   test-portal-reference
+#   test-portal-reference, test-loot
 #   test-eyesearch, bench-eyesearch,     obj-test-O3-<CFLAGS>/, -O3
 #   test-stronghold-positions
 # The test directories are named after the caller's CFLAGS, so tests built with
@@ -96,6 +96,11 @@ test-strongholds: tests_strongholds.c $(TEST_OBJECTS)
 test-portal-reference: tests_portal_reference.c $(TEST_OBJECTS)
 	$(CC) $(CFLAGS) -Wall -Wextra -o $@ $^ $(LDLIBS)
 
+# End city layouts and stronghold chests against vanilla reference data:
+#   ./test-loot ../tools/loot-reference/data
+test-loot: tests_loot.c $(TEST_OBJECTS)
+	$(CC) $(CFLAGS) -Wall -Wextra -o $@ $^ $(LDLIBS)
+
 # Stronghold positions (finders.c) against vanilla ring positions
 test-stronghold-positions: tests_stronghold_positions.c $(TEST_O3_OBJECTS)
 	$(CC) $(CFLAGS) -O3 -Wall -Wextra -o $@ $^ $(LDLIBS)
@@ -121,10 +126,10 @@ clean:
 		test-strongholds test-strongholds.exe test-portal-reference test-portal-reference.exe \
 		test-eyesearch test-eyesearch.exe bench-eyesearch bench-eyesearch.exe \
 		test-stronghold-positions test-stronghold-positions.exe \
-		test-amplified test-amplified.exe
+		test-amplified test-amplified.exe test-loot test-loot.exe
 	$(RM) -r obj-debug obj-test-*
 
 .PHONY: release debug clean test-versions test-strongholds test-portal-reference \
-	test-eyesearch bench-eyesearch test-stronghold-positions test-amplified FORCE
+	test-eyesearch bench-eyesearch test-stronghold-positions test-amplified test-loot FORCE
 
 -include $(OBJECTS:.o=.d) $(DEBUG_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d) $(TEST_O3_OBJECTS:.o=.d)

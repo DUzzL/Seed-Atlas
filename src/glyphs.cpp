@@ -295,6 +295,104 @@ const std::vector<GlyphDef>& glyphTable()
                 QPointF(7, 7), QPointF(16, 7), QPointF(16, 16), QPointF(4, 16),
                 QPointF(4, 4), QPointF(16.6, 4)});
     }},
+    // ---- settings dialog: pages and header actions
+    {"set_general", [](G& g) {
+        // two sliders
+        g.line(3, 6.5, 17, 6.5);
+        g.line(3, 13.5, 17, 13.5);
+        g.dot(7.5, 6.5, 2.6);
+        g.dot(12.5, 13.5, 2.6);
+    }},
+    {"set_appearance", [](G& g) {
+        // a painter's palette with a thumb hole and three paint dots
+        QPainterPath pal;
+        pal.moveTo(10, 2.6);
+        pal.cubicTo(5.4, 2.6, 2.4, 6.0, 2.4, 10.0);
+        pal.cubicTo(2.4, 14.4, 5.8, 17.4, 9.8, 17.4);
+        pal.cubicTo(11.8, 17.4, 12.2, 16.0, 11.4, 14.8);
+        pal.cubicTo(10.6, 13.6, 11.4, 12.2, 13.0, 12.2);
+        pal.lineTo(14.6, 12.2);
+        pal.cubicTo(16.4, 12.2, 17.6, 10.8, 17.6, 9.2);
+        pal.cubicTo(17.6, 5.4, 14.2, 2.6, 10, 2.6);
+        g.path(pal);
+        g.dot(6.4, 9.4, 1.2);
+        g.dot(9.0, 6.0, 1.2);
+        g.dot(13.2, 6.6, 1.2);
+    }},
+    {"set_search", [](G& g) {
+        g.circle(8.6, 8.6, 5.2);
+        g.line(12.4, 12.4, 17, 17);
+    }},
+    {"set_map", [](G& g) {
+        // a folded map
+        g.poly({QPointF(2.6, 5.0), QPointF(7.4, 3.0), QPointF(12.6, 5.0), QPointF(17.4, 3.0),
+                QPointF(17.4, 15.0), QPointF(12.6, 17.0), QPointF(7.4, 15.0),
+                QPointF(2.6, 17.0)}, true);
+        g.line(7.4, 3.0, 7.4, 15.0);
+        g.line(12.6, 5.0, 12.6, 17.0);
+    }},
+    {"set_performance", [](G& g) {
+        // a gauge with its needle
+        QPainterPath arc;
+        arc.arcMoveTo(QRectF(2.6, 4.0, 14.8, 14.8), 200);
+        arc.arcTo(QRectF(2.6, 4.0, 14.8, 14.8), 200, -220);
+        g.path(arc);
+        g.line(10, 11.4, 13.4, 7.6);
+        g.dot(10, 11.4, 1.5);
+    }},
+    {"set_export", [](G& g) {
+        // a sheet with an arrow out of it
+        g.poly({QPointF(11.0, 2.8), QPointF(5.0, 2.8), QPointF(4.0, 3.8), QPointF(4.0, 16.2),
+                QPointF(5.0, 17.2), QPointF(15.0, 17.2), QPointF(16.0, 16.2),
+                QPointF(16.0, 7.8), QPointF(11.0, 2.8)});
+        g.poly({QPointF(11.0, 2.8), QPointF(11.0, 7.8), QPointF(16.0, 7.8)});
+        g.line(10, 15, 10, 9.6);
+        g.poly({QPointF(7.6, 12.0), QPointF(10, 9.6), QPointF(12.4, 12.0)});
+    }},
+    {"set_mcp", [](G& g) {
+        // a plug
+        g.line(7.6, 2.6, 7.6, 6.0);
+        g.line(12.4, 2.6, 12.4, 6.0);
+        QPainterPath body;
+        body.moveTo(4.6, 6.0);
+        body.lineTo(15.4, 6.0);
+        body.lineTo(15.4, 9.4);
+        body.cubicTo(15.4, 12.4, 13.0, 14.2, 10, 14.2);
+        body.cubicTo(7.0, 14.2, 4.6, 12.4, 4.6, 9.4);
+        body.closeSubpath();
+        g.path(body);
+        g.line(10, 14.2, 10, 17.6);
+    }},
+    {"set_restore", [](G& g) {
+        // a counter-clockwise arrow (drawn clockwise, then mirrored)
+        g.p.translate(20, 0);
+        g.p.scale(-1, 1);
+        QPainterPath arc;
+        arc.arcMoveTo(QRectF(3.6, 3.6, 12.8, 12.8), 120);
+        arc.arcTo(QRectF(3.6, 3.6, 12.8, 12.8), 120, 270);
+        g.path(arc);
+        g.poly({QPointF(3.4, 3.6), QPointF(6.8, 4.5), QPointF(5.9, 7.9)});
+    }},
+    {"set_close", [](G& g) {
+        g.line(4.6, 4.6, 15.4, 15.4);
+        g.line(15.4, 4.6, 4.6, 15.4);
+    }},
+    {"set_sun", [](G& g) {
+        g.circle(10, 10, 3.4);
+        for (int i = 0; i < 8; i++)
+        {
+            const qreal a = i * M_PI / 4;
+            g.line(10 + 5.6 * std::cos(a), 10 + 5.6 * std::sin(a),
+                   10 + 7.6 * std::cos(a), 10 + 7.6 * std::sin(a));
+        }
+    }},
+    {"set_moon", [](G& g) {
+        QPainterPath moon;
+        moon.addEllipse(QPointF(10, 10), 7, 7);
+        QPainterPath bite;
+        bite.addEllipse(QPointF(13.6, 6.6), 6, 6);
+        g.path(moon.subtracted(bite));
+    }},
     };
     return table;
 }

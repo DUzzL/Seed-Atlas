@@ -1,0 +1,53 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S buried_treasure 47 25 761 65 409 761 65 409
+P minecraft:btp 761 65 409 761 65 409 -1 0
+C 761 65 409 minecraft:chest minecraft:chests/buried_treasure 7763433904141311304
+S buried_treasure 159 -35 2553 50 -551 2553 50 -551
+P minecraft:btp 2553 50 -551 2553 50 -551 -1 0
+C 2553 50 -551 minecraft:chest minecraft:chests/buried_treasure 6537876290464551021
+S buried_treasure -212 -23 -3383 59 -359 -3383 59 -359
+P minecraft:btp -3383 59 -359 -3383 59 -359 -1 0
+C -3383 59 -359 minecraft:chest minecraft:chests/buried_treasure -6857670627517850306
+W 1
+S buried_treasure -28 -22 -439 58 -343 -439 58 -343
+P minecraft:btp -439 58 -343 -439 58 -343 -1 0
+C -439 58 -343 minecraft:chest minecraft:chests/buried_treasure 1457846149188384685
+S buried_treasure 246 -41 3945 60 -647 3945 60 -647
+P minecraft:btp 3945 60 -647 3945 60 -647 -1 0
+C 3945 60 -647 minecraft:chest minecraft:chests/buried_treasure -4426920822145713086
+S buried_treasure -248 15 -3959 51 249 -3959 51 249
+P minecraft:btp -3959 51 249 -3959 51 249 -1 0
+C -3959 51 249 minecraft:chest minecraft:chests/buried_treasure -5672805086977874528
+W 42
+S buried_treasure -39 -14 -615 51 -215 -615 51 -215
+P minecraft:btp -615 51 -215 -615 51 -215 -1 0
+C -615 51 -215 minecraft:chest minecraft:chests/buried_treasure 3096251190557976076
+S buried_treasure 158 -15 2537 60 -231 2537 60 -231
+P minecraft:btp 2537 60 -231 2537 60 -231 -1 0
+C 2537 60 -231 minecraft:chest minecraft:chests/buried_treasure -5114693466096431328
+S buried_treasure -188 8 -2999 51 137 -2999 51 137
+P minecraft:btp -2999 51 137 -2999 51 137 -1 0
+C -2999 51 137 minecraft:chest minecraft:chests/buried_treasure 2033003308454165723
+E -2999 19 139 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -9220628954198915016
+W 2024
+S buried_treasure 26 57 425 59 921 425 59 921
+P minecraft:btp 425 59 921 425 59 921 -1 0
+C 425 59 921 minecraft:chest minecraft:chests/buried_treasure -2469451749763721369
+S buried_treasure 268 -65 4297 35 -1031 4297 35 -1031
+P minecraft:btp 4297 35 -1031 4297 35 -1031 -1 0
+C 4297 35 -1031 minecraft:chest minecraft:chests/buried_treasure 2356387803689842095
+S buried_treasure -166 -22 -2647 52 -343 -2647 52 -343
+P minecraft:btp -2647 52 -343 -2647 52 -343 -1 0
+C -2647 52 -343 minecraft:chest minecraft:chests/buried_treasure -8926010918190383568
+W -7777
+S buried_treasure -52 -10 -823 51 -151 -823 51 -151
+P minecraft:btp -823 51 -151 -823 51 -151 -1 0
+C -823 51 -151 minecraft:chest minecraft:chests/buried_treasure -2411383233715085076
+S buried_treasure 159 -32 2553 64 -503 2553 64 -503
+P minecraft:btp 2553 64 -503 2553 64 -503 -1 0
+C 2553 64 -503 minecraft:chest minecraft:chests/buried_treasure -7980233552189798936
+S buried_treasure -143 37 -2279 58 601 -2279 58 601
+P minecraft:btp -2279 58 601 -2279 58 601 -1 0
+C -2279 58 601 minecraft:chest minecraft:chests/buried_treasure 4027265648808336637

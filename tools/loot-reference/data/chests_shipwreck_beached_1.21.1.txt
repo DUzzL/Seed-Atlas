@@ -1,0 +1,59 @@
+# structure containers from the official 1.21.1 server jar (sha1 59353fb40c36d304f2035d51e7d6e6baa98dc05c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S shipwreck_beached -143 91 -2299 57 1467 -2284 65 1475
+P minecraft:shipwreck -2299 57 1467 -2284 65 1475 2 0
+C -2293 59 1470 minecraft:chest minecraft:chests/shipwreck_map -4682660218803542111
+C -2287 62 1469 minecraft:chest minecraft:chests/shipwreck_treasure -8096302174669966034
+S shipwreck_beached 114 -133 1824 52 -2125 1832 72 -2098
+P minecraft:shipwreck 1824 52 -2125 1832 72 -2098 2 0
+C 1826 55 -2122 minecraft:chest minecraft:chests/shipwreck_treasure 7122560186590135051
+C 1827 53 -2116 minecraft:chest minecraft:chests/shipwreck_map 3493660618573327962
+C 1828 54 -2107 minecraft:chest minecraft:chests/shipwreck_supply -899270254126128743
+W 1
+S shipwreck_beached 28 10 448 58 160 456 66 183
+P minecraft:shipwreck 448 58 160 456 66 183 2 0
+C 452 59 168 minecraft:chest minecraft:chests/shipwreck_supply -4141015918119205315
+S shipwreck_beached 132 41 2112 59 656 2120 67 679
+P minecraft:shipwreck 2112 59 656 2120 67 679 2 0
+C 2116 59 664 minecraft:chest minecraft:chests/shipwreck_supply 7036189114603354969
+S shipwreck_beached -281 -37 -4504 59 -581 -4477 67 -573
+P minecraft:shipwreck -4504 59 -581 -4477 67 -573 2 0
+C -4501 61 -575 minecraft:chest minecraft:chests/shipwreck_treasure -7458116954277069476
+C -4485 59 -577 minecraft:chest minecraft:chests/shipwreck_supply -8034052762308082807
+C -4495 59 -576 minecraft:chest minecraft:chests/shipwreck_map -3614148434032791996
+W 42
+S shipwreck_beached 40 55 629 58 891 652 66 899
+P minecraft:shipwreck 629 58 891 652 66 899 2 0
+C 637 60 894 minecraft:chest minecraft:chests/shipwreck_supply -305606120559270620
+E 637 -32 892 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 5499557389140379077
+S shipwreck_beached 283 3 4517 58 59 4544 66 67
+P minecraft:shipwreck 4517 58 59 4544 66 67 2 0
+C 4525 60 63 minecraft:chest minecraft:chests/shipwreck_supply 59544421310385369
+C 4535 59 62 minecraft:chest minecraft:chests/shipwreck_map 4532255798717218800
+C 4541 61 61 minecraft:chest minecraft:chests/shipwreck_treasure 8319421248161685681
+S shipwreck_beached -127 6 -2040 58 107 -2013 66 115
+P minecraft:shipwreck -2040 58 107 -2013 66 115 2 0
+C -2037 60 110 minecraft:chest minecraft:chests/shipwreck_treasure 2378014995999698590
+C -2032 60 113 minecraft:chest minecraft:chests/shipwreck_map -6910952775815885698
+C -2021 60 112 minecraft:chest minecraft:chests/shipwreck_supply 2081924477925523525
+W 2024
+S shipwreck_beached -150 130 -2404 59 2091 -2381 67 2099
+P minecraft:shipwreck -2404 59 2091 -2381 67 2099 2 0
+C -2389 62 2096 minecraft:chest minecraft:chests/shipwreck_supply 7617040685518490184
+S shipwreck_beached 84 201 1333 59 3227 1348 67 3235
+P minecraft:shipwreck 1333 59 3227 1348 67 3235 2 0
+C 1339 60 3230 minecraft:chest minecraft:chests/shipwreck_map 640470663358445911
+C 1345 62 3229 minecraft:chest minecraft:chests/shipwreck_treasure -5957878256133758635
+W -7777
+S shipwreck_beached -68 109 -1088 62 1744 -1080 70 1760
+P minecraft:shipwreck -1088 62 1744 -1080 70 1760 2 0
+C -1073 -11 1758 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -3219721944037189871
+C -1082 66 1752 minecraft:chest minecraft:chests/shipwreck_map 1665433458061982311
+C -1085 65 1757 minecraft:chest minecraft:chests/shipwreck_treasure -3139497157305466487
+C -1076 -16 1755 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber 3121032252918045628
+S shipwreck_beached 178 -79 2848 59 -1261 2856 67 -1234
+P minecraft:shipwreck 2848 59 -1261 2856 67 -1234 2 0
+C 2850 61 -1258 minecraft:chest minecraft:chests/shipwreck_treasure 4076812777923376446
+C 2851 59 -1252 minecraft:chest minecraft:chests/shipwreck_map 2012371375105143640
+C 2852 61 -1242 minecraft:chest minecraft:chests/shipwreck_supply 7380828594704893751

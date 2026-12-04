@@ -10,6 +10,7 @@ extern "C"
 #include "tables/btree19.h"
 #include "tables/btree20.h"
 #include "tables/btree21wd.h"
+#include "tables/gtree264.h"
 }
 
 #include "dplistorder.h"
@@ -87,6 +88,31 @@ bool nativeOverworldList(int mc, std::vector<ClimateEntry> *entries, std::vector
 {
     if (mc < MC_26_2)
         return false;
+    if (mc >= MC_26_4)
+    {
+        // The engine has the game's own tree of 26.4 (gtree264.h, from the
+        // list of OverworldBiomeBuilder): its leaves in list order, with the
+        // game's upper bounds (the table stores them minus 1 for the
+        // half-open ranges, see docs/gametree.py).
+        const size_t rows = sizeof(gtree264_link) / sizeof(gtree264_link[0]);
+        entries->clear();
+        ids->clear();
+        for (uint16_t leaf : gtree264_order)
+        {
+            if (leaf >= rows || gtree264_link[leaf][1] != 0)
+                return false;
+            ClimateEntry e;
+            for (int d = 0; d < 6; d++)
+            {
+                e.lo[d] = gtree264_box[leaf][2 * d];
+                e.hi[d] = gtree264_box[leaf][2 * d + 1] + 1;
+            }
+            e.lo[CLIMATE_OFFSET] = e.hi[CLIMATE_OFFSET] = 0;
+            entries->push_back(e);
+            ids->push_back(gtree264_link[leaf][0]);
+        }
+        return true;
+    }
     const size_t len = sizeof(btree21wd_nodes) / 8;
     entries->clear();
     ids->clear();
@@ -135,6 +161,11 @@ bool nativeOverworldList(int mc, std::vector<ClimateEntry> *entries, std::vector
         ids->push_back(id);
     }
     return true;
+}
+
+bool climateHalfOpen(int mc)
+{
+    return mc >= MC_26_4;
 }
 
 // Children per node of the game's climate search tree

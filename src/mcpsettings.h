@@ -11,6 +11,7 @@ class QSettings;
 class QWidget;
 class QComboBox;
 class QSpinBox;
+class QPushButton;
 
 struct McpSettings
 {
@@ -42,6 +43,9 @@ struct McpSettings
 // configuration of MCP clients (Claude Desktop's mcpServers entry).
 QString mcpCommandLine();
 QString mcpConfigSnippet();
+// How to connect a client, and a button that copies mcpConfigSnippet().
+QString mcpConnectText();
+QPushButton *mcpCopyButton(QWidget *parent);
 
 // The widgets of the "MCP" page of the settings dialog.
 struct McpSettingsPage
@@ -50,8 +54,8 @@ struct McpSettingsPage
     QSpinBox *threads = nullptr;
     QSpinBox *minutes = nullptr;
 
-    // Builds the page's group boxes into @parent and returns the top widget.
-    QWidget *create(QWidget *parent);
+    // Creates the three controls (the settings dialog lays them out).
+    void createControls(QWidget *parent);
     void show(const McpSettings& s);
     McpSettings value() const;
 };

@@ -528,6 +528,10 @@ typedef struct
     int median, p90;
     long nb, okb;
     long nby[10], okby[10];
+    // the file is of a biome area (worlds_icecaves.txt): its heights are
+    // reported, not checked (frozen oceans with icebergs, a feature that the
+    // engine does not model, in a single small area)
+    int biomeArea;
 } RefStats;
 
 // the y levels of the B lines
@@ -541,7 +545,7 @@ static int checkReferenceFile(const char *path, RefStats *st, int *mcOut, int *a
         return 0;
     char line[512], mcs[32] = "", lt[32] = "";
     long long seed = 0;
-    int ready = 0, mc = -1, amp = 0;
+    int ready = 0, mc = -1, amp = 0, bscale = 4;
     static Generator g;
     static TerrainNoise tn;
     int *err = NULL;
@@ -554,6 +558,10 @@ static int checkReferenceFile(const char *path, RefStats *st, int *mcOut, int *a
             sscanf(line, "# mc %31s", mcs);
             sscanf(line, "# level_type %31s", lt);
             sscanf(line, "# seed %lld", &seed);
+            // 26.4 stores the biome of every block: the B lines are 1:1
+            sscanf(line, "# biome_scale %d", &bscale);
+            if (strncmp(line, "# area icecaves", 15) == 0)
+                st->biomeArea = 1;
             continue;
         }
         if (!ready)
@@ -586,7 +594,8 @@ static int checkReferenceFile(const char *path, RefStats *st, int *mcOut, int *a
         }
         else if (sscanf(line, "B %d %d %d %127s", &x, &y, &z, name) == 4)
         {
-            const char *s = biome2str(mc, getBiomeAt(&g, 4, x >> 2, y >> 2, z >> 2));
+            const char *s = biome2str(mc, bscale == 1 ? getBiomeAt(&g, 1, x, y, z)
+                                                      : getBiomeAt(&g, 4, x >> 2, y >> 2, z >> 2));
             int ok = s && strcmp(s, name) == 0, k;
             st->nb++;
             st->okb += ok;
@@ -659,10 +668,13 @@ static void testReference(const char *dir)
         // Limits with a margin to what the reference worlds reach (exact in
         // 70 to 83% of the columns; most of the rest is trees). A wrong
         // spline, slide or noise drops the exact share to a few percent.
-        CHECK(st.median == 0, "%s: median height error %d", n, st.median);
-        CHECK(st.exact >= 0.6 * st.n, "%s: only %.1f%% of the heights exact", n, 100.0 * st.exact / st.n);
-        CHECK(st.sumabs / st.n < 4.0, "%s: mean height error %.2f", n, st.sumabs / st.n);
-        CHECK(fabs(st.sum / st.n) < 1.5, "%s: height bias %.2f", n, st.sum / st.n);
+        if (!st.biomeArea)
+        {
+            CHECK(st.median == 0, "%s: median height error %d", n, st.median);
+            CHECK(st.exact >= 0.6 * st.n, "%s: only %.1f%% of the heights exact", n, 100.0 * st.exact / st.n);
+            CHECK(st.sumabs / st.n < 4.0, "%s: mean height error %.2f", n, st.sumabs / st.n);
+            CHECK(fabs(st.sum / st.n) < 1.5, "%s: height bias %.2f", n, st.sum / st.n);
+        }
         // biomes: single cells differ in default worlds as well (the stored
         // biomes depend on the lookup order within a chunk, MC-241546)
         CHECK(st.nb == 0 || st.okb >= 0.998 * st.nb, "%s: biomes %ld / %ld", n, st.okb, st.nb);

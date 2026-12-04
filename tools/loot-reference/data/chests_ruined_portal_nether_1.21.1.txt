@@ -1,0 +1,37 @@
+# structure containers from the official 1.21.1 server jar (sha1 59353fb40c36d304f2035d51e7d6e6baa98dc05c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ruined_portal_nether 1 0 15 75 1 21 81 5
+P minecraft:rupo 15 75 1 21 81 5 2 0
+C 17 76 2 minecraft:chest minecraft:chests/ruined_portal 824945484104005175
+S ruined_portal_nether -34 15 -544 28 248 -536 39 256
+P minecraft:rupo -544 28 248 -536 39 256 2 0
+C -538 30 256 minecraft:chest minecraft:chests/ruined_portal 2317362683225936816
+W 1
+S ruined_portal_nether 19 18 305 66 288 310 75 293
+P minecraft:rupo 305 66 288 310 75 293 2 0
+C 310 68 290 minecraft:chest minecraft:chests/ruined_portal 5748140201984349068
+S ruined_portal_nether -24 15 -383 93 251 -374 100 262
+P minecraft:rupo -383 93 251 -374 100 262 2 0
+C -376 94 253 minecraft:chest minecraft:chests/ruined_portal 5595565616126668277
+W 42
+S ruined_portal_nether 16 22 264 29 352 272 40 360
+P minecraft:rupo 264 29 352 272 40 360 2 0
+C 272 31 354 minecraft:chest minecraft:chests/ruined_portal 4089553310157881960
+S ruined_portal_nether -19 11 -288 48 177 -273 63 192
+P minecraft:rupo -288 48 177 -273 63 192 2 0
+C -279 50 189 minecraft:chest minecraft:chests/ruined_portal 5813737234374394984
+W 2024
+S ruined_portal_nether 6 24 96 68 385 101 77 390
+P minecraft:rupo 96 68 385 101 77 390 2 0
+C 96 70 388 minecraft:chest minecraft:chests/ruined_portal -591507762843823683
+S ruined_portal_nether -23 14 -367 92 224 -362 101 229
+P minecraft:rupo -367 92 224 -362 101 229 2 0
+C -362 94 226 minecraft:chest minecraft:chests/ruined_portal 9097504687540056573
+W -7777
+S ruined_portal_nether 23 24 369 31 385 380 38 394
+P minecraft:rupo 369 31 385 380 38 394 2 0
+C 378 32 387 minecraft:chest minecraft:chests/ruined_portal 6987311644702095348
+S ruined_portal_nether -33 13 -528 41 209 -520 49 216
+P minecraft:rupo -528 41 209 -520 49 216 2 0
+C -522 44 213 minecraft:chest minecraft:chests/ruined_portal 2950985554696799276

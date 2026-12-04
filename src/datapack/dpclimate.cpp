@@ -154,8 +154,9 @@ inline int32_t toInt32(int64_t v)
 
 } // namespace
 
-bool ClimateTree::build(const std::vector<ClimateEntry>& entries, int arity)
+bool ClimateTree::build(const std::vector<ClimateEntry>& entries, int arity, bool halfOpen)
 {
+    up = halfOpen ? 1 : 0;
     nodes.clear();
     leafOf.clear();
     nentries = entries.size();
@@ -221,13 +222,16 @@ namespace
 // Sum over the six target dimensions and the offset of the squared distance
 // to the box. Stops once @limit is reached: the caller only asks whether the
 // distance is smaller than @limit.
+// @up is 1 where the game measures half-open ranges (26.4: a value at the
+// upper bound is 1 outside, Climate.Parameter.distance(), in the leaves and in
+// the inner nodes, also for the offset), else 0.
 template <class N>
-inline int64_t nodeDistance(const N& n, const int64_t *t, int64_t limit)
+inline int64_t nodeDistance(const N& n, const int64_t *t, int64_t limit, int64_t up)
 {
     int64_t sum = 0;
     for (int d = 0; d < 6; d++)
     {
-        int64_t a = t[d] - n.hi[d];
+        int64_t a = t[d] - n.hi[d] + up;
         int64_t b = n.lo[d] - t[d];
         int64_t v = a > 0 ? a : (b > 0 ? b : 0);
         sum += v * v;
@@ -235,7 +239,7 @@ inline int64_t nodeDistance(const N& n, const int64_t *t, int64_t limit)
     if (sum >= limit)
         return sum;
     // the offset: the target is 0
-    int64_t a = -(int64_t) n.hi[6];
+    int64_t a = up - (int64_t) n.hi[6];
     int64_t b = n.lo[6];
     int64_t v = a > 0 ? a : (b > 0 ? b : 0);
     return sum + v * v;
@@ -249,7 +253,7 @@ void ClimateTree::search(const Node& node, const int64_t *t, int& best, int64_t&
     const Node *end = c + node.count;
     for (; c != end; ++c)
     {
-        int64_t m = nodeDistance(*c, t, bestDist);
+        int64_t m = nodeDistance(*c, t, bestDist, up);
         if (bestDist <= m)
             continue;
         if (c->count == 0)
@@ -282,7 +286,7 @@ int ClimateTree::find(const int64_t target[6], int *cursor) const
     int best = cursor ? *cursor : -1;
     int64_t bestDist = std::numeric_limits<int64_t>::max();
     if (best >= 0)
-        bestDist = nodeDistance(nodes[best], t, bestDist);
+        bestDist = nodeDistance(nodes[best], t, bestDist, up);
     if (bestDist != 0)
         search(root, t, best, bestDist);
     if (cursor)
@@ -310,7 +314,7 @@ int ClimateTree::findFresh(const int64_t target[6], int *hint) const
     int best = -1;
     int64_t bestDist = std::numeric_limits<int64_t>::max();
     if (hint && *hint >= 0)
-        bestDist = nodeDistance(nodes[*hint], t, bestDist) + 1;
+        bestDist = nodeDistance(nodes[*hint], t, bestDist, up) + 1;
     search(root, t, best, bestDist);
     if (hint)
         *hint = best;
@@ -365,7 +369,7 @@ void ClimateTree::searchTies(const Node& node, const int64_t *t, Ties& s) const
         // unlike the game's search this one has to see the entries that are
         // exactly as near as the best one
         const int64_t limit = s.bestDist == std::numeric_limits<int64_t>::max() ? s.bestDist : s.bestDist + 1;
-        const int64_t m = nodeDistance(*c, t, limit);
+        const int64_t m = nodeDistance(*c, t, limit, up);
         if (m > s.bestDist)
             continue;
         if (c->count != 0)
@@ -419,7 +423,7 @@ ClimateTree::Nearest ClimateTree::findNearest(const int64_t target[6], int *hint
     {
         // start from the hint: the search meets it again, as its own kind
         s.best = *hint;
-        s.bestDist = nodeDistance(nodes[*hint], t, s.bestDist);
+        s.bestDist = nodeDistance(nodes[*hint], t, s.bestDist, up);
         s.group = group[nodes[*hint].first];
         s.kind = kind[nodes[*hint].first];
     }
@@ -441,7 +445,7 @@ int64_t ClimateTree::distance(int entry, const int64_t target[6]) const
     int64_t t[6];
     for (int d = 0; d < 6; d++)
         t[d] = std::max(-lim, std::min(lim, target[d]));
-    return nodeDistance(nodes[leafOf[entry]], t, std::numeric_limits<int64_t>::max());
+    return nodeDistance(nodes[leafOf[entry]], t, std::numeric_limits<int64_t>::max(), up);
 }
 
 } // namespace dp

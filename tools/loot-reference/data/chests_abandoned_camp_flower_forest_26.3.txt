@@ -1,0 +1,75 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S abandoned_camp_flower_forest -201 -121 -3224 72 -1946 -3215 81 -1929
+P minecraft:jigsaw -3223 72 -1936 -3216 80 -1929 -1 0
+Q minecraft:abandoned_camp/tent/flower_forest/tent_flower_forest_6 -3216 72 -1936 clockwise_90
+P minecraft:jigsaw -3220 73 -1932 -3220 73 -1932 -1 0
+Q feature:minecraft:birch_bees_002 -3220 73 -1932 counterclockwise_90
+P minecraft:jigsaw -3224 72 -1946 -3215 81 -1937 -1 0
+Q minecraft:abandoned_camp/camp/flower_forest/campsite_flower_forest_3 -3215 72 -1946 clockwise_90
+P minecraft:jigsaw -3220 74 -1942 -3220 74 -1942 -1 0
+Q feature:minecraft:birch_checked -3220 74 -1942 counterclockwise_90
+C -3220 73 -1940 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -8461652312168331197
+C -3221 73 -1940 minecraft:chest minecraft:chests/abandoned_camp_common_chest 1131582163760566783
+C -3220 -39 -1941 minecraft:chest minecraft:chests/simple_dungeon -351834190257556740
+E -3229 30 -1950 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 7615539736656351145
+C -3220 73 -1933 minecraft:chest minecraft:chests/abandoned_camp_common_chest 6610691573882128292
+E -3207 34 -1937 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -7698226249163377270
+W 1
+S abandoned_camp_flower_forest 360 83 5759 62 1321 5768 70 1338
+P minecraft:jigsaw 5760 62 1321 5767 70 1328 -1 0
+Q minecraft:abandoned_camp/tent/flower_forest/tent_flower_forest_6 5760 62 1328 counterclockwise_90
+P minecraft:jigsaw 5764 63 1324 5764 63 1324 -1 0
+Q feature:minecraft:birch_bees_002 5764 63 1324 counterclockwise_90
+P minecraft:jigsaw 5759 62 1329 5768 64 1338 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_7 5759 62 1338 counterclockwise_90
+C 5764 63 1325 minecraft:chest minecraft:chests/abandoned_camp_common_chest 2018941572597470158
+C 5762 63 1336 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 5968377326138204103
+W 42
+S abandoned_camp_flower_forest -273 134 -4378 69 2143 -4361 76 2152
+P minecraft:jigsaw -4368 69 2144 -4361 76 2151 -1 0
+Q minecraft:abandoned_camp/tent/flower_forest/tent_flower_forest_2 -4368 69 2144 none
+P minecraft:jigsaw -4378 69 2143 -4369 71 2152 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_6 -4378 69 2143 none
+C -4373 70 2148 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -1399871510130013574
+C -4366 70 2150 minecraft:chest minecraft:chests/abandoned_camp_common_chest 1737039181197517567
+S abandoned_camp_flower_forest 582 -213 9302 64 -3409 9319 72 -3400
+P minecraft:jigsaw 9312 65 -3408 9319 72 -3401 -1 0
+Q minecraft:abandoned_camp/tent/flower_forest/tent_flower_forest_9 9312 65 -3408 none
+P minecraft:jigsaw 9302 64 -3409 9311 67 -3400 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_7 9302 64 -3409 none
+C 9309 66 -3403 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -1408745074211226601
+C 9316 66 -3406 minecraft:chest minecraft:chests/abandoned_camp_common_chest -8304934008015664597
+W 2024
+S abandoned_camp_flower_forest -91 25 -1466 90 399 -1449 97 408
+P minecraft:jigsaw -1456 90 400 -1449 97 407 -1 0
+Q minecraft:abandoned_camp/tent/flower_forest/tent_flower_forest_5 -1456 90 400 none
+P minecraft:jigsaw -1466 90 399 -1457 92 408 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_11 -1466 90 399 none
+C -1460 91 403 minecraft:chest minecraft:chests/abandoned_camp_common_chest 7346405509594982552
+C -1452 91 402 minecraft:chest minecraft:chests/abandoned_camp_common_chest 2658147140770077923
+W -7777
+S abandoned_camp_flower_forest -100 234 -1610 110 3743 -1595 117 3752
+P minecraft:jigsaw -1600 110 3744 -1595 117 3751 -1 0
+Q minecraft:abandoned_camp/tent/flower_forest/tent_flower_forest_3 -1600 110 3744 none
+P minecraft:jigsaw -1610 110 3743 -1601 112 3752 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_4 -1610 110 3743 none
+C -1605 111 3746 minecraft:chest minecraft:chests/abandoned_camp_common_chest -3073362299031479138
+C -1599 111 3745 minecraft:chest minecraft:chests/abandoned_camp_common_chest -7505537756630374254
+S abandoned_camp_flower_forest 231 262 3686 74 4191 3703 83 4200
+P minecraft:jigsaw 3696 75 4192 3703 83 4199 -1 0
+Q minecraft:abandoned_camp/tent/flower_forest/tent_flower_forest_6 3696 75 4192 none
+P minecraft:jigsaw 3700 76 4196 3700 76 4196 -1 0
+Q feature:minecraft:birch_bees_002 3700 76 4196 clockwise_180
+P minecraft:jigsaw 3686 74 4191 3695 83 4200 -1 0
+Q minecraft:abandoned_camp/camp/flower_forest/campsite_flower_forest_2 3686 74 4191 none
+P minecraft:jigsaw 3693 76 4198 3693 76 4198 -1 0
+Q feature:minecraft:oak_checked 3693 76 4198 clockwise_180
+P minecraft:jigsaw 3688 76 4198 3688 76 4198 -1 0
+Q feature:minecraft:oak_checked 3688 76 4198 clockwise_180
+P minecraft:jigsaw 3692 76 4193 3692 76 4193 -1 0
+Q feature:minecraft:oak_checked 3692 76 4193 none
+C 3691 74 4196 minecraft:chest minecraft:chests/abandoned_camp_secret_chest 6024384510739901452
+C 3689 76 4196 minecraft:chest minecraft:chests/abandoned_camp_common_chest 5060285959886637057
+C 3699 76 4196 minecraft:chest minecraft:chests/abandoned_camp_common_chest 4891001925882674879

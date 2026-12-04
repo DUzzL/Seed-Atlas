@@ -14,7 +14,9 @@ reference data in tools/worldgen-reference/data and tools/portal-reference/
 data), runs a search with a known result and stops an open one, checks that
 the default rights refuse a file write and the write rights allow it. With
 SEED_ATLAS_TEST_VANILLA (the vanilla data of Minecraft 1.21.1) it also loads
-the project's test pack and compares its world with the server's.
+the project's test pack and compares its world with the server's; with
+SEED_ATLAS_TEST_VANILLA_264 (the vanilla data of 26.4) the same for the test
+pack of 26.4 (tools/worldgen-reference/testpack264), in a server of its own.
 """
 
 import json
@@ -430,6 +432,105 @@ def test_searches(s):
     return sid
 
 
+def test_search_values(s):
+    """The result columns of a search (the "value" of a condition), the spawn as
+    the center and the random start, against the analysis tools of the server."""
+    before = len(failures)
+    seeds = [str(i) for i in range(300)]
+    # at least two villages within 1000 blocks (auto: a count column), the
+    # nearest desert temple within 1500 blocks, the plains/forest/ocean cover of
+    # a square of 32 x 32 cells (larger areas are sampled on a grid)
+    conds = [
+        {"type": "structure", "structure": "village", "count": 2, "radius": 1000, "id": 1},
+        {"type": "structure", "structure": "desert_pyramid", "count": 1, "radius": 1500,
+         "id": 2, "value": "distance"},
+        {"type": "biome", "biomes": ["plains", "forest", "ocean"], "match_any": True,
+         "radius": 256, "scale": 16, "id": 3, "value": "coverage"},
+    ]
+    st = s.tool("start_search", {"mc": "1.21.1", "conditions": conds, "seeds": seeds})
+    st = wait_search(s, st["search_id"])
+    check(st["state"] == "finished", "value search: state %s" % st["state"])
+    res = s.tool("search_results", {"search_id": st["search_id"], "limit": 5000})
+    check(res.get("columns") == ["[01] count", "[02] nearest", "[03] cover %"],
+          "value search: columns %r" % res.get("columns"))
+    rows = res.get("values", [])
+    check(len(rows) == len(res["seeds"]) and res["seeds"], "value search: %d seeds, %d rows"
+          % (len(res["seeds"]), len(rows)))
+    bad = []
+    for seed, row in list(zip(res["seeds"], rows))[:12]:
+        near = s.tool("structures_in_area", {"seed": seed, "mc": "1.21.1", "x1": -1600, "z1": -1600,
+                                             "x2": 1600, "z2": 1600, "types": ["village", "desert_pyramid"],
+                                             "max_results": 5000})["structures"]
+        d = lambda v: (v["x"] ** 2 + v["z"] ** 2) ** 0.5
+        villages = [v for v in near if v["type"] == "village" and d(v) <= 1000]
+        temples = sorted(d(v) for v in near if v["type"] == "desert_pyramid" and d(v) <= 1500)
+        stats = s.tool("biome_stats", {"seed": seed, "mc": "1.21.1", "x1": -256, "z1": -256,
+                                       "x2": 255, "z2": 255, "scale": 16, "y": 256})
+        counts = {b["biome"].split(":")[-1]: b["cells"] for b in stats["seeds"][0]["biomes"]}
+        total = sum(counts.values())
+        cover = 100.0 * sum(counts.get(b, 0) for b in ("plains", "forest", "ocean")) / max(total, 1)
+        want = [len(villages), round(temples[0]) if temples else None, round(cover, 1)]
+        got = [row[0], row[1], None if row[2] is None else round(row[2], 1)]
+        if got != want:
+            bad.append((seed, got, want))
+    check(not bad, "value search: values differ from the analysis tools (seed, search, tools): %r"
+          % bad[:3])
+
+    # the cover of narrow areas (2 x 4000 cells at 1:4, sampled on a grid) has a value
+    common = ["plains", "forest", "ocean", "river", "desert", "savanna", "taiga", "deep_ocean",
+              "cold_ocean", "lukewarm_ocean", "warm_ocean", "beach", "birch_forest", "swamp",
+              "snowy_plains", "badlands", "frozen_ocean", "deep_cold_ocean", "deep_lukewarm_ocean",
+              "deep_frozen_ocean", "jungle", "dark_forest", "snowy_taiga", "meadow", "grove"]
+    for w, h in ((2, 4000), (1, 3000), (4, 2000)):
+        cond = {"type": "biome", "biomes": common, "match_any": True, "scale": 4, "id": 1,
+                "value": "coverage", "x1": 0, "z1": 0, "x2": 4 * w - 1, "z2": 4 * h - 1}
+        st = s.tool("start_search", {"mc": "1.21.1", "conditions": [cond],
+                                     "seeds": [str(i) for i in range(20)]})
+        st = wait_search(s, st["search_id"])
+        res = s.tool("search_results", {"search_id": st["search_id"], "limit": 100})
+        vals = [r[0] for r in res.get("values", [])]
+        check(res["seeds"] and len(vals) == len(res["seeds"])
+              and all(v is not None and 0 <= v <= 100 for v in vals),
+              "value search: the cover of %d x %d cells: %d seeds, values %r"
+              % (w, h, len(res["seeds"]), vals[:6]))
+
+    # around the spawn: a village within 300 blocks of the spawn, and its distance
+    near = [{"type": "structure", "structure": "village", "count": 1, "radius": 300,
+             "value": "distance"}]
+    seeds = [str(i) for i in range(60)]
+    st = s.tool("start_search", {"mc": "1.21.1", "conditions": near, "seeds": seeds,
+                                 "center": "spawn"})
+    st = wait_search(s, st["search_id"])
+    res = s.tool("search_results", {"search_id": st["search_id"], "limit": 5000})
+    got = dict(zip(res["seeds"], [r[0] for r in res.get("values", [])]))
+    want = {}
+    for seed in seeds:
+        sp = s.tool("spawn", {"seed": seed, "mc": "1.21.1"})
+        vs = s.tool("structures_in_area", {"seed": seed, "mc": "1.21.1", "types": ["village"],
+                                           "x1": sp["x"] - 400, "z1": sp["z"] - 400,
+                                           "x2": sp["x"] + 400, "z2": sp["z"] + 400})["structures"]
+        ds = [((v["x"] - sp["x"]) ** 2 + (v["z"] - sp["z"]) ** 2) ** 0.5 for v in vs]
+        ds = [x for x in ds if x <= 300]
+        if ds:
+            want[seed] = round(min(ds))
+    check(got == want and want, "search around the spawn: %r, by the spawn and structure tools: %r"
+          % (sorted(got.items())[:5], sorted(want.items())[:5]))
+    data, r = s.call("start_search", {"mc": "1.21.1", "conditions": near, "center": "middle"})
+    check(r.get("isError") is True, "a wrong center was not refused")
+
+    # a random start: somewhere other than seed 0, and not with a seed list
+    st = s.tool("start_search", {"mc": "1.21.1", "threads": 1, "random_start": True, "conditions": [
+        {"type": "structure", "structure": "village", "radius": 64}]})
+    first = st["progress"]["next_seed"]
+    s.tool("stop_search", {"search_id": st["search_id"], "discard": True})
+    check(first not in ("0", 0), "random_start: the search starts at %r" % first)
+    data, r = s.call("start_search", {"mc": "1.21.1", "random_start": True, "seeds": ["1"],
+                                      "conditions": near})
+    check(r.get("isError") is True, "random_start with seeds was not refused")
+    if len(failures) == before:
+        ok("search values, center at the spawn and random start (against the analysis tools)")
+
+
 def test_cancel_progress(s):
     before = len(failures)
     s.next_id += 1
@@ -585,6 +686,31 @@ def test_datapacks(s):
         ok("datapack worlds against the vanilla server with the test pack")
 
 
+def test_datapacks_264():
+    """The 26.4 test pack (upscale, domain_warp, vertical anchors, the
+    half-open climate ranges) through load_datapacks, against the blocks of a
+    26.4 server with the pack (biomes at 1:1)."""
+    before = len(failures)
+    s = Server("datapacks-26.4", {"SEED_ATLAS_TEST_VANILLA": os.environ["SEED_ATLAS_TEST_VANILLA_264"]})
+    try:
+        s.initialize()
+        pack = os.path.join(ROOT, "tools", "worldgen-reference", "testpack264")
+        w = s.tool("load_datapacks", {"paths": [pack], "mc": "26.4"})
+        check(w["report"]["ok"] and w["world"].startswith("dp"), "load_datapacks 26.4: %r" % w["report"])
+        for seed in ("12345", "-42"):
+            cells = read_lines(os.path.join(REF, "testpack264_26.4_%s.txt" % seed), "B")[:800]
+            pts = [[int(b[1]), int(b[3]), int(b[2])] for b in cells]
+            got = s.tool("biome_at", {"world": w["world"], "seed": seed, "points": pts, "resolution": "block"})
+            want = [b[4] if ":" in b[4] else "minecraft:" + b[4] for b in cells]
+            same = sum(1 for p, b in zip(got["points"], want) if p["biome"] == b)
+            check(cells and same == len(cells), "datapack 26.4 biome_at seed %s: %d of %d blocks as the server"
+                  % (seed, same, len(cells)))
+    finally:
+        s.close()
+    if len(failures) == before:
+        ok("datapack worlds of 26.4 against the vanilla server with the test pack")
+
+
 def main():
     s = Server("main")
     try:
@@ -594,6 +720,7 @@ def main():
         test_strongholds_portals(s)
         test_structures(s)
         sid = test_searches(s)
+        test_search_values(s)
         test_cancel_progress(s)
         if os.environ.get("SEED_ATLAS_TEST_VANILLA"):
             test_datapacks(s)
@@ -609,6 +736,10 @@ def main():
     try:
         test_version_negotiation()
         test_write_rights(None)
+        if os.environ.get("SEED_ATLAS_TEST_VANILLA_264"):
+            test_datapacks_264()
+        else:
+            print("skipped: MCP datapack worlds of 26.4 (set SEED_ATLAS_TEST_VANILLA_264)")
     except Exception as e:
         fail("%s: %s" % (type(e).__name__, e))
     if failures:

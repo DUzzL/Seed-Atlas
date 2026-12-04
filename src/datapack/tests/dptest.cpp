@@ -55,6 +55,10 @@
 //       wrong data.
 //   perf <vanilla data> <mc> [--report <report .json> --work <dir>] [pack ...]
 //       Load time, sampler creation, microseconds per sample.
+//   climate <vanilla data> <mc> <seed> <probe output> [pack ...]
+//       The climate of whole chunks against a 26.4 server
+//       (tools/biome-reference/ClimateProbe.java with the same packs): the
+//       bits of every value, as the game samples a chunk's biomes.
 //   cell <vanilla data> <mc> <seed> <x> <y> <z> [pack ...]
 //       Prints the climate and biome of one cell, next to the engine's.
 //   structures <vanilla data> <mc> [--pack <pack> ...] [--engine] [--map] <structure file> ...
@@ -260,7 +264,7 @@ static int cmdTree(const QStringList& args)
     dp::ClimateTree tree;
     QElapsedTimer timer;
     timer.start();
-    CHECK(tree.build(list.entries, arity), "build failed");
+    CHECK(tree.build(list.entries, arity, dp::climateHalfOpen(mc)), "build failed");
     printf("tree: %zu entries, arity %d, built in %.1f ms\n",
         list.entries.size(), arity, timer.nsecsElapsed() / 1e6);
 
@@ -296,14 +300,20 @@ static int cmdTree(const QStringList& args)
             bool same = refIds[i] == entryId[i];
             for (int d = 0; d < dp::CLIMATE_DIMS; d++)
                 same = same && ref[i].lo[d] == list.entries[i].lo[d] && ref[i].hi[d] == list.entries[i].hi[d];
-            if (!same)
-                differ++;
+            if (!same && differ++ == 0)
+            {
+                printf("  first difference, entry %zu: built-in %d, report %d;", i, refIds[i], entryId[i]);
+                for (int d = 0; d < dp::CLIMATE_DIMS; d++)
+                    printf(" %lld..%lld/%lld..%lld", (long long) ref[i].lo[d], (long long) ref[i].hi[d],
+                        (long long) list.entries[i].lo[d], (long long) list.entries[i].hi[d]);
+                printf("\n");
+            }
         }
         CHECK(ref.size() == list.entries.size() && differ == 0,
             "the built-in list differs from the report: %zu / %zu entries, %d differ",
             ref.size(), list.entries.size(), differ);
         printf("built-in list in game order: %zu entries, %d differ from the report\n", ref.size(), differ);
-        refTree.build(ref, arity);
+        refTree.build(ref, arity, dp::climateHalfOpen(mc));
     }
     // the reference lookup: the engine, or the rebuilt list (cursor in dat,
     // 0 for none)
@@ -716,6 +726,9 @@ struct ServerFile
     struct Area { int x0, z0, x1, z1; };
     std::vector<Area> areas;
     int minY = -64, height = 384;
+    // 4: the B lines are cells of the noise biomes; 1: blocks (26.4 stores
+    // the biome of every block, "# biome_scale 1")
+    int scale = 4;
 };
 
 static bool readServerFile(const QString& path, ServerFile *sf)
@@ -731,6 +744,10 @@ static bool readServerFile(const QString& path, ServerFile *sf)
             QList<QByteArray> p = line.split(' ');
             ServerFile::Area a = { p[3].toInt(), p[4].toInt(), p[5].toInt(), p[6].toInt() };
             sf->areas.push_back(a);
+        }
+        else if (line.startsWith("# biome_scale "))
+        {
+            sf->scale = line.mid(14).trimmed().split(' ').value(0).toInt() == 1 ? 1 : 4;
         }
         else if (line.startsWith("# min_y "))
         {
@@ -790,10 +807,31 @@ static void compareServer(const dp::World& w, int dim, int mc, uint64_t seed, co
         return e >= 0 ? d.entryBiome[e] : -1;
     };
 
-    // cells by chunk
+    // cells by chunk (of the noise cell: at 1:1 the one the zoom picks, which
+    // can be in the next chunk)
+    const uint64_t sha = getVoronoiSHA(seed);
+    auto sourceCell = [&](const ServerFile::Cell& c, int *qx, int *qy, int *qz) {
+        if (sf.scale == 1)
+            voronoiAccess3D(sha, c.x, c.y, c.z, qx, qy, qz);
+        else
+        {
+            *qx = c.x >> 2;
+            *qy = c.y >> 2;
+            *qz = c.z >> 2;
+        }
+    };
     std::map<std::pair<int, int>, std::vector<const ServerFile::Cell*>> chunks;
+    std::set<std::tuple<int, int, int>> noiseCells;
     for (const ServerFile::Cell& c : sf.cells)
-        chunks[std::make_pair(c.x >> 4, c.z >> 4)].push_back(&c);
+    {
+        int qx, qy, qz;
+        sourceCell(c, &qx, &qy, &qz);
+        chunks[std::make_pair(qx >> 2, qz >> 2)].push_back(&c);
+        noiseCells.insert(std::make_tuple(qx, qy, qz));
+    }
+    if (sf.scale == 1)
+        printf("%s: %zu blocks at 1:1 come from %zu distinct noise cells\n", label, sf.cells.size(),
+            noiseCells.size());
 
     const int qy0 = sf.minY >> 2, qn = sf.height >> 2;
     std::vector<int64_t> np((size_t) 16 * qn * 6);
@@ -856,7 +894,9 @@ static void compareServer(const dp::World& w, int dim, int mc, uint64_t seed, co
         }
         for (const ServerFile::Cell *c : ch.second)
         {
-            int l = (c->x >> 2) - qx0, n = (c->z >> 2) - qz0, q = (c->y >> 2) - qy0;
+            int cqx, cqy, cqz;
+            sourceCell(*c, &cqx, &cqy, &cqz);
+            int l = cqx - qx0, n = cqz - qz0, q = cqy - qy0;
             if (l < 0 || l > 3 || n < 0 || n > 3 || q < 0 || q >= qn)
                 continue;
             int b = res[(size_t) (l * 4 + n) * qn + q];
@@ -874,7 +914,8 @@ static void compareServer(const dp::World& w, int dim, int mc, uint64_t seed, co
             fresh.add(b >= 0 && biomes[b].id == c->biome);
             if (g)
             {
-                int id = getBiomeAt(g, 4, c->x >> 2, c->y >> 2, c->z >> 2);
+                int id = sf.scale == 1 ? getBiomeAt(g, 1, c->x, c->y, c->z)
+                                       : getBiomeAt(g, 4, c->x >> 2, c->y >> 2, c->z >> 2);
                 const char *s = biome2str(mc, id);
                 engine.add(s && c->biome == QStringLiteral("minecraft:") + s);
             }
@@ -891,16 +932,17 @@ static void compareServer(const dp::World& w, int dim, int mc, uint64_t seed, co
         std::map<int, std::vector<const ServerFile::Cell*>> byY;
         for (const ServerFile::Cell& c : sf.cells)
             byY[c.y].push_back(&c);
+        const int sh = sf.scale == 1 ? 0 : 2;
         for (const ServerFile::Area& a : sf.areas)
         {
-            int x = a.x0 >> 2, z = a.z0 >> 2, sx = ((a.x1 + 1) >> 2) - x, sz = ((a.z1 + 1) >> 2) - z;
+            int x = a.x0 >> sh, z = a.z0 >> sh, sx = ((a.x1 + 1) >> sh) - x, sz = ((a.z1 + 1) >> sh) - z;
             std::vector<int> out((size_t) sx * sz);
             for (const auto& yl : byY)
             {
-                sampler.genBiomes(out.data(), 4, x, z, sx, sz, yl.first);
+                sampler.genBiomes(out.data(), sf.scale, x, z, sx, sz, yl.first);
                 for (const ServerFile::Cell *c : yl.second)
                 {
-                    int i = (c->x >> 2) - x, j = (c->z >> 2) - z;
+                    int i = (c->x >> sh) - x, j = (c->z >> sh) - z;
                     if (i < 0 || j < 0 || i >= sx || j >= sz)
                         continue;
                     int b = out[(size_t) j * sx + i];
@@ -925,9 +967,9 @@ static void compareServer(const dp::World& w, int dim, int mc, uint64_t seed, co
         }
         return;
     }
-    printf("%s: %lld server cells; differing with genBiomes at scale 4: chunk order (default) %lld, "
+    printf("%s: %lld server %s; differing with genBiomes at scale %d: chunk order (default) %lld, "
         "one cursor per call %lld, no history %lld",
-        label, (long long) tile[0].n, (long long) tile[0].diff, (long long) tile[1].diff, (long long) tile[2].diff);
+        label, (long long) tile[0].n, sf.scale == 1 ? "blocks" : "cells", sf.scale, (long long) tile[0].diff, (long long) tile[1].diff, (long long) tile[2].diff);
     if (g)
         printf("; native engine %lld", (long long) engine.diff);
     printf("; whole chunks in the game's order %lld\n", (long long) chunk.diff);
@@ -1927,6 +1969,80 @@ static int cmdRobust(const QStringList& args)
         { "broken-noise-settings", "data/minecraft/worldgen/noise_settings/overworld.json",
           "{\"sea_level\":63}", "minecraft:overworld", "noise_router" },
     };
+    // 26.3 and 26.4: the types and rules one of them has and the other not
+    // (the version gates both ways; the cases above are in the format of
+    // the versions before 26.3)
+    if (mc >= MC_26_3)
+    {
+        const bool v264 = mc >= MC_26_4;
+        const char *cont = "data/minecraft/worldgen/density_function/overworld/continents.json";
+        const char *contId = "minecraft:overworld/continents";
+        struct Gate
+        {
+            const char *name;
+            const char *path;
+            const char *content;
+            bool refused;           // in this version
+            const char *id, *text;  // the error then
+        };
+        const Gate gates[] = {
+            { "interpolated", cont, "{\"type\":\"minecraft:interpolated\",\"input\":0.5,\"cell_size_xz\":4,"
+              "\"cell_size_y\":8}", v264, contId, "unknown density function type" },
+            { "upscale", cont, "{\"type\":\"minecraft:upscale\",\"input\":0.5,\"x\":{\"mode\":\"interpolate_linear\","
+              "\"cell_size\":4},\"y\":{\"mode\":\"nearest_neighbor\",\"cell_size\":8},\"z\":{\"mode\":"
+              "\"b_spline_cubic\",\"cell_size\":4}}", !v264, contId, "unknown density function type" },
+            { "domain-warp", cont, "{\"type\":\"minecraft:domain_warp\",\"input\":0.5,\"offset_x\":3.0}", !v264,
+              contId, "unknown density function type" },
+            { "gradient-anchor", cont, "{\"type\":\"minecraft:gradient\",\"axis\":\"y\",\"from_coordinate\":"
+              "{\"above_bottom\":0},\"to_coordinate\":{\"below_top\":0},\"from_value\":0.0,\"to_value\":1.0}", !v264,
+              contId, "whole number" },
+            { "upscale-cell", cont, "{\"type\":\"minecraft:upscale\",\"input\":0.5,\"x\":{\"mode\":\"interpolate_linear\","
+              "\"cell_size\":65},\"y\":{\"mode\":\"nearest_neighbor\",\"cell_size\":8},\"z\":{\"mode\":"
+              "\"nearest_neighbor\",\"cell_size\":4}}", true, contId, v264 ? "cell_size from 1 to 64"
+              : "unknown density function type" },
+            { "warp-no-offset", cont, "{\"type\":\"minecraft:domain_warp\",\"input\":0.5,\"offset_y\":0.0}", true,
+              contId, v264 ? "at least one of offset_x" : "unknown density function type" },
+            { "anchor-on-x", cont, "{\"type\":\"minecraft:gradient\",\"axis\":\"x\",\"from_coordinate\":"
+              "{\"absolute\":0},\"to_coordinate\":10,\"from_value\":0.0,\"to_value\":1.0}", true, contId,
+              v264 ? "only allowed along the y axis" : "whole number" },
+            { "overlap", "data/minecraft/dimension/overworld.json",
+              "{\"type\":\"minecraft:overworld\",\"generator\":{\"type\":\"minecraft:noise\",\"settings\":"
+              "\"minecraft:overworld\",\"biome_source\":{\"type\":\"minecraft:multi_noise\",\"biomes\":["
+              "{\"biome\":\"minecraft:plains\",\"parameters\":{\"temperature\":[-1,1],\"humidity\":0,"
+              "\"continentalness\":0,\"erosion\":0,\"depth\":0,\"weirdness\":0,\"offset\":0}},"
+              "{\"biome\":\"minecraft:forest\",\"parameters\":{\"temperature\":[0.5,2],\"humidity\":0,"
+              "\"continentalness\":0,\"erosion\":0,\"depth\":0,\"weirdness\":0,\"offset\":0}}]}}}",
+              v264, "minecraft:overworld", "overlap in all noise parameters" },
+        };
+        for (const Gate& g : gates)
+        {
+            TestPack pack(work + "/robust-gate-" + g.name);
+            pack.meta(fmax);
+            pack.file(g.path, g.content);
+            dp::Report report;
+            std::shared_ptr<const dp::World> w = loadWorld(mc, vanilla, QStringList() << pack.dir, "minecraft:normal",
+                &report, false);
+            const QString packName = QFileInfo(pack.dir).fileName();
+            const int dim = w->dimension("minecraft:overworld");
+            const bool supported = dim >= 0 && w->dimensions()[dim].supported;
+            bool errors = false;
+            for (const dp::Issue& i : report.issues)
+                errors |= i.severity == dp::Issue::Error;
+            if (g.refused)
+            {
+                const bool ok = hasIssue(report, dp::Issue::Error, packName, g.id, g.text) && !supported;
+                CHECK(ok, "%s %s: not refused with \"%s\"", qPrintable(args[1]), g.name, g.text);
+                printf("%-22s refused in %s: %s\n", g.name, qPrintable(args[1]), ok ? "ok" : "MISSING");
+            }
+            else
+            {
+                CHECK(supported && !errors, "%s %s: refused (%s)", qPrintable(args[1]), g.name,
+                    dim >= 0 ? qPrintable(w->dimensions()[dim].reason) : "no overworld");
+                printf("%-22s loads in %s: %s\n", g.name, qPrintable(args[1]), supported && !errors ? "ok" : "REFUSED");
+            }
+        }
+    }
+
     for (const Case& c : cases)
     {
         TestPack pack(work + "/robust-" + c.name);
@@ -2000,6 +2116,40 @@ static int cmdRobust(const QStringList& args)
         std::shared_ptr<const dp::World> wv = loadWorld(mc, vanilla, QStringList(), "minecraft:normal", &rv, false);
         CHECK(worldDigest(*wa, nullptr) != worldDigest(*wv, nullptr), "the override has no effect");
         printf("JSON with comments: loads, same world as without comments, differs from vanilla\n");
+    }
+
+    // Broken tag files and the macOS metadata files ("._name", AppleDouble)
+    // of a zipped folder, as a 1.21.1 server treats them (27.11.2026): a tag
+    // file that is not JSON is left out (an error in the game's log, the
+    // world loads), such a file in a registry folder stops the load of the
+    // world, __MACOSX/ is not read.
+    {
+        const QByteArray appleDouble = QByteArray("\x00\x05\x16\x07\x00\x02\x00\x00", 8)
+            + "Mac OS X        " + QByteArray(122, '\0');
+        TestPack t(work + "/robust-appledouble-tag");
+        t.meta(fmax);
+        t.file("data/probe/tags/worldgen/biome/._foo.json", appleDouble);
+        t.file("data/probe/tags/worldgen/biome/broken.json", "{\"values\": [");
+        t.file("__MACOSX/data/probe/worldgen/biome/._bar.json", appleDouble);
+        // (an overlay folder that pack.mcmeta does not name is not read)
+        t.file("unused_overlay/data/probe/worldgen/biome/._baz.json", appleDouble);
+        TestPack b(work + "/robust-appledouble-biome");
+        b.meta(fmax);
+        b.file("data/probe/worldgen/biome/._bar.json", appleDouble);
+        dp::Report rt, rb;
+        loadWorld(mc, vanilla, QStringList() << t.dir, "minecraft:normal", &rt, false);
+        loadWorld(mc, vanilla, QStringList() << b.dir, "minecraft:normal", &rb, false);
+        const QString nt = QFileInfo(t.dir).fileName(), nb = QFileInfo(b.dir).fileName();
+        CHECK(rt.ok(), "a broken tag file or a metadata file in a tags folder stops the world");
+        if (!rt.ok()) printReport(rt);
+        CHECK(hasIssue(rt, dp::Issue::Warning, nt, "#probe:._foo", "macOS metadata file"),
+            "no warning for the metadata file in the tags folder");
+        CHECK(hasIssue(rt, dp::Issue::Warning, nt, "#probe:broken", "not valid JSON"),
+            "no warning for the broken tag file");
+        CHECK(!rb.ok() && hasIssue(rb, dp::Issue::Error, nb, "probe:._bar", "macOS metadata file"),
+            "a metadata file in a registry folder does not stop the world");
+        if (rb.ok()) printReport(rb);
+        printf("broken tag files and macOS metadata files: as the game treats them\n");
     }
 
     // overlays, pack order, tags, fixed and checkerboard sources, colours
@@ -2708,6 +2858,85 @@ static int cmdPack(const QStringList& argsIn)
 //==============================================================================
 // cell: the climate and biome of one cell, next to the engine's
 //==============================================================================
+
+// The climate of whole chunks against a 26.4 server
+// (tools/biome-reference/ClimateProbe.java: the bits of the six floats of every
+// quart cell, sampled as the game fills a chunk's biomes): every value must be
+// the same float.
+static int cmdClimate(const QStringList& args)
+{
+    if (args.size() < 4)
+    {
+        printf("usage: dptest climate <vanilla data> <mc> <seed> <probe output> [pack ...]\n");
+        return 2;
+    }
+    dp::setAllowUnverifiedVersions(true);
+    const int mc = str2mc(qPrintable(args[1]));
+    const uint64_t seed = (uint64_t) args[2].toLongLong();
+    QFile f(args[3]);
+    if (!f.open(QIODevice::ReadOnly))
+    {
+        printf("cannot read %s\n", qPrintable(args[3]));
+        return 2;
+    }
+    dp::Report report;
+    std::shared_ptr<const dp::World> w = loadWorld(mc, args[0], args.mid(4), "minecraft:normal", &report);
+    for (const dp::Issue& i : report.issues)
+        printf("  [%s] %s / %s: %s\n", i.severity == dp::Issue::Error ? "ERROR" : "warning", qPrintable(i.pack),
+            qPrintable(i.id), qPrintable(i.text));
+    const int dim = w ? w->dimension("minecraft:overworld") : -1;
+    CHECK(dim >= 0 && w->dimensions()[dim].supported, "the overworld is not supported: %s",
+        dim >= 0 ? qPrintable(w->dimensions()[dim].reason) : "missing");
+    if (dim < 0 || !w->dimensions()[dim].supported)
+        return 1;
+    const dp::DimData& d = w->d()->data[dim];
+    dp::DensityState st(*w->d()->graph, d.program, seed, mc, d.legacy);
+    st.setVolume(w->dimensions()[dim].minY, w->dimensions()[dim].height);
+    static const char *names[6] = { "temperature", "humidity", "continentalness", "erosion", "depth", "weirdness" };
+    int64_t cells = 0, differ[6] = {}, shown = 0;
+    int cx = INT_MIN, cz = INT_MIN;
+    while (!f.atEnd())
+    {
+        const QList<QByteArray> p = f.readLine().trimmed().split(' ');
+        if (p.size() != 10 || p[0] != "CLIMATE")
+            continue;
+        const int x = p[1].toInt(), y = p[2].toInt(), z = p[3].toInt();
+        if (x != cx || z != cz)
+        {
+            st.evalColumn(x, z);
+            cx = x;
+            cz = z;
+        }
+        st.evalVertical(y);
+        cells++;
+        for (int k = 0; k < 6; k++)
+        {
+            const uint32_t want = (uint32_t) p[4 + k].toULongLong(nullptr, 16);
+            const float got = (float) st.value(d.outputs[k]);
+            uint32_t bits;
+            memcpy(&bits, &got, 4);
+            if (bits == want)
+                continue;
+            differ[k]++;
+            if (shown++ < 12)
+            {
+                float wf;
+                memcpy(&wf, &want, 4);
+                printf("  %s at %d %d %d: here %.9g, server %.9g\n", names[k], x, y, z, got, wf);
+            }
+        }
+    }
+    printf("%lld cells:", (long long) cells);
+    int64_t all = 0;
+    for (int k = 0; k < 6; k++)
+    {
+        printf(" %s %lld", names[k], (long long) differ[k]);
+        all += differ[k];
+    }
+    printf(" differ\n");
+    CHECK(cells > 0 && all == 0, "%lld climate values differ from the server", (long long) all);
+    return g_fail ? 1 : 0;
+}
 
 static int cmdCell(const QStringList& args)
 {
@@ -6294,6 +6523,8 @@ int main(int argc, char **argv)
         ret = cmdTerrain(args);
     else if (cmd == "pack")
         ret = cmdPack(args);
+    else if (cmd == "climate")
+        ret = cmdClimate(args);
     else if (cmd == "cell")
         ret = cmdCell(args);
     else if (cmd == "structures")

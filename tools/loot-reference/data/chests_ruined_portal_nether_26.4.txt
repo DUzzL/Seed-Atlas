@@ -1,0 +1,34 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ruined_portal_nether 1 0 16 28 1 26 43 16
+P minecraft:rupo 16 28 1 26 43 16 2 0
+C 17 29 7 minecraft:chest minecraft:chests/ruined_portal 8718418753666891198
+S ruined_portal_nether -34 15 -543 64 235 -538 73 240
+P minecraft:rupo -543 64 235 -538 73 240 2 0
+C -538 66 238 minecraft:chest minecraft:chests/ruined_portal 6753958100009504266
+W 1
+S ruined_portal_nether 19 18 306 29 287 315 36 298
+P minecraft:rupo 306 29 287 315 36 298 2 0
+S ruined_portal_nether -24 15 -392 82 240 -384 93 248
+P minecraft:rupo -392 82 240 -384 93 248 2 0
+C -392 84 246 minecraft:chest minecraft:chests/ruined_portal -896732556189445426
+W 42
+S ruined_portal_nether 16 22 247 58 352 256 65 360
+P minecraft:rupo 247 58 352 256 65 360 2 0
+C 252 59 352 minecraft:chest minecraft:chests/ruined_portal 1215821968858916816
+S ruined_portal_nether -19 11 -294 42 176 -285 49 184
+P minecraft:rupo -294 42 176 -285 49 184 2 0
+C -290 43 184 minecraft:chest minecraft:chests/ruined_portal 4933684979236732916
+W 2024
+S ruined_portal_nether 6 24 97 29 379 102 38 384
+P minecraft:rupo 97 29 379 102 38 384 2 0
+C 102 31 382 minecraft:chest minecraft:chests/ruined_portal -3373755028066599840
+S ruined_portal_nether -23 14 -368 27 224 -357 34 233
+P minecraft:rupo -368 27 224 -357 34 233 2 0
+W -7777
+S ruined_portal_nether 23 24 368 28 392 376 36 399
+P minecraft:rupo 368 28 392 376 36 399 2 0
+S ruined_portal_nether -33 13 -536 27 208 -528 38 216
+P minecraft:rupo -536 27 208 -528 38 216 2 0
+C -536 29 214 minecraft:chest minecraft:chests/ruined_portal 4491693109885174828

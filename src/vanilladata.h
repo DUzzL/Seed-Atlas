@@ -3,15 +3,16 @@
 
 // Where the vanilla data pack of a Minecraft version comes from. Datapack
 // worlds build on it (packs refer to vanilla density functions and noises),
-// and the app must not ship it. It is looked for in this order:
+// and the app must not ship it. It comes from one of two places, in this
+// order:
 //  1. a file or folder the user chose for the version (kept in the settings),
-//  2. the user's own Minecraft installation (the official launcher and some
-//     other launchers keep the game's jar of every installed version),
-//  3. a copy that was downloaded from Mojang before, with the user's consent,
+//  2. a copy that was downloaded from Mojang before, with the user's consent,
 //     into the app's cache folder.
-// The download itself is started by the user, who is asked first (see
-// fetchInfo, startDownload). Only Mojang's download hosts are contacted
-// (allowedHost), also for redirects.
+// The app never looks for game files in the folders of other programs (a
+// Minecraft launcher, for example). The download itself is started by the
+// user, who is asked first (see fetchInfo, startDownload). Only Mojang's
+// download hosts are contacted (allowedHost), also for redirects, and the
+// answers are limited in size (the lists and the file, see vanilladata.cpp).
 
 #include <QObject>
 #include <QString>
@@ -25,10 +26,9 @@ class QUrl;
 
 struct VanillaSource
 {
-    enum Kind { None, Chosen, Installation, Downloaded };
+    enum Kind { None, Chosen, Downloaded };
     Kind kind = None;
     QString path;       // jar, zip or folder; empty if kind is None
-    QString detail;     // for Installation: the launcher it was found in
 };
 
 class VanillaData : public QObject
@@ -41,12 +41,9 @@ public:
     // The game version whose data an engine version uses ("1.21.1"); this is
     // the one a download fetches. Empty if there is none.
     static QString gameVersion(int mc);
-    // All game versions whose data is known to be right for the engine
-    // version, the preferred one first.
-    static QStringList gameVersions(int mc);
     // Whether the game's own files of the version hold its world generation
     // data (not 1.18.2: its data is in code, only the data generator writes
-    // it out). Only then can it be found in an installation or downloaded.
+    // it out). Only then can it be downloaded.
     static bool dataInGameFiles(int mc);
     // The hosts the download may contact, e.g. "piston-data.mojang.com".
     static QStringList allowedHosts();
@@ -76,12 +73,13 @@ public:
 
 public slots:
     // Asks Mojang's servers for the download of the version: its size and
-    // address. Answers with infoReady() or finished(mc, false, error). Only
+    // address, announced with infoReady(), then downloads the file (see
+    // startDownload()); a failure ends with finished(mc, false, error). Only
     // to be called once the user agreed to the download.
     void fetchInfo(int mc);
     // Downloads the file that infoReady() announced, checks it (SHA-1 and a
     // test load) and stores it in the cache folder. Reports progress() and
-    // ends with finished().
+    // ends with finished(). fetchInfo() calls it; a second call does nothing.
     void startDownload();
     void cancel();
 
@@ -96,6 +94,12 @@ signals:
 private:
     void fail(const QString& error);
     void requestVersionJson(const QString& url);
+    // A GET of one of Mojang's lists (manifest, version file): the answer is
+    // collected in listData and the transfer ends with an error as soon as
+    // it grows beyond limit bytes. done gets the whole answer.
+    void getList(const QString& url, qint64 limit, void (VanillaData::*done)(const QByteArray&));
+    void manifestArrived(const QByteArray& data);
+    void versionJsonArrived(const QByteArray& data);
     void finishDownload();
     // https and one of allowedHosts() (test runs: also the host of their
     // own manifest address)
@@ -110,6 +114,9 @@ private:
     QString clientUrl;
     QString clientSha1;
     qint64 clientSize = 0;
+    qint64 fileReceived = 0;    // bytes of the file so far
+    QByteArray listData;        // the answer of the list being fetched
+    QString wantedVersion;      // the game version of the running fetch
 #if WITH_NETWORK
     QNetworkAccessManager *network = nullptr;
     QNetworkReply *reply = nullptr;

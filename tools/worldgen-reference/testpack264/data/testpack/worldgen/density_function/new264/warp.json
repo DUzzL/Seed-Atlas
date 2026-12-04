@@ -1,0 +1,92 @@
+{
+  "left": {
+    "input": {
+      "input": {
+        "noise": "testpack:plain",
+        "type": "minecraft:noise",
+        "xz_scale": 0.31,
+        "y_scale": 0.27
+      },
+      "type": "minecraft:upscale",
+      "x": {
+        "cell_size": 8,
+        "mode": "interpolate_linear"
+      },
+      "y": {
+        "cell_size": 8,
+        "mode": "interpolate_cubic"
+      },
+      "z": {
+        "cell_size": 8,
+        "mode": "interpolate_linear"
+      }
+    },
+    "offset_x": 37.0,
+    "offset_y": -5.0,
+    "offset_z": -11.0,
+    "type": "minecraft:domain_warp"
+  },
+  "right": {
+    "left": {
+      "input": {
+        "noise": "testpack:plain",
+        "type": "minecraft:noise",
+        "xz_scale": 0.31,
+        "y_scale": 0.27
+      },
+      "offset_x": {
+        "left": 60.0,
+        "right": {
+          "noise": "testpack:plain",
+          "type": "minecraft:noise",
+          "xz_scale": 0.5,
+          "y_scale": 0.0
+        },
+        "type": "minecraft:mul"
+      },
+      "offset_y": {
+        "left": -9.5,
+        "right": {
+          "noise": "testpack:raw",
+          "type": "minecraft:noise",
+          "xz_scale": 0.7,
+          "y_scale": 0.3
+        },
+        "type": "minecraft:mul"
+      },
+      "offset_z": {
+        "left": 45.0,
+        "right": {
+          "noise": "testpack:raw",
+          "type": "minecraft:noise",
+          "xz_scale": 0.4,
+          "y_scale": 0.0
+        },
+        "type": "minecraft:mul"
+      },
+      "type": "minecraft:domain_warp"
+    },
+    "right": {
+      "input": {
+        "noise": "testpack:raw",
+        "type": "minecraft:noise",
+        "xz_scale": 0.23,
+        "y_scale": 0.0
+      },
+      "offset_x": {
+        "left": -70.0,
+        "right": {
+          "noise": "testpack:plain",
+          "type": "minecraft:noise",
+          "xz_scale": 0.2,
+          "y_scale": 0.2
+        },
+        "type": "minecraft:mul"
+      },
+      "offset_y": 13.0,
+      "type": "minecraft:domain_warp"
+    },
+    "type": "minecraft:add"
+  },
+  "type": "minecraft:add"
+}

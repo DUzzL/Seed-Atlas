@@ -1,0 +1,79 @@
+# structure containers from the official 1.21.11 server jar (sha1 64bb6d763bed0a9f1d632ec347938594144943ed)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S jungle_pyramid -95 2 -1520 68 32 -1506 77 43
+P minecraft:tejp -1520 68 32 -1506 77 43 3 0
+C -1510 65 41 minecraft:chest minecraft:chests/jungle_temple 4294197131010374030
+C -1519 66 35 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -8787582948735561447
+C -1517 66 41 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -7980449029236487067
+C -1517 65 40 minecraft:chest minecraft:chests/jungle_temple -5912204598309973400
+S jungle_pyramid 295 -78 4720 64 -1248 4734 73 -1237
+P minecraft:tejp 4720 64 -1248 4734 73 -1237 3 0
+C 4723 61 -1240 minecraft:chest minecraft:chests/jungle_temple 5631189554122966144
+C 4723 62 -1239 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 2094833768527417476
+C 4721 62 -1245 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -4129613184608203572
+C 4730 61 -1239 minecraft:chest minecraft:chests/jungle_temple -3132892785526127083
+S jungle_pyramid -147 65 -2352 73 1040 -2341 82 1054
+P minecraft:tejp -2352 73 1040 -2341 82 1054 0 0
+C -2349 71 1041 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -2010785737271225186
+C -2343 70 1050 minecraft:chest minecraft:chests/jungle_temple -2569337581425596941
+C -2344 70 1043 minecraft:chest minecraft:chests/jungle_temple 4714642736582525316
+C -2343 71 1043 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 9115671184612287294
+W 1
+S jungle_pyramid 4 111 64 77 1776 78 86 1787
+P minecraft:tejp 64 77 1776 78 86 1787 3 0
+C 65 75 1779 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -798011588141616947
+C 74 74 1785 minecraft:chest minecraft:chests/jungle_temple -414447615428279055
+C 67 75 1785 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -4615400484782707174
+C 67 74 1784 minecraft:chest minecraft:chests/jungle_temple -2684116595642058787
+S jungle_pyramid -175 17 -2800 110 272 -2786 119 283
+P minecraft:tejp -2800 110 272 -2786 119 283 1 0
+C -2787 108 275 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 8481544363336771539
+C -2796 107 281 minecraft:chest minecraft:chests/jungle_temple 2441713448877544869
+C -2789 108 281 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 4333156835800233122
+C -2789 107 280 minecraft:chest minecraft:chests/jungle_temple -4137583337432854532
+W 42
+S jungle_pyramid -85 180 -1360 87 2880 -1346 96 2891
+P minecraft:tejp -1360 87 2880 -1346 96 2891 3 0
+C -1350 84 2889 minecraft:chest minecraft:chests/jungle_temple -7846099635037292833
+C -1359 85 2883 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -3319668205068554073
+C -1357 85 2889 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 1156182120431389312
+C -1357 84 2888 minecraft:chest minecraft:chests/jungle_temple -1443843992046608799
+S jungle_pyramid 329 172 5264 71 2752 5278 80 2763
+P minecraft:tejp 5264 71 2752 5278 80 2763 3 0
+C 5274 68 2761 minecraft:chest minecraft:chests/jungle_temple -3154705326240318152
+C 5265 69 2755 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -1745318309636125885
+C 5267 69 2761 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -3952763933274149880
+C 5267 68 2760 minecraft:chest minecraft:chests/jungle_temple -6934725739803055248
+S jungle_pyramid -269 37 -4304 69 592 -4293 78 606
+P minecraft:tejp -4304 69 592 -4293 78 606 0 0
+C -4295 67 595 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 2499593273913747785
+C -4296 66 595 minecraft:chest minecraft:chests/jungle_temple -2410326687150893469
+C -4295 66 602 minecraft:chest minecraft:chests/jungle_temple 689815091093664028
+C -4301 67 593 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -2799082561926107329
+W 2024
+S jungle_pyramid 142 102 2272 65 1632 2286 74 1643
+P minecraft:tejp 2272 65 1632 2286 74 1643 1 0
+C 2276 62 1641 minecraft:chest minecraft:chests/jungle_temple -868796948869975696
+C 2285 63 1635 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 9111990328796854023
+C 2283 62 1640 minecraft:chest minecraft:chests/jungle_temple -8446531039536335604
+C 2283 63 1641 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 7604734523772813628
+S jungle_pyramid -235 -216 -3760 80 -3456 -3746 89 -3445
+P minecraft:tejp -3760 80 -3456 -3746 89 -3445 3 0
+C -3757 78 -3447 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 7070263441343230889
+C -3757 77 -3448 minecraft:chest minecraft:chests/jungle_temple 6902976538955745250
+C -3759 78 -3453 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -3078958232376784337
+C -3750 77 -3447 minecraft:chest minecraft:chests/jungle_temple -6235413308740922436
+W -7777
+S jungle_pyramid -176 36 -2816 110 576 -2805 119 590
+P minecraft:tejp -2816 110 576 -2805 119 590 2 0
+C -2807 108 587 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 8461621720664312438
+C -2808 107 587 minecraft:chest minecraft:chests/jungle_temple -7831693393674553901
+C -2807 107 580 minecraft:chest minecraft:chests/jungle_temple 7808579243760419818
+C -2813 108 589 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -6667443939029726960
+S jungle_pyramid 228 98 3648 64 1568 3659 73 1582
+P minecraft:tejp 3648 64 1568 3659 73 1582 2 0
+C 3657 62 1579 minecraft:dispenser minecraft:chests/jungle_temple_dispenser -3621183160567108579
+C 3656 61 1579 minecraft:chest minecraft:chests/jungle_temple -4754851140605469088
+C 3651 62 1581 minecraft:dispenser minecraft:chests/jungle_temple_dispenser 6223958320449276203
+C 3657 61 1572 minecraft:chest minecraft:chests/jungle_temple -4870190694709085240

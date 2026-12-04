@@ -1,0 +1,2299 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S village_desert -146 37 -2389 62 570 -2258 90 674
+P minecraft:jigsaw -2336 63 592 -2320 68 600 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_1 -2336 63 592 none
+P minecraft:jigsaw -2327 64 593 -2327 66 593 -1 0
+Q minecraft:village/common/iron_golem -2327 64 593 clockwise_180
+P minecraft:jigsaw -2326 66 601 -2322 67 605 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2322 66 601 clockwise_90
+P minecraft:jigsaw -2331 62 574 -2317 81 591 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -2331 62 591 counterclockwise_90
+P minecraft:jigsaw -2336 63 595 -2330 68 599 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -2330 63 599 clockwise_180
+P minecraft:jigsaw -2325 64 592 -2325 66 592 -1 0
+Q minecraft:village/desert/villagers/unemployed -2325 64 592 counterclockwise_90
+P minecraft:jigsaw -2319 65 593 -2305 84 610 -1 0
+Q minecraft:village/desert/streets/straight_02 -2305 65 610 clockwise_180
+P minecraft:jigsaw -2321 64 599 -2321 66 599 -1 0
+Q minecraft:village/desert/villagers/unemployed -2321 64 599 counterclockwise_90
+P minecraft:jigsaw -2328 64 595 -2328 67 596 -1 0
+Q minecraft:village/desert/camel_spawn -2328 64 596 clockwise_180
+P minecraft:jigsaw -2321 64 593 -2321 66 593 -1 0
+Q minecraft:village/desert/villagers/unemployed -2321 64 593 counterclockwise_90
+P minecraft:jigsaw -2331 67 601 -2327 68 605 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2331 67 605 counterclockwise_90
+P minecraft:jigsaw -2338 66 606 -2321 85 620 -1 0
+Q minecraft:village/desert/streets/straight_02 -2338 66 620 counterclockwise_90
+P minecraft:jigsaw -2316 62 574 -2302 81 591 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -2316 62 591 counterclockwise_90
+P minecraft:jigsaw -2324 63 586 -2324 65 586 -1 0
+Q minecraft:village/common/animals/cat_tabby -2324 63 586 clockwise_180
+P minecraft:jigsaw -2326 62 577 -2322 67 582 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -2326 62 582 counterclockwise_90
+P minecraft:jigsaw -2331 62 577 -2327 67 582 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -2331 62 582 counterclockwise_90
+P minecraft:jigsaw -2330 62 587 -2326 66 591 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 -2326 62 587 clockwise_90
+P minecraft:jigsaw -2346 62 570 -2332 81 587 -1 0
+Q minecraft:village/desert/streets/straight_02 -2346 62 570 none
+P minecraft:jigsaw -2319 63 581 -2319 63 581 -1 0
+Q feature:minecraft:pile_hay -2319 63 581 clockwise_90
+P minecraft:jigsaw -2330 64 596 -2330 66 596 -1 0
+Q minecraft:village/common/animals/cat_jellie -2330 64 596 clockwise_180
+P minecraft:jigsaw -2331 64 598 -2331 66 598 -1 0
+Q minecraft:village/desert/villagers/unemployed -2331 64 598 counterclockwise_90
+P minecraft:jigsaw -2304 63 595 -2301 64 597 -1 0
+Q minecraft:village/desert/streets/straight_03 -2304 63 595 none
+P minecraft:jigsaw -2314 67 598 -2305 73 604 -1 0
+Q minecraft:village/desert/houses/desert_farm_2 -2305 67 598 clockwise_90
+P minecraft:jigsaw -2330 64 606 -2328 65 609 -1 0
+Q minecraft:village/desert/streets/straight_03 -2330 64 609 counterclockwise_90
+P minecraft:jigsaw -2335 63 602 -2332 64 604 -1 0
+Q minecraft:village/desert/streets/straight_03 -2335 63 602 none
+P minecraft:jigsaw -2329 62 621 -2319 67 631 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -2329 62 631 counterclockwise_90
+P minecraft:jigsaw -2321 66 608 -2321 66 608 -1 0
+Q feature:minecraft:pile_hay -2321 66 608 clockwise_90
+P minecraft:jigsaw -2316 63 577 -2312 67 582 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -2316 63 577 none
+P minecraft:jigsaw -2311 63 576 -2307 68 582 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -2311 63 582 counterclockwise_90
+P minecraft:jigsaw -2307 62 585 -2302 67 591 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 -2307 62 585 none
+P minecraft:jigsaw -2311 62 592 -2307 63 596 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2307 62 592 clockwise_90
+P minecraft:jigsaw -2316 62 585 -2311 67 591 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 -2311 62 591 clockwise_180
+P minecraft:jigsaw -2301 63 583 -2287 82 589 -1 0
+Q minecraft:village/desert/streets/corner_01 -2301 63 589 counterclockwise_90
+P minecraft:jigsaw -2309 64 586 -2309 66 586 -1 0
+Q minecraft:village/common/animals/cat_calico -2309 64 586 clockwise_180
+P minecraft:jigsaw -2304 65 581 -2304 68 581 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2304 65 581 clockwise_180
+P minecraft:jigsaw -2324 63 579 -2324 65 579 -1 0
+Q minecraft:village/desert/villagers/unemployed -2324 63 579 clockwise_180
+P minecraft:jigsaw -2329 63 579 -2329 65 579 -1 0
+Q minecraft:village/desert/villagers/unemployed -2329 63 579 clockwise_180
+P minecraft:jigsaw -2328 63 589 -2328 65 589 -1 0
+Q minecraft:village/desert/villagers/unemployed -2328 63 589 counterclockwise_90
+P minecraft:jigsaw -2343 62 577 -2332 73 582 -1 0
+Q minecraft:village/desert/houses/desert_fletcher_house_1 -2343 62 582 counterclockwise_90
+P minecraft:jigsaw -2351 62 582 -2347 63 586 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2347 62 582 clockwise_90
+P minecraft:jigsaw -2334 63 587 -2334 63 587 -1 0
+Q feature:minecraft:pile_hay -2334 63 587 counterclockwise_90
+P minecraft:jigsaw -2300 63 594 -2296 64 598 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2296 63 598 clockwise_180
+P minecraft:jigsaw -2330 64 602 -2328 65 605 -1 0
+Q minecraft:village/desert/streets/straight_03 -2328 64 602 clockwise_90
+P minecraft:jigsaw -2330 63 610 -2328 64 613 -1 0
+Q minecraft:village/desert/streets/straight_03 -2328 63 610 clockwise_90
+P minecraft:jigsaw -2339 62 601 -2336 67 604 -1 0
+Q minecraft:village/desert/streets/turn_01 -2336 62 601 clockwise_90
+P minecraft:jigsaw -2325 62 617 -2323 63 620 -1 0
+Q minecraft:village/desert/streets/straight_03 -2325 62 620 counterclockwise_90
+P minecraft:jigsaw -2338 62 632 -2321 81 646 -1 0
+Q minecraft:village/desert/streets/straight_02 -2338 62 646 counterclockwise_90
+P minecraft:jigsaw -2318 62 621 -2308 67 631 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -2308 62 631 clockwise_180
+P minecraft:jigsaw -2335 62 625 -2330 67 630 -1 0
+Q minecraft:village/desert/streets/corner_02 -2335 62 630 counterclockwise_90
+P minecraft:jigsaw -2314 64 578 -2314 66 578 -1 0
+Q minecraft:village/desert/villagers/unemployed -2314 64 578 clockwise_90
+P minecraft:jigsaw -2308 64 582 -2308 66 582 -1 0
+Q minecraft:village/common/animals/cat_red -2308 64 582 none
+P minecraft:jigsaw -2310 64 581 -2310 66 581 -1 0
+Q minecraft:village/desert/villagers/unemployed -2310 64 581 counterclockwise_90
+P minecraft:jigsaw -2304 63 589 -2304 65 589 -1 0
+Q minecraft:village/desert/villagers/nitwit -2304 63 589 counterclockwise_90
+P minecraft:jigsaw -2304 63 587 -2304 65 587 -1 0
+Q minecraft:village/desert/villagers/unemployed -2304 63 587 clockwise_180
+P minecraft:jigsaw -2316 62 592 -2312 63 596 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2312 62 596 clockwise_180
+P minecraft:jigsaw -2314 63 589 -2314 65 589 -1 0
+Q minecraft:village/desert/villagers/unemployed -2314 63 589 clockwise_90
+P minecraft:jigsaw -2314 63 587 -2314 65 587 -1 0
+Q minecraft:village/desert/villagers/unemployed -2314 63 587 counterclockwise_90
+P minecraft:jigsaw -2299 63 590 -2296 68 593 -1 0
+Q minecraft:village/desert/streets/turn_01 -2299 63 590 none
+P minecraft:jigsaw -2296 68 584 -2296 70 584 -1 0
+Q minecraft:village/common/animals/cat_british -2296 68 584 none
+P minecraft:jigsaw -2356 62 582 -2352 63 586 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2352 62 582 clockwise_90
+P minecraft:jigsaw -2354 62 587 -2348 81 601 -1 0
+Q minecraft:village/desert/streets/corner_01 -2354 62 587 none
+P minecraft:jigsaw -2353 62 576 -2348 67 581 -1 0
+Q minecraft:village/desert/streets/corner_02 -2353 62 576 none
+P minecraft:jigsaw -2302 63 599 -2297 68 604 -1 0
+Q minecraft:village/desert/streets/corner_02 -2297 63 599 clockwise_90
+P minecraft:jigsaw -2295 63 593 -2281 82 610 -1 0
+Q minecraft:village/desert/streets/straight_02 -2281 63 610 clockwise_180
+P minecraft:jigsaw -2330 62 614 -2328 63 617 -1 0
+Q minecraft:village/desert/streets/straight_03 -2328 62 614 clockwise_90
+P minecraft:jigsaw -2331 62 605 -2327 63 609 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2331 62 605 none
+P minecraft:jigsaw -2340 62 597 -2337 67 600 -1 0
+Q minecraft:village/desert/streets/turn_01 -2340 62 600 counterclockwise_90
+P minecraft:jigsaw -2339 63 604 -2339 66 604 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2339 63 604 none
+P minecraft:jigsaw -2326 62 612 -2322 63 616 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2322 62 616 clockwise_180
+P minecraft:jigsaw -2322 64 641 -2322 67 641 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2322 64 641 counterclockwise_90
+P minecraft:jigsaw -2330 63 638 -2326 67 642 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 -2326 63 638 clockwise_90
+P minecraft:jigsaw -2339 65 647 -2312 84 659 -1 0
+Q minecraft:village/desert/streets/square_01 -2312 65 647 clockwise_90
+P minecraft:jigsaw -2321 64 634 -2321 64 634 -1 0
+Q feature:minecraft:pile_hay -2321 64 634 counterclockwise_90
+P minecraft:jigsaw -2331 63 633 -2326 68 637 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -2326 63 637 clockwise_180
+P minecraft:jigsaw -2309 64 623 -2309 67 623 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2309 64 623 none
+P minecraft:jigsaw -2314 63 632 -2309 68 637 -1 0
+Q minecraft:village/desert/streets/corner_02 -2309 63 637 clockwise_180
+P minecraft:jigsaw -2315 63 616 -2311 64 620 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2311 63 616 clockwise_90
+P minecraft:jigsaw -2313 64 626 -2313 67 626 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2313 64 626 counterclockwise_90
+P minecraft:jigsaw -2307 63 625 -2302 68 630 -1 0
+Q minecraft:village/desert/streets/corner_02 -2307 63 625 none
+P minecraft:jigsaw -2331 63 629 -2331 66 629 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2331 63 629 none
+P minecraft:jigsaw -2319 62 593 -2317 63 595 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2317 62 595 clockwise_180
+P minecraft:jigsaw -2296 64 593 -2296 67 593 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2296 64 593 counterclockwise_90
+P minecraft:jigsaw -2371 62 574 -2357 81 591 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -2371 62 591 counterclockwise_90
+P minecraft:jigsaw -2354 63 593 -2348 68 597 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -2348 63 593 clockwise_90
+P minecraft:jigsaw -2352 63 580 -2352 66 580 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2352 63 580 clockwise_90
+P minecraft:jigsaw -2356 62 576 -2354 67 578 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -2354 62 578 clockwise_180
+P minecraft:jigsaw -2293 64 598 -2284 69 604 -1 0
+Q minecraft:village/desert/houses/desert_weaponsmith_1 -2293 64 598 none
+P minecraft:jigsaw -2280 71 593 -2266 90 610 -1 0
+Q minecraft:village/desert/streets/straight_02 -2266 71 610 clockwise_180
+P minecraft:jigsaw -2293 64 593 -2293 64 593 -1 0
+Q feature:minecraft:pile_hay -2293 64 593 counterclockwise_90
+P minecraft:jigsaw -2286 68 594 -2286 68 594 -1 0
+Q feature:minecraft:pile_hay -2286 68 594 clockwise_90
+P minecraft:jigsaw -2330 62 618 -2328 63 620 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2328 62 618 clockwise_90
+P minecraft:jigsaw -2335 62 606 -2332 63 608 -1 0
+Q minecraft:village/desert/streets/straight_03 -2335 62 606 none
+P minecraft:jigsaw -2337 64 597 -2337 64 597 -1 0
+Q feature:minecraft:pile_hay -2337 64 597 clockwise_180
+P minecraft:jigsaw -2344 62 597 -2341 63 599 -1 0
+Q minecraft:village/desert/streets/straight_03 -2344 62 597 none
+P minecraft:jigsaw -2325 62 608 -2323 63 611 -1 0
+Q minecraft:village/desert/streets/straight_03 -2325 62 611 counterclockwise_90
+P minecraft:jigsaw -2321 62 613 -2318 63 615 -1 0
+Q minecraft:village/desert/streets/straight_03 -2321 62 613 none
+P minecraft:jigsaw -2328 64 640 -2328 66 640 -1 0
+Q minecraft:village/desert/villagers/unemployed -2328 64 640 none
+P minecraft:jigsaw -2320 67 648 -2313 72 658 -1 0
+Q minecraft:village/desert/houses/desert_fisher_1 -2320 67 648 none
+P minecraft:jigsaw -2335 65 649 -2328 69 656 -1 0
+Q minecraft:village/desert/houses/desert_butcher_shop_1 -2328 65 656 clockwise_180
+P minecraft:jigsaw -2325 65 650 -2325 65 650 -1 0
+Q feature:minecraft:patch_cactus -2325 65 650 clockwise_180
+P minecraft:jigsaw -2329 68 660 -2323 87 674 -1 0
+Q minecraft:village/desert/streets/corner_01 -2329 68 660 none
+P minecraft:jigsaw -2322 69 657 -2322 72 657 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2322 69 657 clockwise_90
+P minecraft:jigsaw -2329 64 635 -2329 66 635 -1 0
+Q minecraft:village/desert/villagers/unemployed -2329 64 635 counterclockwise_90
+P minecraft:jigsaw -2310 64 633 -2310 67 633 -1 0
+Q minecraft:village/desert/desert_lamp_1 -2310 64 633 clockwise_90
+P minecraft:jigsaw -2308 63 634 -2294 82 645 -1 0
+Q minecraft:village/desert/streets/straight_01 -2308 63 634 none
+P minecraft:jigsaw -2310 63 614 -2305 68 619 -1 0
+Q minecraft:village/desert/streets/corner_02 -2305 63 614 clockwise_90
+P minecraft:jigsaw -2319 63 616 -2316 68 619 -1 0
+Q minecraft:village/desert/streets/turn_01 -2316 63 616 clockwise_90
+P minecraft:jigsaw -2315 63 612 -2312 68 615 -1 0
+Q minecraft:village/desert/streets/turn_01 -2315 63 615 counterclockwise_90
+P minecraft:jigsaw -2304 63 631 -2302 64 633 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2302 63 631 clockwise_90
+P minecraft:jigsaw -2369 64 575 -2360 69 582 -1 0
+Q minecraft:village/desert/houses/desert_animal_pen_2 -2360 64 582 clockwise_180
+P minecraft:jigsaw -2365 62 592 -2363 63 595 -1 0
+Q minecraft:village/desert/streets/straight_03 -2363 62 592 clockwise_90
+P minecraft:jigsaw -2370 62 587 -2366 66 591 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 -2366 62 587 clockwise_90
+P minecraft:jigsaw -2386 63 570 -2372 82 587 -1 0
+Q minecraft:village/desert/streets/straight_02 -2386 63 570 none
+P minecraft:jigsaw -2364 63 586 -2364 65 586 -1 0
+Q minecraft:village/common/animals/cat_siamese -2364 63 586 clockwise_180
+P minecraft:jigsaw -2362 63 585 -2358 68 591 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -2362 63 585 none
+P minecraft:jigsaw -2265 81 594 -2261 82 598 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -2265 81 594 none
+P minecraft:jigsaw -2279 81 598 -2268 86 607 -1 0
+Q minecraft:village/desert/houses/desert_temple_2 -2268 81 598 clockwise_90
+P minecraft:jigsaw -2280 76 598 -2273 80 604 -1 0
+Q minecraft:village/desert/houses/desert_mason_1 -2273 76 598 clockwise_90
+P minecraft:jigsaw -2338 62 606 -2336 63 608 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2336 62 608 clockwise_180
+P minecraft:jigsaw -2347 62 597 -2345 67 599 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -2345 62 599 clockwise_180
+P minecraft:jigsaw -2332 64 663 -2330 65 665 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2330 64 665 clockwise_180
+P minecraft:jigsaw -2293 63 635 -2291 64 637 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2293 63 635 none
+P minecraft:jigsaw -2307 63 611 -2305 64 613 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2307 63 613 counterclockwise_90
+P minecraft:jigsaw -2319 64 613 -2317 65 615 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2319 64 615 counterclockwise_90
+P minecraft:jigsaw -2365 64 596 -2363 69 598 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -2363 64 596 clockwise_90
+P minecraft:jigsaw -2389 66 583 -2387 67 585 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2387 66 585 clockwise_180
+P minecraft:jigsaw -2260 82 595 -2258 83 597 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2260 82 595 none
+P minecraft:jigsaw -2264 82 599 -2262 83 601 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -2262 82 599 clockwise_90
+P minecraft:jigsaw -2264 83 591 -2262 88 593 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -2264 83 593 counterclockwise_90
+C -2395 -15 668 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -5349714480867637752
+C -2397 -10 675 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -3986340164534049055
+C -2305 63 586 minecraft:chest minecraft:chests/village/village_desert_house -4232513630715449532
+C -2313 63 590 minecraft:chest minecraft:chests/village/village_desert_house -787311415131344506
+C -2292 65 600 minecraft:chest minecraft:chests/village/village_weaponsmith 2765670178789318446
+C -2264 -34 631 minecraft:chest minecraft:chests/simple_dungeon 6494603090483002598
+C -2265 -34 631 minecraft:chest minecraft:chests/simple_dungeon -2334741325827644999
+W 1
+S village_desert 22 580 345 44 9207 418 83 9338
+P minecraft:jigsaw 352 67 9266 366 72 9280 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_3 352 67 9280 counterclockwise_90
+P minecraft:jigsaw 363 68 9276 363 70 9276 -1 0
+Q minecraft:village/common/iron_golem 363 68 9276 counterclockwise_90
+P minecraft:jigsaw 367 66 9254 381 67 9271 -1 0
+Q minecraft:village/desert/streets/straight_02 367 66 9254 none
+P minecraft:jigsaw 345 66 9281 362 67 9295 -1 0
+Q minecraft:village/desert/streets/straight_02 345 66 9295 counterclockwise_90
+P minecraft:jigsaw 362 68 9274 362 70 9274 -1 0
+Q minecraft:village/desert/villagers/unemployed 362 68 9274 none
+P minecraft:jigsaw 364 68 9278 364 68 9278 -1 0
+Q feature:minecraft:pile_hay 364 68 9278 clockwise_90
+P minecraft:jigsaw 356 69 9274 356 71 9274 -1 0
+Q minecraft:village/common/animals/cat_british 356 69 9274 none
+P minecraft:jigsaw 357 68 9272 357 70 9272 -1 0
+Q minecraft:village/desert/villagers/nitwit 357 68 9272 counterclockwise_90
+P minecraft:jigsaw 362 68 9277 362 70 9277 -1 0
+Q minecraft:village/desert/villagers/unemployed 362 68 9277 none
+P minecraft:jigsaw 352 68 9279 352 71 9279 -1 0
+Q minecraft:village/desert/desert_lamp_1 352 68 9279 clockwise_90
+P minecraft:jigsaw 346 67 9251 363 68 9265 -1 0
+Q minecraft:village/desert/streets/straight_02 346 67 9265 counterclockwise_90
+P minecraft:jigsaw 361 69 9271 361 71 9271 -1 0
+Q minecraft:village/common/animals/cat_black 361 69 9271 none
+P minecraft:jigsaw 360 68 9273 361 71 9273 -1 0
+Q minecraft:village/desert/camel_spawn 360 68 9273 counterclockwise_90
+P minecraft:jigsaw 382 63 9266 385 64 9269 -1 0
+Q minecraft:village/desert/streets/turn_01 382 63 9266 none
+P minecraft:jigsaw 351 66 9284 357 74 9294 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_2 357 66 9284 clockwise_90
+P minecraft:jigsaw 349 65 9296 366 66 9310 -1 0
+Q minecraft:village/desert/streets/crossroad_01 366 65 9310 clockwise_180
+P minecraft:jigsaw 361 66 9290 361 66 9290 -1 0
+Q feature:minecraft:patch_cactus 361 66 9290 none
+P minecraft:jigsaw 353 68 9251 358 73 9257 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 358 68 9257 clockwise_180
+P minecraft:jigsaw 348 68 9238 375 69 9250 -1 0
+Q minecraft:village/desert/streets/square_01 348 68 9250 counterclockwise_90
+P minecraft:jigsaw 353 68 9259 358 73 9265 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 358 68 9265 clockwise_180
+P minecraft:jigsaw 383 63 9262 386 64 9265 -1 0
+Q minecraft:village/desert/streets/turn_01 386 63 9265 clockwise_180
+P minecraft:jigsaw 378 63 9267 381 64 9269 -1 0
+Q minecraft:village/desert/streets/straight_03 378 63 9267 none
+P minecraft:jigsaw 385 64 9269 385 67 9269 -1 0
+Q minecraft:village/desert/desert_lamp_1 385 64 9269 clockwise_180
+P minecraft:jigsaw 355 69 9291 355 71 9291 -1 0
+Q minecraft:village/desert/villagers/unemployed 355 69 9291 none
+P minecraft:jigsaw 355 67 9288 355 68 9288 -1 0
+Q minecraft:village/desert/villagers/baby 355 67 9288 counterclockwise_90
+P minecraft:jigsaw 353 66 9300 357 71 9306 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 357 66 9306 clockwise_180
+P minecraft:jigsaw 356 66 9298 356 69 9298 -1 0
+Q minecraft:village/desert/desert_lamp_1 356 66 9298 none
+P minecraft:jigsaw 349 66 9311 366 67 9325 -1 0
+Q minecraft:village/desert/streets/crossroad_01 366 66 9325 clockwise_180
+P minecraft:jigsaw 367 64 9288 379 65 9315 -1 0
+Q minecraft:village/desert/streets/square_01 379 64 9315 clockwise_180
+P minecraft:jigsaw 355 69 9253 355 71 9253 -1 0
+Q minecraft:village/desert/villagers/nitwit 355 69 9253 clockwise_180
+P minecraft:jigsaw 355 69 9255 355 71 9255 -1 0
+Q minecraft:village/desert/villagers/unemployed 355 69 9255 counterclockwise_90
+P minecraft:jigsaw 351 69 9223 362 70 9237 -1 0
+Q minecraft:village/desert/streets/straight_01 362 69 9223 clockwise_90
+P minecraft:jigsaw 352 71 9238 356 76 9244 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 356 71 9244 clockwise_180
+P minecraft:jigsaw 352 70 9246 357 75 9250 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 357 70 9250 clockwise_180
+P minecraft:jigsaw 364 68 9246 369 72 9250 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 369 68 9246 clockwise_90
+P minecraft:jigsaw 364 68 9239 368 72 9243 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 364 68 9243 counterclockwise_90
+P minecraft:jigsaw 358 71 9240 358 71 9240 -1 0
+Q feature:minecraft:pile_hay 358 71 9240 counterclockwise_90
+P minecraft:jigsaw 355 69 9261 355 71 9261 -1 0
+Q minecraft:village/desert/villagers/nitwit 355 69 9261 clockwise_90
+P minecraft:jigsaw 355 69 9263 355 71 9263 -1 0
+Q minecraft:village/desert/villagers/unemployed 355 69 9263 clockwise_90
+P minecraft:jigsaw 387 63 9261 401 64 9272 -1 0
+Q minecraft:village/desert/streets/straight_01 387 63 9261 none
+P minecraft:jigsaw 374 63 9267 377 64 9269 -1 0
+Q minecraft:village/desert/streets/straight_03 377 63 9269 clockwise_180
+P minecraft:jigsaw 367 66 9316 371 67 9320 -1 0
+Q minecraft:village/desert/streets/crossroad_03 367 66 9316 none
+P minecraft:jigsaw 362 66 9320 366 70 9325 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 366 66 9325 clockwise_180
+P minecraft:jigsaw 349 66 9326 363 67 9332 -1 0
+Q minecraft:village/desert/streets/corner_01 363 66 9326 clockwise_90
+P minecraft:jigsaw 351 66 9321 357 71 9325 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 357 66 9325 clockwise_180
+P minecraft:jigsaw 356 67 9313 356 67 9313 -1 0
+Q feature:minecraft:pile_hay 356 67 9313 clockwise_90
+P minecraft:jigsaw 361 66 9311 365 83 9316 -1 0
+Q minecraft:village/desert/houses/desert_small_house_6 361 66 9316 counterclockwise_90
+P minecraft:jigsaw 361 67 9318 361 69 9318 -1 0
+Q minecraft:village/common/animals/cat_persian 361 67 9318 clockwise_180
+P minecraft:jigsaw 367 65 9294 371 70 9299 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 371 65 9299 clockwise_180
+P minecraft:jigsaw 375 65 9293 379 70 9299 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 375 65 9299 counterclockwise_90
+P minecraft:jigsaw 375 64 9306 379 68 9311 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 379 64 9311 clockwise_180
+P minecraft:jigsaw 367 64 9307 371 81 9312 -1 0
+Q minecraft:village/desert/houses/desert_small_house_6 371 64 9307 clockwise_90
+P minecraft:jigsaw 369 65 9305 369 68 9305 -1 0
+Q minecraft:village/desert/desert_lamp_1 369 65 9305 clockwise_180
+P minecraft:jigsaw 380 64 9288 392 65 9315 -1 0
+Q minecraft:village/desert/streets/square_01 392 64 9315 clockwise_180
+P minecraft:jigsaw 352 71 9207 370 72 9222 -1 0
+Q minecraft:village/desert/streets/square_02 352 71 9222 counterclockwise_90
+P minecraft:jigsaw 362 71 9224 362 74 9224 -1 0
+Q minecraft:village/desert/desert_lamp_1 362 71 9224 none
+P minecraft:jigsaw 354 72 9227 358 77 9233 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 358 72 9233 clockwise_180
+P minecraft:jigsaw 354 71 9248 354 73 9248 -1 0
+Q minecraft:village/desert/villagers/unemployed 354 71 9248 clockwise_180
+P minecraft:jigsaw 368 69 9248 368 71 9248 -1 0
+Q minecraft:village/desert/villagers/unemployed 368 69 9248 clockwise_180
+P minecraft:jigsaw 366 69 9241 366 71 9241 -1 0
+Q minecraft:village/desert/villagers/unemployed 366 69 9241 clockwise_180
+P minecraft:jigsaw 388 64 9265 394 70 9271 -1 0
+Q minecraft:village/desert/houses/desert_cartographer_house_1 394 64 9265 clockwise_90
+P minecraft:jigsaw 400 64 9261 400 67 9261 -1 0
+Q minecraft:village/desert/desert_lamp_1 400 64 9261 clockwise_180
+P minecraft:jigsaw 402 63 9259 407 64 9264 -1 0
+Q minecraft:village/desert/streets/corner_02 407 63 9259 clockwise_90
+P minecraft:jigsaw 369 64 9266 373 65 9270 -1 0
+Q minecraft:village/desert/streets/crossroad_03 373 64 9266 clockwise_90
+P minecraft:jigsaw 372 66 9317 386 67 9323 -1 0
+Q minecraft:village/desert/streets/corner_01 372 66 9323 counterclockwise_90
+P minecraft:jigsaw 368 66 9321 370 67 9324 -1 0
+Q minecraft:village/desert/streets/straight_03 370 66 9321 clockwise_90
+P minecraft:jigsaw 364 67 9324 364 69 9324 -1 0
+Q minecraft:village/desert/villagers/nitwit 364 67 9324 none
+P minecraft:jigsaw 364 66 9330 367 67 9332 -1 0
+Q minecraft:village/desert/streets/straight_03 364 66 9330 none
+P minecraft:jigsaw 358 68 9331 358 70 9331 -1 0
+Q minecraft:village/common/animals/cat_black 358 68 9331 none
+P minecraft:jigsaw 362 67 9328 362 67 9328 -1 0
+Q feature:minecraft:patch_cactus 362 67 9328 none
+P minecraft:jigsaw 353 68 9326 357 73 9332 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 357 68 9332 clockwise_180
+P minecraft:jigsaw 356 67 9324 356 69 9324 -1 0
+Q minecraft:village/desert/villagers/nitwit 356 67 9324 clockwise_180
+P minecraft:jigsaw 364 67 9314 364 68 9314 -1 0
+Q minecraft:village/desert/villagers/baby 364 67 9314 clockwise_90
+P minecraft:jigsaw 368 66 9296 368 68 9296 -1 0
+Q minecraft:village/desert/villagers/nitwit 368 66 9296 clockwise_180
+P minecraft:jigsaw 378 66 9299 378 68 9299 -1 0
+Q minecraft:village/common/animals/cat_siamese 378 66 9299 none
+P minecraft:jigsaw 376 66 9298 376 68 9298 -1 0
+Q minecraft:village/desert/villagers/unemployed 376 66 9298 clockwise_90
+P minecraft:jigsaw 377 65 9310 377 66 9310 -1 0
+Q minecraft:village/desert/villagers/baby 377 65 9310 none
+P minecraft:jigsaw 368 65 9309 368 67 9309 -1 0
+Q minecraft:village/desert/villagers/unemployed 368 65 9309 clockwise_90
+P minecraft:jigsaw 383 64 9294 387 69 9299 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 387 64 9299 clockwise_180
+P minecraft:jigsaw 393 56 9302 398 57 9307 -1 0
+Q minecraft:village/desert/streets/corner_02 393 56 9302 none
+P minecraft:jigsaw 367 44 9291 379 45 9318 -1 0
+Q minecraft:village/desert/streets/square_01 367 44 9291 none
+P minecraft:jigsaw 354 73 9207 364 78 9214 -1 0
+Q minecraft:village/desert/houses/desert_fisher_1 354 73 9214 counterclockwise_90
+P minecraft:jigsaw 352 76 9215 356 81 9221 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 356 76 9221 clockwise_180
+P minecraft:jigsaw 394 65 9270 394 67 9270 -1 0
+Q minecraft:village/common/animals/cat_siamese 394 65 9270 clockwise_180
+P minecraft:jigsaw 391 64 9246 418 65 9258 -1 0
+Q minecraft:village/desert/streets/square_01 418 64 9246 clockwise_90
+P minecraft:jigsaw 403 64 9260 403 67 9260 -1 0
+Q minecraft:village/desert/desert_lamp_1 403 64 9260 clockwise_90
+P minecraft:jigsaw 370 64 9271 372 65 9274 -1 0
+Q minecraft:village/desert/streets/straight_03 370 64 9274 counterclockwise_90
+P minecraft:jigsaw 371 66 9324 377 67 9338 -1 0
+Q minecraft:village/desert/streets/corner_01 371 66 9324 none
+P minecraft:jigsaw 377 67 9318 377 69 9318 -1 0
+Q minecraft:village/common/animals/cat_calico 377 67 9318 none
+P minecraft:jigsaw 373 67 9321 373 67 9321 -1 0
+Q feature:minecraft:pile_hay 373 67 9321 clockwise_90
+P minecraft:jigsaw 378 67 9317 382 72 9323 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 378 67 9317 none
+P minecraft:jigsaw 367 66 9325 370 67 9328 -1 0
+Q minecraft:village/desert/streets/turn_01 367 66 9325 none
+P minecraft:jigsaw 368 66 9330 370 67 9332 -1 0
+Q minecraft:village/desert/terminators/terminator_01 368 66 9330 none
+P minecraft:jigsaw 384 65 9296 384 67 9296 -1 0
+Q minecraft:village/desert/villagers/unemployed 384 65 9296 clockwise_180
+P minecraft:jigsaw 393 64 9308 398 65 9313 -1 0
+Q minecraft:village/desert/streets/corner_02 398 64 9308 clockwise_90
+P minecraft:jigsaw 388 56 9301 392 57 9305 -1 0
+Q minecraft:village/desert/streets/crossroad_03 388 56 9301 none
+P minecraft:jigsaw 367 47 9307 379 53 9317 -1 0
+Q minecraft:village/desert/houses/desert_large_farm_1 379 47 9307 clockwise_90
+P minecraft:jigsaw 363 74 9214 363 76 9214 -1 0
+Q minecraft:village/common/animals/cat_black 363 74 9214 counterclockwise_90
+P minecraft:jigsaw 405 64 9243 407 65 9245 -1 0
+Q minecraft:village/desert/terminators/terminator_02 405 64 9245 counterclockwise_90
+P minecraft:jigsaw 370 64 9275 372 65 9277 -1 0
+Q minecraft:village/desert/terminators/terminator_01 372 64 9275 clockwise_90
+P minecraft:jigsaw 364 66 9326 366 67 9328 -1 0
+Q minecraft:village/desert/terminators/terminator_02 366 66 9328 clockwise_180
+P minecraft:jigsaw 396 65 9305 398 66 9307 -1 0
+Q minecraft:village/desert/terminators/terminator_01 396 65 9307 counterclockwise_90
+P minecraft:jigsaw 389 51 9298 391 52 9300 -1 0
+Q minecraft:village/desert/terminators/terminator_01 389 51 9300 counterclockwise_90
+P minecraft:jigsaw 385 53 9302 387 54 9304 -1 0
+Q minecraft:village/desert/terminators/terminator_01 387 53 9304 clockwise_180
+P minecraft:jigsaw 389 56 9306 391 57 9308 -1 0
+Q minecraft:village/desert/terminators/terminator_02 391 56 9306 clockwise_90
+C 344 -14 9331 minecraft:chest minecraft:chests/trial_chambers/entrance -4058810368664923294
+C 339 -14 9331 minecraft:chest minecraft:chests/trial_chambers/entrance -183927478763566446
+C 356 69 9256 minecraft:chest minecraft:chests/village/village_desert_house 6261392530243741806
+C 356 69 9264 minecraft:chest minecraft:chests/village/village_desert_house 4600665460268497684
+C 354 69 9292 minecraft:chest minecraft:chests/village/village_desert_house -1743243334409623190
+C 363 79 9313 minecraft:chest minecraft:chests/village/village_desert_house -690955806568204947
+C 369 77 9310 minecraft:chest minecraft:chests/village/village_desert_house 7211625214830619125
+C 418 10 9256 minecraft:chest minecraft:chests/simple_dungeon 4848874670556653439
+C 418 10 9252 minecraft:chest minecraft:chests/simple_dungeon -4365230723003048985
+S village_desert -704 -234 -11268 67 -3760 -11227 90 -3666
+P minecraft:jigsaw -11264 70 -3744 -11248 75 -3736 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_1 -11264 70 -3744 none
+P minecraft:jigsaw -11253 71 -3744 -11253 73 -3744 -1 0
+Q minecraft:village/desert/villagers/unemployed -11253 71 -3744 clockwise_90
+P minecraft:jigsaw -11266 70 -3735 -11249 89 -3721 -1 0
+Q minecraft:village/desert/streets/straight_02 -11266 70 -3721 counterclockwise_90
+P minecraft:jigsaw -11264 70 -3742 -11258 75 -3738 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -11258 70 -3738 clockwise_180
+P minecraft:jigsaw -11255 72 -3738 -11255 74 -3738 -1 0
+Q minecraft:village/common/animals/cat_white -11255 72 -3738 none
+P minecraft:jigsaw -11256 71 -3741 -11256 74 -3740 -1 0
+Q minecraft:village/desert/camel_spawn -11256 71 -3740 clockwise_180
+P minecraft:jigsaw -11260 70 -3760 -11242 89 -3745 -1 0
+Q minecraft:village/desert/streets/square_02 -11260 70 -3745 counterclockwise_90
+P minecraft:jigsaw -11249 71 -3737 -11249 72 -3737 -1 0
+Q minecraft:village/desert/villagers/baby -11249 71 -3737 counterclockwise_90
+P minecraft:jigsaw -11247 69 -3744 -11242 74 -3739 -1 0
+Q minecraft:village/desert/streets/corner_02 -11242 69 -3744 clockwise_90
+P minecraft:jigsaw -11249 71 -3743 -11249 73 -3743 -1 0
+Q minecraft:village/desert/villagers/unemployed -11249 71 -3743 counterclockwise_90
+P minecraft:jigsaw -11255 71 -3743 -11255 73 -3743 -1 0
+Q minecraft:village/common/iron_golem -11255 71 -3743 clockwise_90
+P minecraft:jigsaw -11260 70 -3733 -11254 75 -3724 -1 0
+Q minecraft:village/desert/houses/desert_weaponsmith_1 -11254 70 -3733 clockwise_90
+P minecraft:jigsaw -11250 70 -3726 -11250 70 -3726 -1 0
+Q feature:minecraft:patch_cactus -11250 70 -3726 counterclockwise_90
+P minecraft:jigsaw -11262 69 -3720 -11245 88 -3706 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -11245 69 -3706 clockwise_180
+P minecraft:jigsaw -11258 71 -3741 -11258 73 -3741 -1 0
+Q minecraft:village/common/animals/cat_tabby -11258 71 -3741 none
+P minecraft:jigsaw -11259 71 -3739 -11259 73 -3739 -1 0
+Q minecraft:village/desert/villagers/unemployed -11259 71 -3739 counterclockwise_90
+P minecraft:jigsaw -11252 70 -3749 -11252 73 -3749 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11252 70 -3749 counterclockwise_90
+P minecraft:jigsaw -11260 70 -3752 -11256 75 -3746 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -11256 70 -3746 clockwise_180
+P minecraft:jigsaw -11248 70 -3755 -11242 76 -3749 -1 0
+Q minecraft:village/desert/houses/desert_cartographer_house_1 -11248 70 -3755 none
+P minecraft:jigsaw -11250 70 -3745 -11250 70 -3745 -1 0
+Q feature:minecraft:pile_hay -11250 70 -3745 none
+P minecraft:jigsaw -11258 70 -3716 -11254 75 -3710 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -11254 70 -3710 clockwise_180
+P minecraft:jigsaw -11266 69 -3705 -11249 88 -3691 -1 0
+Q minecraft:village/desert/streets/straight_02 -11266 69 -3691 counterclockwise_90
+P minecraft:jigsaw -11244 68 -3718 -11234 73 -3708 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -11234 68 -3718 clockwise_90
+P minecraft:jigsaw -11255 70 -3718 -11255 73 -3718 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11255 70 -3718 none
+P minecraft:jigsaw -11250 69 -3713 -11250 71 -3713 -1 0
+Q minecraft:village/common/animals/cat_ragdoll -11250 69 -3713 clockwise_90
+P minecraft:jigsaw -11243 71 -3755 -11243 73 -3755 -1 0
+Q minecraft:village/common/animals/cat_tabby -11243 71 -3755 none
+P minecraft:jigsaw -11264 71 -3702 -11254 77 -3693 -1 0
+Q minecraft:village/desert/houses/desert_temple_1 -11254 71 -3693 clockwise_180
+P minecraft:jigsaw -11254 71 -3690 -11251 76 -3687 -1 0
+Q minecraft:village/desert/streets/turn_01 -11254 71 -3690 none
+P minecraft:jigsaw -11250 71 -3696 -11250 74 -3696 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11250 71 -3696 none
+P minecraft:jigsaw -11249 71 -3703 -11249 74 -3703 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11249 71 -3703 none
+P minecraft:jigsaw -11241 69 -3707 -11230 88 -3693 -1 0
+Q minecraft:village/desert/streets/straight_01 -11241 69 -3693 counterclockwise_90
+P minecraft:jigsaw -11241 68 -3723 -11237 69 -3719 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -11241 68 -3719 counterclockwise_90
+P minecraft:jigsaw -11233 69 -3714 -11230 74 -3711 -1 0
+Q minecraft:village/desert/streets/turn_01 -11233 69 -3711 counterclockwise_90
+P minecraft:jigsaw -11251 72 -3687 -11251 75 -3687 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11251 72 -3687 clockwise_180
+P minecraft:jigsaw -11260 71 -3689 -11255 76 -3684 -1 0
+Q minecraft:village/desert/streets/corner_02 -11260 71 -3684 counterclockwise_90
+P minecraft:jigsaw -11237 69 -3703 -11231 75 -3694 -1 0
+Q minecraft:village/desert/houses/desert_farm_2 -11237 69 -3703 none
+P minecraft:jigsaw -11241 71 -3694 -11241 71 -3694 -1 0
+Q feature:minecraft:pile_hay -11241 71 -3694 none
+P minecraft:jigsaw -11241 70 -3706 -11241 73 -3706 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11241 70 -3706 none
+P minecraft:jigsaw -11241 70 -3692 -11238 75 -3689 -1 0
+Q minecraft:village/desert/streets/turn_01 -11241 70 -3692 none
+P minecraft:jigsaw -11244 69 -3734 -11234 74 -3724 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -11244 69 -3724 counterclockwise_90
+P minecraft:jigsaw -11244 68 -3722 -11242 69 -3720 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -11242 68 -3720 clockwise_180
+P minecraft:jigsaw -11236 69 -3722 -11233 70 -3720 -1 0
+Q minecraft:village/desert/streets/straight_03 -11236 69 -3722 none
+P minecraft:jigsaw -11230 69 -3714 -11230 72 -3714 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11230 69 -3714 clockwise_180
+P minecraft:jigsaw -11232 68 -3710 -11230 73 -3708 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -11230 68 -3710 clockwise_90
+P minecraft:jigsaw -11256 72 -3685 -11256 72 -3685 -1 0
+Q feature:minecraft:pile_hay -11256 72 -3685 clockwise_90
+P minecraft:jigsaw -11268 71 -3683 -11257 90 -3669 -1 0
+Q minecraft:village/desert/streets/straight_01 -11257 71 -3683 clockwise_90
+P minecraft:jigsaw -11247 70 -3694 -11242 75 -3689 -1 0
+Q minecraft:village/desert/streets/corner_02 -11242 70 -3689 clockwise_180
+P minecraft:jigsaw -11241 69 -3749 -11230 88 -3735 -1 0
+Q minecraft:village/desert/streets/straight_01 -11241 69 -3735 counterclockwise_90
+P minecraft:jigsaw -11243 70 -3733 -11243 73 -3733 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11243 70 -3733 none
+P minecraft:jigsaw -11239 70 -3729 -11239 73 -3729 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11239 70 -3729 none
+P minecraft:jigsaw -11236 70 -3725 -11236 70 -3725 -1 0
+Q feature:minecraft:patch_cactus -11236 70 -3725 clockwise_180
+P minecraft:jigsaw -11233 68 -3730 -11230 69 -3728 -1 0
+Q minecraft:village/desert/streets/straight_03 -11230 68 -3728 clockwise_180
+P minecraft:jigsaw -11248 69 -3731 -11245 74 -3728 -1 0
+Q minecraft:village/desert/streets/turn_01 -11245 69 -3731 clockwise_90
+P minecraft:jigsaw -11232 68 -3723 -11229 73 -3720 -1 0
+Q minecraft:village/desert/streets/turn_01 -11232 68 -3723 none
+P minecraft:jigsaw -11232 69 -3708 -11232 72 -3708 -1 0
+Q minecraft:village/desert/desert_lamp_1 -11232 69 -3708 counterclockwise_90
+P minecraft:jigsaw -11260 69 -3668 -11258 70 -3666 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -11258 69 -3668 clockwise_90
+P minecraft:jigsaw -11247 70 -3697 -11245 75 -3695 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -11247 70 -3695 counterclockwise_90
+P minecraft:jigsaw -11240 68 -3752 -11238 73 -3750 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -11240 68 -3750 counterclockwise_90
+P minecraft:jigsaw -11229 67 -3730 -11227 68 -3728 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -11229 67 -3730 none
+P minecraft:jigsaw -11248 69 -3734 -11246 74 -3732 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -11248 69 -3732 counterclockwise_90
+P minecraft:jigsaw -11231 68 -3726 -11229 69 -3724 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -11231 68 -3724 counterclockwise_90
+E -11279 -47 -3733 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -4867967923735607660
+C -11256 71 -3732 minecraft:chest minecraft:chests/village/village_weaponsmith 3896315230512893402
+C -11255 72 -3701 minecraft:chest minecraft:chests/village/village_temple -6713040424491876427
+E -11250 -38 -3672 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 3710718090714505903
+E -11239 -40 -3729 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 3750528499475350156
+C -11218 -37 -3670 minecraft:chest minecraft:chests/simple_dungeon -1326770496421173982
+C -11218 -37 -3671 minecraft:chest minecraft:chests/simple_dungeon -7579096728589384064
+W 42
+S village_desert -100 -112 -1671 60 -1851 -1561 75 -1728
+P minecraft:jigsaw -1614 68 -1792 -1600 73 -1778 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_3 -1600 68 -1792 clockwise_90
+P minecraft:jigsaw -1609 69 -1785 -1608 72 -1785 -1 0
+Q minecraft:village/desert/camel_spawn -1608 69 -1785 clockwise_90
+P minecraft:jigsaw -1605 69 -1784 -1605 71 -1784 -1 0
+Q minecraft:village/desert/villagers/unemployed -1605 69 -1784 clockwise_90
+P minecraft:jigsaw -1616 67 -1807 -1605 68 -1793 -1 0
+Q minecraft:village/desert/streets/straight_01 -1605 67 -1807 clockwise_90
+P minecraft:jigsaw -1610 69 -1786 -1610 71 -1786 -1 0
+Q minecraft:village/desert/villagers/unemployed -1610 69 -1786 clockwise_90
+P minecraft:jigsaw -1611 69 -1788 -1611 71 -1788 -1 0
+Q minecraft:village/common/iron_golem -1611 69 -1788 clockwise_90
+P minecraft:jigsaw -1619 68 -1782 -1615 69 -1778 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1615 68 -1782 clockwise_90
+P minecraft:jigsaw -1611 69 -1779 -1611 69 -1779 -1 0
+Q feature:minecraft:patch_cactus -1611 69 -1779 none
+P minecraft:jigsaw -1610 69 -1789 -1610 71 -1789 -1 0
+Q minecraft:village/desert/villagers/nitwit -1610 69 -1789 clockwise_180
+P minecraft:jigsaw -1623 68 -1777 -1596 69 -1765 -1 0
+Q minecraft:village/desert/streets/square_01 -1596 68 -1777 clockwise_90
+P minecraft:jigsaw -1604 70 -1786 -1604 72 -1786 -1 0
+Q minecraft:village/common/animals/cat_ragdoll -1604 70 -1786 clockwise_90
+P minecraft:jigsaw -1614 64 -1825 -1600 65 -1808 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -1614 64 -1808 counterclockwise_90
+P minecraft:jigsaw -1614 67 -1797 -1609 72 -1793 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -1609 67 -1797 clockwise_90
+P minecraft:jigsaw -1621 68 -1788 -1616 69 -1783 -1 0
+Q minecraft:village/desert/streets/corner_02 -1621 68 -1788 none
+P minecraft:jigsaw -1623 67 -1782 -1620 68 -1779 -1 0
+Q minecraft:village/desert/streets/turn_01 -1620 67 -1782 clockwise_90
+P minecraft:jigsaw -1604 69 -1772 -1597 73 -1765 -1 0
+Q minecraft:village/desert/houses/desert_butcher_shop_1 -1604 69 -1772 none
+P minecraft:jigsaw -1619 70 -1772 -1612 74 -1765 -1 0
+Q minecraft:village/desert/houses/desert_butcher_shop_1 -1612 70 -1765 clockwise_180
+P minecraft:jigsaw -1610 68 -1764 -1607 69 -1761 -1 0
+Q minecraft:village/desert/streets/turn_01 -1610 68 -1764 none
+P minecraft:jigsaw -1605 68 -1777 -1601 72 -1773 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 -1601 68 -1777 clockwise_90
+P minecraft:jigsaw -1606 69 -1767 -1606 72 -1767 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1606 69 -1767 clockwise_180
+P minecraft:jigsaw -1609 63 -1807 -1605 64 -1803 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1609 63 -1803 counterclockwise_90
+P minecraft:jigsaw -1613 64 -1814 -1609 69 -1808 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -1609 64 -1808 clockwise_180
+P minecraft:jigsaw -1599 64 -1816 -1596 65 -1814 -1 0
+Q minecraft:village/desert/streets/straight_03 -1596 64 -1814 clockwise_180
+P minecraft:jigsaw -1605 64 -1814 -1601 69 -1808 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -1605 64 -1814 none
+P minecraft:jigsaw -1632 63 -1822 -1615 64 -1808 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -1615 63 -1808 clockwise_180
+P minecraft:jigsaw -1607 64 -1813 -1607 66 -1813 -1 0
+Q minecraft:village/common/animals/cat_persian -1607 64 -1813 clockwise_180
+P minecraft:jigsaw -1612 68 -1794 -1612 70 -1794 -1 0
+Q minecraft:village/desert/villagers/unemployed -1612 68 -1794 none
+P minecraft:jigsaw -1626 66 -1789 -1622 67 -1785 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1626 66 -1789 none
+P minecraft:jigsaw -1620 68 -1784 -1620 71 -1784 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1620 68 -1784 clockwise_90
+P minecraft:jigsaw -1623 68 -1779 -1623 71 -1779 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1623 68 -1779 clockwise_90
+P minecraft:jigsaw -1598 70 -1766 -1598 72 -1766 -1 0
+Q minecraft:village/common/animals/pigs_1 -1598 70 -1766 none
+P minecraft:jigsaw -1618 71 -1771 -1618 73 -1771 -1 0
+Q minecraft:village/common/animals/sheep_2 -1618 71 -1771 none
+P minecraft:jigsaw -1607 69 -1761 -1607 69 -1761 -1 0
+Q feature:minecraft:patch_cactus -1607 69 -1761 counterclockwise_90
+P minecraft:jigsaw -1615 69 -1764 -1611 70 -1760 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1611 69 -1760 clockwise_180
+P minecraft:jigsaw -1603 69 -1774 -1603 71 -1774 -1 0
+Q minecraft:village/desert/villagers/unemployed -1603 69 -1774 counterclockwise_90
+P minecraft:jigsaw -1613 64 -1806 -1610 65 -1804 -1 0
+Q minecraft:village/desert/streets/straight_03 -1610 64 -1804 clockwise_180
+P minecraft:jigsaw -1604 65 -1806 -1599 66 -1801 -1 0
+Q minecraft:village/desert/streets/corner_02 -1604 65 -1806 none
+P minecraft:jigsaw -1595 66 -1818 -1581 67 -1801 -1 0
+Q minecraft:village/desert/streets/straight_02 -1581 66 -1801 clockwise_180
+P minecraft:jigsaw -1621 64 -1821 -1615 69 -1817 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -1621 64 -1817 counterclockwise_90
+P minecraft:jigsaw -1621 63 -1813 -1615 68 -1808 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 -1615 63 -1813 clockwise_90
+P minecraft:jigsaw -1625 64 -1820 -1625 64 -1820 -1 0
+Q feature:minecraft:pile_hay -1625 64 -1820 clockwise_90
+P minecraft:jigsaw -1631 63 -1837 -1620 64 -1823 -1 0
+Q minecraft:village/desert/streets/straight_01 -1620 63 -1837 clockwise_90
+P minecraft:jigsaw -1620 64 -1815 -1620 66 -1815 -1 0
+Q minecraft:village/common/animals/cat_white -1620 64 -1815 clockwise_90
+P minecraft:jigsaw -1631 64 -1819 -1624 69 -1810 -1 0
+Q minecraft:village/desert/houses/desert_animal_pen_2 -1624 64 -1819 clockwise_90
+P minecraft:jigsaw -1623 63 -1807 -1618 64 -1802 -1 0
+Q minecraft:village/desert/streets/corner_02 -1618 63 -1802 clockwise_180
+P minecraft:jigsaw -1641 63 -1794 -1627 64 -1777 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -1627 63 -1794 clockwise_90
+P minecraft:jigsaw -1625 63 -1793 -1622 64 -1790 -1 0
+Q minecraft:village/desert/streets/turn_01 -1622 63 -1790 clockwise_180
+P minecraft:jigsaw -1621 65 -1789 -1617 66 -1785 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1621 65 -1789 none
+P minecraft:jigsaw -1626 65 -1784 -1622 66 -1780 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1626 65 -1780 counterclockwise_90
+P minecraft:jigsaw -1625 67 -1759 -1598 68 -1747 -1 0
+Q minecraft:village/desert/streets/square_01 -1625 67 -1747 counterclockwise_90
+P minecraft:jigsaw -1619 69 -1764 -1616 70 -1761 -1 0
+Q minecraft:village/desert/streets/turn_01 -1616 69 -1764 clockwise_90
+P minecraft:jigsaw -1617 63 -1806 -1614 64 -1804 -1 0
+Q minecraft:village/desert/streets/straight_03 -1617 63 -1806 none
+P minecraft:jigsaw -1603 68 -1802 -1603 68 -1802 -1 0
+Q feature:minecraft:patch_cactus -1603 68 -1802 clockwise_180
+P minecraft:jigsaw -1601 68 -1800 -1599 69 -1797 -1 0
+Q minecraft:village/desert/streets/straight_03 -1601 68 -1797 counterclockwise_90
+P minecraft:jigsaw -1592 70 -1813 -1585 74 -1806 -1 0
+Q minecraft:village/desert/houses/desert_butcher_shop_1 -1585 70 -1813 clockwise_90
+P minecraft:jigsaw -1580 70 -1830 -1568 71 -1803 -1 0
+Q minecraft:village/desert/streets/square_01 -1568 70 -1803 clockwise_180
+P minecraft:jigsaw -1599 67 -1816 -1596 68 -1814 -1 0
+Q minecraft:village/desert/streets/straight_03 -1596 67 -1814 clockwise_180
+P minecraft:jigsaw -1593 69 -1818 -1593 72 -1818 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1593 69 -1818 clockwise_90
+P minecraft:jigsaw -1586 70 -1817 -1586 73 -1817 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1586 70 -1817 clockwise_180
+P minecraft:jigsaw -1619 64 -1810 -1619 66 -1810 -1 0
+Q minecraft:village/desert/villagers/unemployed -1619 64 -1810 clockwise_180
+P minecraft:jigsaw -1617 64 -1810 -1617 66 -1810 -1 0
+Q minecraft:village/desert/villagers/unemployed -1617 64 -1810 none
+P minecraft:jigsaw -1620 64 -1824 -1620 64 -1824 -1 0
+Q feature:minecraft:patch_cactus -1620 64 -1824 counterclockwise_90
+P minecraft:jigsaw -1626 64 -1844 -1612 65 -1838 -1 0
+Q minecraft:village/desert/streets/corner_01 -1626 64 -1838 counterclockwise_90
+P minecraft:jigsaw -1631 63 -1830 -1624 67 -1824 -1 0
+Q minecraft:village/desert/houses/desert_small_house_7 -1624 63 -1824 clockwise_180
+P minecraft:jigsaw -1627 65 -1813 -1627 67 -1813 -1 0
+Q minecraft:village/common/animals/cows_1 -1627 65 -1813 clockwise_90
+P minecraft:jigsaw -1634 63 -1785 -1627 67 -1778 -1 0
+Q minecraft:village/desert/houses/desert_butcher_shop_1 -1627 63 -1785 clockwise_90
+P minecraft:jigsaw -1656 60 -1789 -1642 61 -1778 -1 0
+Q minecraft:village/desert/streets/straight_01 -1656 60 -1789 none
+P minecraft:jigsaw -1626 62 -1788 -1623 63 -1786 -1 0
+Q minecraft:village/desert/streets/straight_03 -1623 62 -1786 clockwise_180
+P minecraft:jigsaw -1640 63 -1794 -1636 68 -1788 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -1636 63 -1788 clockwise_180
+P minecraft:jigsaw -1638 62 -1801 -1624 63 -1795 -1 0
+Q minecraft:village/desert/streets/corner_01 -1638 62 -1795 counterclockwise_90
+P minecraft:jigsaw -1625 63 -1793 -1625 66 -1793 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1625 63 -1793 counterclockwise_90
+P minecraft:jigsaw -1621 63 -1794 -1617 64 -1790 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1617 63 -1794 clockwise_90
+P minecraft:jigsaw -1621 66 -1794 -1617 67 -1790 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1621 66 -1794 none
+P minecraft:jigsaw -1609 68 -1753 -1604 73 -1747 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 -1609 68 -1753 none
+P minecraft:jigsaw -1622 69 -1758 -1617 73 -1754 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -1622 69 -1754 counterclockwise_90
+P minecraft:jigsaw -1621 69 -1752 -1616 74 -1748 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -1616 69 -1748 clockwise_180
+P minecraft:jigsaw -1615 70 -1757 -1615 73 -1757 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1615 70 -1757 counterclockwise_90
+P minecraft:jigsaw -1627 69 -1746 -1610 70 -1732 -1 0
+Q minecraft:village/desert/streets/straight_02 -1627 69 -1732 counterclockwise_90
+P minecraft:jigsaw -1609 69 -1759 -1604 74 -1755 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -1609 69 -1759 none
+P minecraft:jigsaw -1601 68 -1796 -1599 69 -1793 -1 0
+Q minecraft:village/desert/streets/straight_03 -1601 68 -1793 counterclockwise_90
+P minecraft:jigsaw -1591 71 -1807 -1591 73 -1807 -1 0
+Q minecraft:village/common/animals/cows_1 -1591 71 -1807 clockwise_180
+P minecraft:jigsaw -1578 70 -1813 -1578 70 -1813 -1 0
+Q feature:minecraft:pile_hay -1578 70 -1813 counterclockwise_90
+P minecraft:jigsaw -1580 70 -1811 -1571 75 -1805 -1 0
+Q minecraft:village/desert/houses/desert_animal_pen_1 -1580 70 -1811 none
+P minecraft:jigsaw -1567 66 -1819 -1561 67 -1805 -1 0
+Q minecraft:village/desert/streets/corner_01 -1567 66 -1819 none
+P minecraft:jigsaw -1620 64 -1843 -1615 69 -1839 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -1620 64 -1839 counterclockwise_90
+P minecraft:jigsaw -1637 63 -1848 -1627 64 -1838 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -1637 63 -1838 counterclockwise_90
+P minecraft:jigsaw -1625 65 -1840 -1625 68 -1840 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1625 65 -1840 counterclockwise_90
+P minecraft:jigsaw -1621 65 -1843 -1621 67 -1843 -1 0
+Q minecraft:village/common/animals/cat_siamese -1621 65 -1843 clockwise_180
+P minecraft:jigsaw -1629 64 -1827 -1629 66 -1827 -1 0
+Q minecraft:village/desert/villagers/unemployed -1629 64 -1827 clockwise_90
+P minecraft:jigsaw -1633 64 -1779 -1633 66 -1779 -1 0
+Q minecraft:village/common/animals/sheep_2 -1633 64 -1779 clockwise_180
+P minecraft:jigsaw -1654 61 -1785 -1644 66 -1781 -1 0
+Q minecraft:village/desert/houses/desert_shepherd_house_1 -1644 61 -1781 clockwise_180
+P minecraft:jigsaw -1641 60 -1788 -1638 61 -1786 -1 0
+Q minecraft:village/desert/streets/straight_03 -1638 60 -1786 clockwise_180
+P minecraft:jigsaw -1671 62 -1792 -1657 63 -1786 -1 0
+Q minecraft:village/desert/streets/corner_01 -1657 62 -1792 clockwise_90
+P minecraft:jigsaw -1633 64 -1800 -1633 66 -1800 -1 0
+Q minecraft:village/common/animals/cat_calico -1633 64 -1800 clockwise_180
+P minecraft:jigsaw -1642 63 -1801 -1639 64 -1799 -1 0
+Q minecraft:village/desert/streets/straight_03 -1639 63 -1799 clockwise_180
+P minecraft:jigsaw -1632 62 -1800 -1627 67 -1796 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -1632 62 -1796 counterclockwise_90
+P minecraft:jigsaw -1616 65 -1794 -1612 66 -1790 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1612 65 -1794 clockwise_90
+P minecraft:jigsaw -1623 64 -1800 -1618 65 -1795 -1 0
+Q minecraft:village/desert/streets/corner_02 -1623 64 -1800 none
+P minecraft:jigsaw -1606 69 -1749 -1606 71 -1749 -1 0
+Q minecraft:village/desert/villagers/unemployed -1606 69 -1749 none
+P minecraft:jigsaw -1606 69 -1751 -1606 71 -1751 -1 0
+Q minecraft:village/desert/villagers/unemployed -1606 69 -1751 clockwise_90
+P minecraft:jigsaw -1621 70 -1756 -1621 72 -1756 -1 0
+Q minecraft:village/desert/villagers/unemployed -1621 70 -1756 counterclockwise_90
+P minecraft:jigsaw -1619 70 -1750 -1619 72 -1750 -1 0
+Q minecraft:village/desert/villagers/unemployed -1619 70 -1750 clockwise_90
+P minecraft:jigsaw -1621 69 -1743 -1615 74 -1734 -1 0
+Q minecraft:village/desert/houses/desert_animal_pen_1 -1615 69 -1743 clockwise_90
+P minecraft:jigsaw -1615 64 -1731 -1612 65 -1728 -1 0
+Q minecraft:village/desert/streets/turn_01 -1615 64 -1731 none
+P minecraft:jigsaw -1606 70 -1757 -1606 72 -1757 -1 0
+Q minecraft:village/desert/villagers/unemployed -1606 70 -1757 none
+P minecraft:jigsaw -1570 66 -1816 -1568 67 -1814 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1568 66 -1814 clockwise_180
+P minecraft:jigsaw -1563 65 -1822 -1561 66 -1820 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1563 65 -1820 counterclockwise_90
+P minecraft:jigsaw -1640 64 -1844 -1638 65 -1842 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1638 64 -1842 clockwise_180
+P minecraft:jigsaw -1633 64 -1851 -1631 65 -1849 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1633 64 -1849 counterclockwise_90
+P minecraft:jigsaw -1637 60 -1788 -1635 61 -1786 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1637 60 -1788 none
+P minecraft:jigsaw -1662 63 -1795 -1660 64 -1793 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1662 63 -1793 counterclockwise_90
+P minecraft:jigsaw -1645 63 -1801 -1643 64 -1799 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1643 63 -1799 clockwise_180
+P minecraft:jigsaw -1615 66 -1789 -1613 67 -1787 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1613 66 -1789 clockwise_90
+P minecraft:jigsaw -1618 60 -1730 -1616 61 -1728 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1616 60 -1728 clockwise_180
+P minecraft:jigsaw -1614 63 -1734 -1612 64 -1732 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1614 63 -1732 counterclockwise_90
+E -1655 -4 -1786 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -2896704786945426020
+E -1647 -2 -1854 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 7110480156544388832
+E -1615 0 -1826 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 2402310427514244044
+C -1616 64 -1811 minecraft:chest minecraft:chests/village/village_desert_house -8021089810547247174
+C -1602 69 -1774 minecraft:chest minecraft:chests/village/village_desert_house -2589025937277577793
+C -1607 69 -1752 minecraft:chest minecraft:chests/village/village_desert_house 8854323060416331902
+C -1602 23 -1714 minecraft:chest minecraft:chests/simple_dungeon -1270975639654151714
+C -1606 23 -1714 minecraft:chest minecraft:chests/simple_dungeon 6212444303841885447
+C -1556 -21 -1856 minecraft:chest minecraft:chests/simple_dungeon 3624352668868694466
+S village_desert 218 114 3472 62 1787 3554 89 1858
+P minecraft:jigsaw 3488 62 1824 3502 67 1838 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_3 3488 62 1824 none
+P minecraft:jigsaw 3496 63 1829 3496 65 1829 -1 0
+Q minecraft:village/desert/villagers/unemployed 3496 63 1829 clockwise_180
+P minecraft:jigsaw 3472 62 1821 3487 81 1839 -1 0
+Q minecraft:village/desert/streets/square_02 3487 62 1839 clockwise_180
+P minecraft:jigsaw 3494 63 1834 3494 65 1834 -1 0
+Q minecraft:village/desert/villagers/unemployed 3494 63 1834 clockwise_180
+P minecraft:jigsaw 3492 63 1835 3492 65 1835 -1 0
+Q minecraft:village/common/iron_golem 3492 63 1835 clockwise_180
+P minecraft:jigsaw 3499 62 1839 3501 63 1842 -1 0
+Q minecraft:village/desert/streets/straight_03 3499 62 1842 counterclockwise_90
+P minecraft:jigsaw 3489 63 1824 3489 66 1824 -1 0
+Q minecraft:village/desert/desert_lamp_1 3489 63 1824 clockwise_90
+P minecraft:jigsaw 3501 63 1835 3501 66 1835 -1 0
+Q minecraft:village/desert/desert_lamp_1 3501 63 1835 clockwise_90
+P minecraft:jigsaw 3503 62 1830 3517 81 1841 -1 0
+Q minecraft:village/desert/streets/straight_01 3503 62 1830 none
+P minecraft:jigsaw 3491 63 1834 3491 65 1834 -1 0
+Q minecraft:village/desert/villagers/unemployed 3491 63 1834 counterclockwise_90
+P minecraft:jigsaw 3495 63 1832 3495 66 1833 -1 0
+Q minecraft:village/desert/camel_spawn 3495 63 1832 none
+P minecraft:jigsaw 3494 64 1828 3494 66 1828 -1 0
+Q minecraft:village/common/animals/cat_ragdoll 3494 64 1828 counterclockwise_90
+P minecraft:jigsaw 3483 63 1831 3483 66 1831 -1 0
+Q minecraft:village/desert/desert_lamp_1 3483 63 1831 clockwise_90
+P minecraft:jigsaw 3487 63 1829 3487 63 1829 -1 0
+Q feature:minecraft:patch_cactus 3487 63 1829 clockwise_180
+P minecraft:jigsaw 3479 62 1823 3483 66 1827 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 3483 62 1827 clockwise_180
+P minecraft:jigsaw 3475 63 1828 3479 68 1834 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 3479 63 1834 clockwise_180
+P minecraft:jigsaw 3490 62 1843 3508 81 1858 -1 0
+Q minecraft:village/desert/streets/square_02 3508 62 1843 clockwise_90
+P minecraft:jigsaw 3504 63 1830 3504 63 1830 -1 0
+Q feature:minecraft:patch_cactus 3504 63 1830 none
+P minecraft:jigsaw 3518 62 1828 3524 81 1842 -1 0
+Q minecraft:village/desert/streets/corner_01 3518 62 1828 none
+P minecraft:jigsaw 3481 63 1825 3481 65 1825 -1 0
+Q minecraft:village/desert/villagers/unemployed 3481 63 1825 clockwise_90
+P minecraft:jigsaw 3500 63 1847 3500 66 1847 -1 0
+Q minecraft:village/desert/desert_lamp_1 3500 63 1847 none
+P minecraft:jigsaw 3504 62 1844 3508 66 1848 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 3508 62 1844 clockwise_90
+P minecraft:jigsaw 3491 62 1845 3496 67 1851 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 3496 62 1851 clockwise_180
+P minecraft:jigsaw 3499 62 1851 3503 66 1855 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 3499 62 1851 none
+P minecraft:jigsaw 3518 62 1817 3528 67 1827 -1 0
+Q minecraft:village/desert/streets/crossroad_02 3518 62 1827 counterclockwise_90
+P minecraft:jigsaw 3520 62 1834 3524 66 1838 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 3524 62 1838 clockwise_180
+P minecraft:jigsaw 3523 63 1833 3523 65 1833 -1 0
+Q minecraft:village/common/animals/cat_calico 3523 63 1833 clockwise_90
+P minecraft:jigsaw 3506 63 1847 3506 65 1847 -1 0
+Q minecraft:village/desert/villagers/unemployed 3506 63 1847 counterclockwise_90
+P minecraft:jigsaw 3493 63 1849 3493 65 1849 -1 0
+Q minecraft:village/desert/villagers/unemployed 3493 63 1849 clockwise_180
+P minecraft:jigsaw 3493 63 1847 3493 65 1847 -1 0
+Q minecraft:village/desert/villagers/unemployed 3493 63 1847 none
+P minecraft:jigsaw 3501 63 1853 3501 65 1853 -1 0
+Q minecraft:village/desert/villagers/unemployed 3501 63 1853 counterclockwise_90
+P minecraft:jigsaw 3514 69 1820 3517 74 1823 -1 0
+Q minecraft:village/desert/streets/turn_01 3517 69 1820 clockwise_90
+P minecraft:jigsaw 3526 63 1826 3526 66 1826 -1 0
+Q minecraft:village/desert/desert_lamp_1 3526 63 1826 counterclockwise_90
+P minecraft:jigsaw 3522 62 1813 3524 63 1816 -1 0
+Q minecraft:village/desert/streets/straight_03 3522 62 1816 counterclockwise_90
+P minecraft:jigsaw 3523 63 1822 3523 63 1822 -1 0
+Q feature:minecraft:pile_hay 3523 63 1822 clockwise_180
+P minecraft:jigsaw 3529 62 1819 3543 81 1836 -1 0
+Q minecraft:village/desert/streets/straight_02 3543 62 1836 clockwise_180
+P minecraft:jigsaw 3521 63 1836 3521 65 1836 -1 0
+Q minecraft:village/desert/villagers/nitwit 3521 63 1836 clockwise_90
+P minecraft:jigsaw 3518 69 1817 3528 74 1827 -1 0
+Q minecraft:village/desert/streets/crossroad_02 3518 69 1827 counterclockwise_90
+P minecraft:jigsaw 3506 70 1805 3517 89 1819 -1 0
+Q minecraft:village/desert/streets/straight_01 3517 70 1805 clockwise_90
+P minecraft:jigsaw 3522 62 1809 3524 63 1812 -1 0
+Q minecraft:village/desert/streets/straight_03 3524 62 1809 clockwise_90
+P minecraft:jigsaw 3531 62 1824 3535 66 1828 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 3531 62 1824 none
+P minecraft:jigsaw 3544 62 1818 3550 81 1832 -1 0
+Q minecraft:village/desert/streets/corner_01 3544 62 1818 none
+P minecraft:jigsaw 3537 63 1824 3543 68 1828 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 3543 63 1824 clockwise_90
+P minecraft:jigsaw 3531 63 1819 3531 66 1819 -1 0
+Q minecraft:village/desert/desert_lamp_1 3531 63 1819 clockwise_180
+P minecraft:jigsaw 3538 63 1820 3538 63 1820 -1 0
+Q feature:minecraft:pile_hay 3538 63 1820 none
+P minecraft:jigsaw 3517 71 1806 3517 71 1806 -1 0
+Q feature:minecraft:pile_hay 3517 71 1806 clockwise_180
+P minecraft:jigsaw 3513 70 1790 3524 89 1804 -1 0
+Q minecraft:village/desert/streets/straight_01 3513 70 1804 counterclockwise_90
+P minecraft:jigsaw 3507 70 1805 3513 75 1809 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 3513 70 1809 clockwise_180
+P minecraft:jigsaw 3517 71 1818 3517 74 1818 -1 0
+Q minecraft:village/desert/desert_lamp_1 3517 71 1818 none
+P minecraft:jigsaw 3522 62 1805 3525 67 1808 -1 0
+Q minecraft:village/desert/streets/turn_01 3525 62 1808 clockwise_180
+P minecraft:jigsaw 3533 63 1826 3533 64 1826 -1 0
+Q minecraft:village/desert/villagers/baby 3533 63 1826 clockwise_180
+P minecraft:jigsaw 3547 62 1813 3551 63 1817 -1 0
+Q minecraft:village/desert/streets/crossroad_03 3547 62 1817 counterclockwise_90
+P minecraft:jigsaw 3545 62 1824 3549 67 1829 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 3545 62 1824 none
+P minecraft:jigsaw 3546 63 1819 3546 63 1819 -1 0
+Q feature:minecraft:patch_cactus 3546 63 1819 none
+P minecraft:jigsaw 3549 63 1823 3549 65 1823 -1 0
+Q minecraft:village/common/animals/cat_siamese 3549 63 1823 counterclockwise_90
+P minecraft:jigsaw 3514 73 1787 3516 74 1789 -1 0
+Q minecraft:village/desert/terminators/terminator_01 3514 73 1789 counterclockwise_90
+P minecraft:jigsaw 3526 62 1805 3528 67 1807 -1 0
+Q minecraft:village/desert/terminators/terminator_02 3526 62 1805 none
+P minecraft:jigsaw 3548 62 1810 3550 67 1812 -1 0
+Q minecraft:village/desert/terminators/terminator_02 3548 62 1812 counterclockwise_90
+P minecraft:jigsaw 3544 62 1814 3546 63 1816 -1 0
+Q minecraft:village/desert/terminators/terminator_01 3546 62 1816 clockwise_180
+P minecraft:jigsaw 3552 62 1814 3554 63 1816 -1 0
+Q minecraft:village/desert/terminators/terminator_01 3552 62 1814 none
+E 3472 37 1791 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -8599872729887725146
+C 3494 63 1850 minecraft:chest minecraft:chests/village/village_desert_house -4253823248686697314
+C 3507 63 1847 minecraft:chest minecraft:chests/village/village_desert_house -4533484791477066251
+C 3521 63 1837 minecraft:chest minecraft:chests/village/village_desert_house 7433205728127502672
+S village_desert -338 48 -5489 59 693 -5404 90 798
+P minecraft:jigsaw -5424 61 760 -5408 66 768 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_1 -5408 61 768 clockwise_180
+P minecraft:jigsaw -5417 63 762 -5417 65 762 -1 0
+Q minecraft:village/common/animals/cat_calico -5417 63 762 clockwise_180
+P minecraft:jigsaw -5414 61 764 -5409 65 768 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -5409 61 764 clockwise_90
+P minecraft:jigsaw -5419 62 768 -5419 64 768 -1 0
+Q minecraft:village/desert/villagers/unemployed -5419 62 768 counterclockwise_90
+P minecraft:jigsaw -5423 62 767 -5423 64 767 -1 0
+Q minecraft:village/desert/villagers/unemployed -5423 62 767 none
+P minecraft:jigsaw -5423 62 761 -5423 64 761 -1 0
+Q minecraft:village/desert/villagers/unemployed -5423 62 761 counterclockwise_90
+P minecraft:jigsaw -5435 61 747 -5408 80 759 -1 0
+Q minecraft:village/desert/streets/square_01 -5408 61 747 clockwise_90
+P minecraft:jigsaw -5417 62 767 -5417 64 767 -1 0
+Q minecraft:village/common/iron_golem -5417 62 767 clockwise_180
+P minecraft:jigsaw -5439 62 762 -5425 81 773 -1 0
+Q minecraft:village/desert/streets/straight_01 -5439 62 762 none
+P minecraft:jigsaw -5416 62 764 -5416 65 765 -1 0
+Q minecraft:village/desert/camel_spawn -5416 62 764 none
+P minecraft:jigsaw -5423 62 769 -5406 81 783 -1 0
+Q minecraft:village/desert/streets/straight_02 -5406 62 769 clockwise_90
+P minecraft:jigsaw -5410 62 766 -5410 64 766 -1 0
+Q minecraft:village/desert/villagers/unemployed -5410 62 766 clockwise_180
+P minecraft:jigsaw -5416 62 751 -5410 68 757 -1 0
+Q minecraft:village/desert/houses/desert_cartographer_house_1 -5416 62 751 none
+P minecraft:jigsaw -5418 62 757 -5418 62 757 -1 0
+Q feature:minecraft:patch_cactus -5418 62 757 none
+P minecraft:jigsaw -5430 61 752 -5424 66 756 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -5424 61 756 clockwise_180
+P minecraft:jigsaw -5421 61 750 -5421 64 750 -1 0
+Q minecraft:village/desert/desert_lamp_1 -5421 61 750 none
+P minecraft:jigsaw -5432 59 734 -5405 78 746 -1 0
+Q minecraft:village/desert/streets/square_01 -5432 59 746 counterclockwise_90
+P minecraft:jigsaw -5429 62 766 -5425 79 771 -1 0
+Q minecraft:village/desert/houses/desert_small_house_6 -5425 62 766 clockwise_90
+P minecraft:jigsaw -5438 63 762 -5438 66 762 -1 0
+Q minecraft:village/desert/desert_lamp_1 -5438 63 762 none
+P minecraft:jigsaw -5439 62 766 -5435 66 771 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -5435 62 771 clockwise_180
+P minecraft:jigsaw -5454 62 762 -5440 81 773 -1 0
+Q minecraft:village/desert/streets/straight_01 -5454 62 762 none
+P minecraft:jigsaw -5426 63 762 -5426 63 762 -1 0
+Q feature:minecraft:patch_cactus -5426 63 762 none
+P minecraft:jigsaw -5425 64 784 -5419 83 798 -1 0
+Q minecraft:village/desert/streets/corner_01 -5425 64 784 none
+P minecraft:jigsaw -5418 62 777 -5414 66 781 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 -5414 62 777 clockwise_90
+P minecraft:jigsaw -5423 64 781 -5423 64 781 -1 0
+Q feature:minecraft:patch_cactus -5423 64 781 none
+P minecraft:jigsaw -5418 62 770 -5413 79 774 -1 0
+Q minecraft:village/desert/houses/desert_small_house_6 -5418 62 770 none
+P minecraft:jigsaw -5411 63 751 -5411 65 751 -1 0
+Q minecraft:village/common/animals/cat_jellie -5411 63 751 clockwise_90
+P minecraft:jigsaw -5424 62 753 -5424 64 753 -1 0
+Q minecraft:village/common/animals/cat_white -5424 62 753 counterclockwise_90
+P minecraft:jigsaw -5425 62 755 -5425 64 755 -1 0
+Q minecraft:village/desert/villagers/unemployed -5425 62 755 clockwise_180
+P minecraft:jigsaw -5434 60 719 -5417 79 733 -1 0
+Q minecraft:village/desert/streets/straight_02 -5434 60 733 counterclockwise_90
+P minecraft:jigsaw -5428 59 734 -5424 65 742 -1 0
+Q minecraft:village/desert/houses/desert_library_1 -5424 59 734 clockwise_90
+P minecraft:jigsaw -5422 59 747 -5418 60 751 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -5422 59 747 none
+P minecraft:jigsaw -5416 59 734 -5411 64 738 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -5416 59 734 none
+P minecraft:jigsaw -5419 59 743 -5419 62 743 -1 0
+Q minecraft:village/desert/desert_lamp_1 -5419 59 743 counterclockwise_90
+P minecraft:jigsaw -5416 59 739 -5412 64 745 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -5416 59 739 none
+P minecraft:jigsaw -5428 63 768 -5428 65 768 -1 0
+Q minecraft:village/desert/villagers/unemployed -5428 63 768 none
+P minecraft:jigsaw -5437 63 770 -5437 65 770 -1 0
+Q minecraft:village/desert/villagers/unemployed -5437 63 770 none
+P minecraft:jigsaw -5448 63 766 -5444 67 770 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 -5444 63 770 clockwise_180
+P minecraft:jigsaw -5458 65 763 -5455 66 765 -1 0
+Q minecraft:village/desert/streets/straight_03 -5458 65 763 none
+P minecraft:jigsaw -5453 64 762 -5453 64 762 -1 0
+Q feature:minecraft:patch_cactus -5453 64 762 counterclockwise_90
+P minecraft:jigsaw -5441 63 762 -5441 66 762 -1 0
+Q minecraft:village/desert/desert_lamp_1 -5441 63 762 counterclockwise_90
+P minecraft:jigsaw -5420 68 789 -5420 70 789 -1 0
+Q minecraft:village/common/animals/cat_siamese -5420 68 789 clockwise_90
+P minecraft:jigsaw -5429 71 787 -5426 72 789 -1 0
+Q minecraft:village/desert/streets/straight_03 -5429 71 787 none
+P minecraft:jigsaw -5424 68 790 -5420 73 796 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -5420 68 790 clockwise_90
+P minecraft:jigsaw -5416 63 780 -5416 65 780 -1 0
+Q minecraft:village/desert/villagers/unemployed -5416 63 780 counterclockwise_90
+P minecraft:jigsaw -5416 63 773 -5416 65 773 -1 0
+Q minecraft:village/desert/villagers/unemployed -5416 63 773 clockwise_90
+P minecraft:jigsaw -5424 61 712 -5410 80 718 -1 0
+Q minecraft:village/desert/streets/corner_01 -5424 61 718 counterclockwise_90
+P minecraft:jigsaw -5426 62 727 -5422 67 733 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -5422 62 733 clockwise_180
+P minecraft:jigsaw -5417 62 721 -5417 65 721 -1 0
+Q minecraft:village/desert/desert_lamp_1 -5417 62 721 counterclockwise_90
+P minecraft:jigsaw -5426 62 719 -5422 67 725 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -5422 62 725 clockwise_180
+P minecraft:jigsaw -5417 59 747 -5413 60 751 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -5417 59 751 counterclockwise_90
+P minecraft:jigsaw -5413 60 736 -5413 62 736 -1 0
+Q minecraft:village/desert/villagers/unemployed -5413 60 736 counterclockwise_90
+P minecraft:jigsaw -5447 64 768 -5447 66 768 -1 0
+Q minecraft:village/desert/villagers/unemployed -5447 64 768 counterclockwise_90
+P minecraft:jigsaw -5473 67 761 -5459 86 778 -1 0
+Q minecraft:village/desert/streets/straight_02 -5459 67 778 clockwise_180
+P minecraft:jigsaw -5445 71 778 -5430 90 796 -1 0
+Q minecraft:village/desert/streets/square_02 -5430 71 796 clockwise_180
+P minecraft:jigsaw -5423 69 790 -5423 71 790 -1 0
+Q minecraft:village/common/animals/cat_tabby -5423 69 790 counterclockwise_90
+P minecraft:jigsaw -5421 69 791 -5421 71 791 -1 0
+Q minecraft:village/desert/villagers/unemployed -5421 69 791 clockwise_180
+P minecraft:jigsaw -5423 64 716 -5423 64 716 -1 0
+Q feature:minecraft:pile_hay -5423 64 716 none
+P minecraft:jigsaw -5430 70 709 -5425 75 714 -1 0
+Q minecraft:village/desert/streets/corner_02 -5425 70 714 clockwise_180
+P minecraft:jigsaw -5419 63 713 -5419 65 713 -1 0
+Q minecraft:village/common/animals/cat_tabby -5419 63 713 clockwise_90
+P minecraft:jigsaw -5418 62 712 -5414 67 718 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -5418 62 712 none
+P minecraft:jigsaw -5416 59 752 -5414 60 755 -1 0
+Q minecraft:village/desert/streets/straight_03 -5414 59 752 clockwise_90
+P minecraft:jigsaw -5412 59 747 -5408 60 751 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -5408 59 747 clockwise_90
+P minecraft:jigsaw -5471 67 761 -5471 67 761 -1 0
+Q feature:minecraft:pile_hay -5471 67 761 none
+P minecraft:jigsaw -5489 65 754 -5474 84 772 -1 0
+Q minecraft:village/desert/streets/square_02 -5474 65 772 clockwise_180
+P minecraft:jigsaw -5458 67 763 -5455 72 766 -1 0
+Q minecraft:village/desert/streets/turn_01 -5458 67 766 counterclockwise_90
+P minecraft:jigsaw -5434 72 788 -5434 75 788 -1 0
+Q minecraft:village/desert/desert_lamp_1 -5434 72 788 clockwise_90
+P minecraft:jigsaw -5437 71 779 -5433 76 784 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -5433 71 784 clockwise_180
+P minecraft:jigsaw -5430 72 786 -5430 72 786 -1 0
+Q feature:minecraft:pile_hay -5430 72 786 counterclockwise_90
+P minecraft:jigsaw -5443 71 785 -5438 76 791 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 -5438 71 791 clockwise_180
+P minecraft:jigsaw -5441 69 696 -5414 88 708 -1 0
+Q minecraft:village/desert/streets/square_01 -5441 69 708 counterclockwise_90
+P minecraft:jigsaw -5411 59 752 -5409 60 755 -1 0
+Q minecraft:village/desert/streets/straight_03 -5409 59 752 clockwise_90
+P minecraft:jigsaw -5407 59 748 -5404 64 751 -1 0
+Q minecraft:village/desert/streets/turn_01 -5407 59 751 counterclockwise_90
+P minecraft:jigsaw -5482 67 756 -5476 72 760 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -5482 67 760 counterclockwise_90
+P minecraft:jigsaw -5479 66 768 -5475 70 772 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 -5479 66 768 none
+P minecraft:jigsaw -5474 67 762 -5474 67 762 -1 0
+Q feature:minecraft:patch_cactus -5474 67 762 none
+P minecraft:jigsaw -5488 67 762 -5482 72 766 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -5482 67 766 clockwise_180
+P minecraft:jigsaw -5458 67 767 -5455 72 770 -1 0
+Q minecraft:village/desert/streets/turn_01 -5458 67 767 none
+P minecraft:jigsaw -5436 72 781 -5436 74 781 -1 0
+Q minecraft:village/desert/villagers/unemployed -5436 72 781 counterclockwise_90
+P minecraft:jigsaw -5441 72 789 -5441 73 789 -1 0
+Q minecraft:village/desert/villagers/baby -5441 72 789 clockwise_90
+P minecraft:jigsaw -5441 72 787 -5441 74 787 -1 0
+Q minecraft:village/desert/villagers/unemployed -5441 72 787 clockwise_180
+P minecraft:jigsaw -5430 61 693 -5428 66 695 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -5430 61 695 counterclockwise_90
+P minecraft:jigsaw -5406 64 752 -5404 65 754 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -5404 64 752 clockwise_90
+C -5453 -24 738 minecraft:chest minecraft:chests/simple_dungeon -8911843531010129425
+C -5447 64 769 minecraft:chest minecraft:chests/village/village_desert_house -7710667596520073475
+C -5427 75 769 minecraft:chest minecraft:chests/village/village_desert_house 5516863218040283003
+C -5440 72 790 minecraft:chest minecraft:chests/village/village_desert_house -5707484888118916661
+C -5415 75 772 minecraft:chest minecraft:chests/village/village_desert_house -5012036112889250425
+C -5415 63 780 minecraft:chest minecraft:chests/village/village_desert_house -7329359497754414254
+W 2024
+S village_desert -67 -54 -1108 65 -903 -1036 120 -826
+P minecraft:jigsaw -1080 85 -864 -1072 90 -848 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_1 -1072 85 -864 clockwise_90
+P minecraft:jigsaw -1079 85 -864 -1072 89 -858 -1 0
+Q minecraft:village/desert/houses/desert_mason_1 -1079 85 -858 counterclockwise_90
+P minecraft:jigsaw -1079 86 -849 -1079 88 -849 -1 0
+Q minecraft:village/desert/villagers/unemployed -1079 86 -849 none
+P minecraft:jigsaw -1073 86 -855 -1073 88 -855 -1 0
+Q minecraft:village/common/iron_golem -1073 86 -855 clockwise_90
+P minecraft:jigsaw -1073 86 -849 -1073 88 -849 -1 0
+Q minecraft:village/desert/villagers/unemployed -1073 86 -849 clockwise_180
+P minecraft:jigsaw -1086 101 -847 -1068 120 -832 -1 0
+Q minecraft:village/desert/streets/square_02 -1068 101 -847 clockwise_90
+P minecraft:jigsaw -1071 92 -866 -1057 111 -849 -1 0
+Q minecraft:village/desert/streets/straight_02 -1071 92 -866 none
+P minecraft:jigsaw -1087 83 -862 -1081 102 -848 -1 0
+Q minecraft:village/desert/streets/corner_01 -1081 83 -848 clockwise_180
+P minecraft:jigsaw -1076 86 -856 -1075 89 -856 -1 0
+Q minecraft:village/desert/camel_spawn -1076 86 -856 counterclockwise_90
+P minecraft:jigsaw -1072 86 -853 -1072 88 -853 -1 0
+Q minecraft:village/desert/villagers/unemployed -1072 86 -853 clockwise_180
+P minecraft:jigsaw -1085 112 -845 -1080 117 -839 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 -1080 112 -839 clockwise_180
+P minecraft:jigsaw -1079 114 -839 -1073 119 -834 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 -1073 114 -839 clockwise_90
+P minecraft:jigsaw -1066 94 -850 -1066 94 -850 -1 0
+Q feature:minecraft:patch_cactus -1066 94 -850 counterclockwise_90
+P minecraft:jigsaw -1056 92 -853 -1053 93 -851 -1 0
+Q minecraft:village/desert/streets/straight_03 -1053 92 -851 clockwise_180
+P minecraft:jigsaw -1059 94 -849 -1059 97 -849 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1059 94 -849 none
+P minecraft:jigsaw -1078 92 -862 -1072 111 -848 -1 0
+Q minecraft:village/desert/streets/corner_01 -1072 92 -848 clockwise_180
+P minecraft:jigsaw -1080 81 -854 -1076 82 -850 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1080 81 -850 counterclockwise_90
+P minecraft:jigsaw -1091 83 -847 -1081 88 -837 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -1091 83 -837 counterclockwise_90
+P minecraft:jigsaw -1083 113 -841 -1083 115 -841 -1 0
+Q minecraft:village/desert/villagers/unemployed -1083 113 -841 counterclockwise_90
+P minecraft:jigsaw -1083 113 -843 -1083 115 -843 -1 0
+Q minecraft:village/desert/villagers/unemployed -1083 113 -843 clockwise_180
+P minecraft:jigsaw -1077 115 -836 -1077 117 -836 -1 0
+Q minecraft:village/desert/villagers/nitwit -1077 115 -836 counterclockwise_90
+P minecraft:jigsaw -1075 115 -836 -1075 117 -836 -1 0
+Q minecraft:village/desert/villagers/unemployed -1075 115 -836 clockwise_180
+P minecraft:jigsaw -1052 86 -854 -1049 91 -851 -1 0
+Q minecraft:village/desert/streets/turn_01 -1052 86 -854 none
+P minecraft:jigsaw -1079 98 -847 -1075 99 -843 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1075 98 -847 clockwise_90
+P minecraft:jigsaw -1078 92 -858 -1072 97 -854 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -1078 92 -854 counterclockwise_90
+P minecraft:jigsaw -1080 82 -859 -1076 83 -855 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1080 82 -859 none
+P minecraft:jigsaw -1095 85 -844 -1092 90 -841 -1 0
+Q minecraft:village/desert/streets/turn_01 -1092 85 -844 clockwise_90
+P minecraft:jigsaw -1052 83 -869 -1041 102 -855 -1 0
+Q minecraft:village/desert/streets/straight_01 -1052 83 -855 counterclockwise_90
+P minecraft:jigsaw -1058 85 -853 -1053 90 -848 -1 0
+Q minecraft:village/desert/streets/corner_02 -1058 85 -848 counterclockwise_90
+P minecraft:jigsaw -1084 98 -847 -1080 99 -843 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1080 98 -843 clockwise_180
+P minecraft:jigsaw -1084 75 -858 -1081 76 -856 -1 0
+Q minecraft:village/desert/streets/straight_03 -1084 75 -858 none
+P minecraft:jigsaw -1083 75 -870 -1073 80 -860 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -1083 75 -870 none
+P minecraft:jigsaw -1075 82 -858 -1072 83 -856 -1 0
+Q minecraft:village/desert/streets/straight_03 -1072 82 -856 clockwise_180
+P minecraft:jigsaw -1095 81 -848 -1093 82 -845 -1 0
+Q minecraft:village/desert/streets/straight_03 -1093 81 -848 clockwise_90
+P minecraft:jigsaw -1051 83 -854 -1049 84 -851 -1 0
+Q minecraft:village/desert/streets/straight_03 -1051 83 -851 counterclockwise_90
+P minecraft:jigsaw -1059 76 -884 -1048 95 -870 -1 0
+Q minecraft:village/desert/streets/straight_01 -1048 76 -884 clockwise_90
+P minecraft:jigsaw -1060 96 -847 -1043 115 -833 -1 0
+Q minecraft:village/desert/streets/straight_02 -1043 96 -847 clockwise_90
+P minecraft:jigsaw -1088 89 -846 -1085 94 -843 -1 0
+Q minecraft:village/desert/streets/turn_01 -1085 89 -843 clockwise_180
+P minecraft:jigsaw -1084 96 -842 -1080 97 -838 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1080 96 -838 clockwise_180
+P minecraft:jigsaw -1088 73 -858 -1085 74 -856 -1 0
+Q minecraft:village/desert/streets/straight_03 -1088 73 -858 none
+P minecraft:jigsaw -1080 75 -858 -1077 76 -856 -1 0
+Q minecraft:village/desert/streets/straight_03 -1080 75 -858 none
+P minecraft:jigsaw -1094 71 -870 -1084 76 -860 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -1084 71 -870 clockwise_90
+P minecraft:jigsaw -1080 71 -885 -1069 90 -871 -1 0
+Q minecraft:village/desert/streets/straight_01 -1080 71 -871 counterclockwise_90
+P minecraft:jigsaw -1072 73 -867 -1068 74 -863 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1068 73 -867 clockwise_90
+P minecraft:jigsaw -1071 84 -859 -1068 89 -856 -1 0
+Q minecraft:village/desert/streets/turn_01 -1071 84 -859 none
+P minecraft:jigsaw -1095 80 -844 -1093 81 -841 -1 0
+Q minecraft:village/desert/streets/straight_03 -1095 80 -841 counterclockwise_90
+P minecraft:jigsaw -1108 78 -863 -1091 97 -849 -1 0
+Q minecraft:village/desert/streets/straight_02 -1108 78 -849 counterclockwise_90
+P minecraft:jigsaw -1051 84 -850 -1046 89 -845 -1 0
+Q minecraft:village/desert/streets/corner_02 -1046 84 -845 clockwise_180
+P minecraft:jigsaw -1056 76 -880 -1052 81 -874 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -1052 76 -874 clockwise_180
+P minecraft:jigsaw -1053 73 -899 -1036 92 -885 -1 0
+Q minecraft:village/desert/streets/straight_02 -1036 73 -899 clockwise_90
+P minecraft:jigsaw -1052 76 -869 -1048 77 -865 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1052 76 -869 none
+P minecraft:jigsaw -1055 109 -839 -1051 113 -835 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 -1055 109 -835 counterclockwise_90
+P minecraft:jigsaw -1055 101 -847 -1049 107 -838 -1 0
+Q minecraft:village/desert/houses/desert_farm_2 -1055 101 -847 none
+P minecraft:jigsaw -1058 111 -832 -1053 116 -827 -1 0
+Q minecraft:village/desert/streets/corner_02 -1053 111 -827 clockwise_180
+P minecraft:jigsaw -1084 73 -858 -1081 74 -856 -1 0
+Q minecraft:village/desert/streets/straight_03 -1084 73 -858 none
+P minecraft:jigsaw -1094 72 -858 -1089 77 -853 -1 0
+Q minecraft:village/desert/streets/corner_02 -1094 72 -853 counterclockwise_90
+P minecraft:jigsaw -1076 80 -858 -1073 81 -856 -1 0
+Q minecraft:village/desert/streets/straight_03 -1073 80 -856 clockwise_180
+P minecraft:jigsaw -1083 71 -866 -1080 72 -864 -1 0
+Q minecraft:village/desert/streets/straight_03 -1080 71 -864 clockwise_180
+P minecraft:jigsaw -1098 71 -866 -1095 72 -864 -1 0
+Q minecraft:village/desert/streets/straight_03 -1095 71 -864 clockwise_180
+P minecraft:jigsaw -1092 71 -869 -1092 71 -869 -1 0
+Q feature:minecraft:patch_cactus -1092 71 -869 clockwise_180
+P minecraft:jigsaw -1089 72 -865 -1089 72 -865 -1 0
+Q feature:minecraft:pile_hay -1089 72 -865 clockwise_90
+P minecraft:jigsaw -1098 70 -885 -1087 89 -871 -1 0
+Q minecraft:village/desert/streets/straight_01 -1087 70 -885 clockwise_90
+P minecraft:jigsaw -1087 67 -900 -1076 86 -886 -1 0
+Q minecraft:village/desert/streets/straight_01 -1076 67 -900 clockwise_90
+P minecraft:jigsaw -1076 72 -878 -1070 78 -872 -1 0
+Q minecraft:village/desert/houses/desert_cartographer_house_1 -1076 72 -878 none
+P minecraft:jigsaw -1079 71 -870 -1077 72 -867 -1 0
+Q minecraft:village/desert/streets/straight_03 -1077 71 -870 clockwise_90
+P minecraft:jigsaw -1080 72 -872 -1080 75 -872 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1080 72 -872 clockwise_180
+P minecraft:jigsaw -1067 74 -866 -1064 75 -864 -1 0
+Q minecraft:village/desert/streets/straight_03 -1067 74 -866 none
+P minecraft:jigsaw -1071 73 -870 -1069 78 -868 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1071 73 -868 counterclockwise_90
+P minecraft:jigsaw -1077 73 -867 -1073 74 -863 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1073 73 -867 clockwise_90
+P minecraft:jigsaw -1072 75 -862 -1068 76 -858 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1072 75 -858 counterclockwise_90
+P minecraft:jigsaw -1068 84 -856 -1068 87 -856 -1 0
+Q minecraft:village/desert/desert_lamp_1 -1068 84 -856 clockwise_180
+P minecraft:jigsaw -1070 79 -865 -1065 84 -860 -1 0
+Q minecraft:village/desert/streets/corner_02 -1070 79 -860 counterclockwise_90
+P minecraft:jigsaw -1099 85 -840 -1093 104 -826 -1 0
+Q minecraft:village/desert/streets/corner_01 -1099 85 -840 none
+P minecraft:jigsaw -1096 77 -848 -1092 78 -844 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -1092 77 -844 clockwise_180
+P minecraft:jigsaw -1045 85 -847 -1043 86 -845 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1045 85 -847 none
+P minecraft:jigsaw -1051 70 -902 -1049 75 -900 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1051 70 -900 counterclockwise_90
+P minecraft:jigsaw -1051 73 -884 -1049 74 -882 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1049 73 -884 clockwise_90
+P minecraft:jigsaw -1051 77 -864 -1049 78 -862 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1049 77 -864 clockwise_90
+P minecraft:jigsaw -1047 77 -868 -1045 82 -866 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1047 77 -868 none
+P minecraft:jigsaw -1055 76 -868 -1053 77 -866 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1053 76 -866 clockwise_180
+P minecraft:jigsaw -1052 112 -829 -1050 117 -827 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1052 112 -829 none
+P minecraft:jigsaw -1094 75 -852 -1092 76 -850 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1092 75 -852 clockwise_90
+P minecraft:jigsaw -1101 71 -866 -1099 76 -864 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1099 71 -864 clockwise_180
+P minecraft:jigsaw -1090 68 -888 -1088 73 -886 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -1090 68 -886 counterclockwise_90
+P minecraft:jigsaw -1090 69 -870 -1088 70 -868 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1088 69 -870 clockwise_90
+P minecraft:jigsaw -1079 67 -885 -1077 68 -883 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1077 67 -885 clockwise_90
+P minecraft:jigsaw -1079 65 -903 -1077 66 -901 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1079 65 -901 counterclockwise_90
+P minecraft:jigsaw -1063 74 -866 -1061 75 -864 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1063 74 -866 none
+P minecraft:jigsaw -1080 73 -866 -1078 74 -864 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1078 73 -864 clockwise_180
+P minecraft:jigsaw -1076 72 -870 -1074 73 -868 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1076 72 -868 counterclockwise_90
+P minecraft:jigsaw -1067 77 -861 -1065 78 -859 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1067 77 -861 none
+P minecraft:jigsaw -1071 81 -857 -1069 82 -855 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1069 81 -857 clockwise_90
+P minecraft:jigsaw -1071 76 -865 -1069 77 -863 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1071 76 -863 counterclockwise_90
+P minecraft:jigsaw -1070 78 -859 -1068 79 -857 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1068 78 -859 clockwise_90
+P minecraft:jigsaw -1102 84 -837 -1100 85 -835 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1100 84 -835 clockwise_180
+P minecraft:jigsaw -1099 79 -847 -1097 80 -845 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1097 79 -845 clockwise_180
+P minecraft:jigsaw -1091 80 -847 -1089 81 -845 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -1091 80 -847 none
+C -1074 115 -837 minecraft:chest minecraft:chests/village/village_desert_house 6214641447661454368
+C -1082 113 -840 minecraft:chest minecraft:chests/village/village_desert_house 4383573487151087527
+S village_desert 148 51 2287 62 779 2418 98 858
+P minecraft:jigsaw 2354 73 816 2368 78 830 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_3 2368 73 816 clockwise_90
+P minecraft:jigsaw 2357 74 820 2357 76 820 -1 0
+Q minecraft:village/common/iron_golem 2357 74 820 none
+P minecraft:jigsaw 2359 74 823 2360 77 823 -1 0
+Q minecraft:village/desert/camel_spawn 2360 74 823 clockwise_90
+P minecraft:jigsaw 2359 75 825 2359 77 825 -1 0
+Q minecraft:village/common/animals/cat_tabby 2359 75 825 counterclockwise_90
+P minecraft:jigsaw 2363 74 824 2363 75 824 -1 0
+Q minecraft:village/desert/villagers/baby 2363 74 824 clockwise_180
+P minecraft:jigsaw 2343 74 823 2353 79 833 -1 0
+Q minecraft:village/desert/streets/crossroad_02 2343 74 833 counterclockwise_90
+P minecraft:jigsaw 2356 74 831 2361 79 836 -1 0
+Q minecraft:village/desert/streets/corner_02 2361 74 831 clockwise_90
+P minecraft:jigsaw 2360 72 801 2366 91 815 -1 0
+Q minecraft:village/desert/streets/corner_01 2366 72 815 clockwise_180
+P minecraft:jigsaw 2358 74 819 2358 76 819 -1 0
+Q minecraft:village/desert/villagers/unemployed 2358 74 819 clockwise_180
+P minecraft:jigsaw 2364 75 822 2364 77 822 -1 0
+Q minecraft:village/common/animals/cat_jellie 2364 75 822 counterclockwise_90
+P minecraft:jigsaw 2358 74 822 2358 76 822 -1 0
+Q minecraft:village/desert/villagers/unemployed 2358 74 822 none
+P minecraft:jigsaw 2348 74 828 2348 77 828 -1 0
+Q minecraft:village/desert/desert_lamp_1 2348 74 828 none
+P minecraft:jigsaw 2344 74 834 2349 79 839 -1 0
+Q minecraft:village/desert/streets/corner_02 2349 74 834 clockwise_90
+P minecraft:jigsaw 2351 75 832 2351 75 832 -1 0
+Q feature:minecraft:pile_hay 2351 75 832 none
+P minecraft:jigsaw 2339 72 808 2350 91 822 -1 0
+Q minecraft:village/desert/streets/straight_01 2350 72 808 clockwise_90
+P minecraft:jigsaw 2328 73 825 2342 92 842 -1 0
+Q minecraft:village/desert/streets/straight_02 2342 73 842 clockwise_180
+P minecraft:jigsaw 2344 74 824 2344 74 824 -1 0
+Q feature:minecraft:patch_cactus 2344 74 824 counterclockwise_90
+P minecraft:jigsaw 2352 75 834 2355 76 836 -1 0
+Q minecraft:village/desert/streets/straight_03 2352 75 834 none
+P minecraft:jigsaw 2357 75 832 2357 78 832 -1 0
+Q minecraft:village/desert/desert_lamp_1 2357 75 832 clockwise_90
+P minecraft:jigsaw 2367 73 802 2381 92 813 -1 0
+Q minecraft:village/desert/streets/straight_01 2381 73 813 clockwise_180
+P minecraft:jigsaw 2364 73 814 2364 73 814 -1 0
+Q feature:minecraft:pile_hay 2364 73 814 clockwise_90
+P minecraft:jigsaw 2360 73 804 2366 78 809 -1 0
+Q minecraft:village/desert/houses/desert_medium_house_1 2360 73 809 counterclockwise_90
+P minecraft:jigsaw 2361 74 810 2361 76 810 -1 0
+Q minecraft:village/common/animals/cat_white 2361 74 810 none
+P minecraft:jigsaw 2345 75 835 2345 75 835 -1 0
+Q feature:minecraft:pile_hay 2345 75 835 none
+P minecraft:jigsaw 2341 72 808 2346 89 812 -1 0
+Q minecraft:village/desert/houses/desert_small_house_6 2346 72 812 clockwise_180
+P minecraft:jigsaw 2347 72 804 2349 73 807 -1 0
+Q minecraft:village/desert/streets/straight_03 2347 72 807 counterclockwise_90
+P minecraft:jigsaw 2350 73 821 2350 73 821 -1 0
+Q feature:minecraft:patch_cactus 2350 73 821 clockwise_180
+P minecraft:jigsaw 2350 74 809 2350 74 809 -1 0
+Q feature:minecraft:patch_cactus 2350 74 809 clockwise_180
+P minecraft:jigsaw 2339 72 815 2346 76 821 -1 0
+Q minecraft:village/desert/houses/desert_small_house_7 2346 72 821 clockwise_180
+P minecraft:jigsaw 2346 72 823 2350 73 827 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2350 72 827 clockwise_180
+P minecraft:jigsaw 2328 74 830 2334 79 834 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 2334 74 830 clockwise_90
+P minecraft:jigsaw 2313 77 818 2327 96 835 -1 0
+Q minecraft:village/desert/streets/crossroad_01 2313 77 835 counterclockwise_90
+P minecraft:jigsaw 2330 78 825 2330 78 825 -1 0
+Q feature:minecraft:pile_hay 2330 78 825 none
+P minecraft:jigsaw 2367 73 804 2371 78 809 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 2371 73 809 clockwise_180
+P minecraft:jigsaw 2377 74 804 2381 78 809 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 2377 74 804 none
+P minecraft:jigsaw 2382 74 810 2385 79 813 -1 0
+Q minecraft:village/desert/streets/turn_01 2382 74 813 counterclockwise_90
+P minecraft:jigsaw 2364 74 806 2364 76 806 -1 0
+Q minecraft:village/desert/villagers/unemployed 2364 74 806 counterclockwise_90
+P minecraft:jigsaw 2362 74 806 2362 76 806 -1 0
+Q minecraft:village/desert/villagers/unemployed 2362 74 806 clockwise_180
+P minecraft:jigsaw 2344 73 809 2344 75 809 -1 0
+Q minecraft:village/desert/villagers/unemployed 2344 73 809 counterclockwise_90
+P minecraft:jigsaw 2339 74 789 2350 93 803 -1 0
+Q minecraft:village/desert/streets/straight_01 2350 74 789 clockwise_90
+P minecraft:jigsaw 2341 73 818 2341 75 818 -1 0
+Q minecraft:village/desert/villagers/unemployed 2341 73 818 none
+P minecraft:jigsaw 2298 66 825 2312 85 842 -1 0
+Q minecraft:village/desert/streets/straight_02 2312 66 842 clockwise_180
+P minecraft:jigsaw 2318 70 836 2322 71 840 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2322 70 840 clockwise_180
+P minecraft:jigsaw 2368 74 806 2368 76 806 -1 0
+Q minecraft:village/desert/villagers/unemployed 2368 74 806 counterclockwise_90
+P minecraft:jigsaw 2379 75 805 2379 77 805 -1 0
+Q minecraft:village/desert/villagers/unemployed 2379 75 805 clockwise_180
+P minecraft:jigsaw 2383 76 814 2388 81 819 -1 0
+Q minecraft:village/desert/streets/corner_02 2388 76 819 clockwise_180
+P minecraft:jigsaw 2339 74 796 2346 78 802 -1 0
+Q minecraft:village/desert/houses/desert_small_house_7 2346 74 802 clockwise_180
+P minecraft:jigsaw 2347 74 804 2350 79 807 -1 0
+Q minecraft:village/desert/streets/turn_01 2350 74 804 clockwise_90
+P minecraft:jigsaw 2346 76 784 2350 77 788 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2346 76 784 none
+P minecraft:jigsaw 2313 66 827 2316 67 829 -1 0
+Q minecraft:village/desert/streets/straight_03 2316 66 829 clockwise_180
+P minecraft:jigsaw 2294 62 827 2297 63 829 -1 0
+Q minecraft:village/desert/streets/straight_03 2294 62 827 none
+P minecraft:jigsaw 2307 66 830 2311 71 835 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 2311 66 830 clockwise_90
+P minecraft:jigsaw 2307 67 826 2307 70 826 -1 0
+Q minecraft:village/desert/desert_lamp_1 2307 67 826 none
+P minecraft:jigsaw 2323 70 837 2326 71 839 -1 0
+Q minecraft:village/desert/streets/straight_03 2323 70 837 none
+P minecraft:jigsaw 2316 70 830 2321 75 835 -1 0
+Q minecraft:village/desert/streets/corner_02 2316 70 830 none
+P minecraft:jigsaw 2315 70 841 2325 75 851 -1 0
+Q minecraft:village/desert/streets/crossroad_02 2315 70 841 none
+P minecraft:jigsaw 2313 69 836 2317 70 840 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2313 69 836 none
+P minecraft:jigsaw 2387 78 815 2387 81 815 -1 0
+Q minecraft:village/desert/desert_lamp_1 2387 78 815 clockwise_90
+P minecraft:jigsaw 2389 78 809 2403 97 820 -1 0
+Q minecraft:village/desert/streets/straight_01 2403 78 820 clockwise_180
+P minecraft:jigsaw 2341 75 799 2341 77 799 -1 0
+Q minecraft:village/desert/villagers/unemployed 2341 75 799 clockwise_90
+P minecraft:jigsaw 2351 73 805 2356 78 810 -1 0
+Q minecraft:village/desert/streets/corner_02 2351 73 805 none
+P minecraft:jigsaw 2340 77 782 2345 82 787 -1 0
+Q minecraft:village/desert/streets/corner_02 2345 77 787 clockwise_180
+P minecraft:jigsaw 2347 77 780 2350 82 783 -1 0
+Q minecraft:village/desert/streets/turn_01 2350 77 783 clockwise_180
+P minecraft:jigsaw 2351 77 783 2365 96 800 -1 0
+Q minecraft:village/desert/streets/straight_02 2365 77 800 clockwise_180
+P minecraft:jigsaw 2317 66 826 2321 67 830 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2317 66 826 none
+P minecraft:jigsaw 2290 65 827 2293 66 829 -1 0
+Q minecraft:village/desert/streets/straight_03 2290 65 827 none
+P minecraft:jigsaw 2298 64 827 2301 65 829 -1 0
+Q minecraft:village/desert/streets/straight_03 2298 64 827 none
+P minecraft:jigsaw 2309 67 833 2309 69 833 -1 0
+Q minecraft:village/desert/villagers/unemployed 2309 67 833 counterclockwise_90
+P minecraft:jigsaw 2327 71 836 2331 72 840 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2331 71 836 clockwise_90
+P minecraft:jigsaw 2312 64 830 2315 65 832 -1 0
+Q minecraft:village/desert/streets/straight_03 2315 64 832 clockwise_180
+P minecraft:jigsaw 2300 74 844 2314 93 855 -1 0
+Q minecraft:village/desert/streets/straight_01 2300 74 844 none
+P minecraft:jigsaw 2319 76 852 2321 77 855 -1 0
+Q minecraft:village/desert/streets/straight_03 2319 76 855 counterclockwise_90
+P minecraft:jigsaw 2326 72 844 2340 91 855 -1 0
+Q minecraft:village/desert/streets/straight_01 2326 72 844 none
+P minecraft:jigsaw 2320 72 846 2320 75 846 -1 0
+Q minecraft:village/desert/desert_lamp_1 2320 72 846 counterclockwise_90
+P minecraft:jigsaw 2313 68 831 2317 69 835 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2313 68 835 counterclockwise_90
+P minecraft:jigsaw 2390 79 820 2390 79 820 -1 0
+Q feature:minecraft:patch_cactus 2390 79 820 clockwise_180
+P minecraft:jigsaw 2404 79 817 2418 98 823 -1 0
+Q minecraft:village/desert/streets/corner_01 2404 79 823 counterclockwise_90
+P minecraft:jigsaw 2389 78 811 2393 83 816 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 2393 78 816 clockwise_180
+P minecraft:jigsaw 2399 79 811 2403 84 816 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 2399 79 816 counterclockwise_90
+P minecraft:jigsaw 2354 73 811 2356 74 813 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2356 73 811 clockwise_90
+P minecraft:jigsaw 2340 74 779 2342 79 781 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2340 74 781 counterclockwise_90
+P minecraft:jigsaw 2351 77 780 2353 82 782 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2351 77 780 none
+P minecraft:jigsaw 2366 77 785 2368 78 787 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2366 77 785 none
+P minecraft:jigsaw 2318 71 823 2320 76 825 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2318 71 825 counterclockwise_90
+P minecraft:jigsaw 2322 73 827 2324 74 829 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2322 73 827 none
+P minecraft:jigsaw 2287 62 827 2289 63 829 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2289 62 829 clockwise_180
+P minecraft:jigsaw 2294 64 827 2296 69 829 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2294 64 827 none
+P minecraft:jigsaw 2302 62 827 2304 63 829 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2302 62 827 none
+P minecraft:jigsaw 2332 71 837 2334 72 839 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2332 71 837 none
+P minecraft:jigsaw 2328 71 833 2330 72 835 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2328 71 835 counterclockwise_90
+P minecraft:jigsaw 2328 71 841 2330 72 843 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2330 71 841 clockwise_90
+P minecraft:jigsaw 2316 64 830 2318 65 832 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2316 64 830 none
+P minecraft:jigsaw 2309 64 830 2311 65 832 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2311 64 832 clockwise_180
+P minecraft:jigsaw 2297 70 845 2299 75 847 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2299 70 847 clockwise_180
+P minecraft:jigsaw 2319 77 849 2321 78 851 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2319 77 851 counterclockwise_90
+P minecraft:jigsaw 2319 75 856 2321 76 858 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2321 75 856 clockwise_90
+P minecraft:jigsaw 2341 74 845 2343 75 847 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2341 74 845 none
+P minecraft:jigsaw 2407 79 824 2409 84 826 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2409 79 824 clockwise_90
+C 2343 85 810 minecraft:chest minecraft:chests/village/village_desert_house 5511848739685316002
+C 2361 74 807 minecraft:chest minecraft:chests/village/village_desert_house -6531255734513106781
+C 2423 57 810 minecraft:chest minecraft:chests/simple_dungeon -8214512925454390031
+C 2427 57 816 minecraft:chest minecraft:chests/simple_dungeon -9104697645282392500
+S village_desert -264 -44 -4253 62 -726 -4171 80 -640
+P minecraft:jigsaw -4224 66 -704 -4210 71 -690 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_3 -4224 66 -704 none
+P minecraft:jigsaw -4220 67 -693 -4220 69 -693 -1 0
+Q minecraft:village/common/iron_golem -4220 67 -693 counterclockwise_90
+P minecraft:jigsaw -4211 67 -693 -4211 70 -693 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4211 67 -693 clockwise_180
+P minecraft:jigsaw -4223 67 -704 -4223 70 -704 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4223 67 -704 none
+P minecraft:jigsaw -4222 67 -692 -4222 70 -692 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4222 67 -692 none
+P minecraft:jigsaw -4218 68 -700 -4218 70 -700 -1 0
+Q minecraft:village/common/animals/cat_calico -4218 68 -700 clockwise_90
+P minecraft:jigsaw -4217 67 -696 -4217 70 -695 -1 0
+Q minecraft:village/desert/camel_spawn -4217 67 -696 none
+P minecraft:jigsaw -4221 67 -694 -4221 69 -694 -1 0
+Q minecraft:village/desert/villagers/unemployed -4221 67 -694 clockwise_90
+P minecraft:jigsaw -4209 66 -705 -4195 67 -694 -1 0
+Q minecraft:village/desert/streets/straight_01 -4195 66 -694 clockwise_180
+P minecraft:jigsaw -4218 67 -694 -4218 69 -694 -1 0
+Q minecraft:village/desert/villagers/unemployed -4218 67 -694 none
+P minecraft:jigsaw -4216 67 -699 -4216 69 -699 -1 0
+Q minecraft:village/desert/villagers/unemployed -4216 67 -699 counterclockwise_90
+P minecraft:jigsaw -4213 63 -689 -4211 64 -686 -1 0
+Q minecraft:village/desert/streets/straight_03 -4211 63 -689 clockwise_90
+P minecraft:jigsaw -4228 64 -698 -4225 65 -696 -1 0
+Q minecraft:village/desert/streets/straight_03 -4225 64 -696 clockwise_180
+P minecraft:jigsaw -4194 65 -697 -4189 66 -692 -1 0
+Q minecraft:village/desert/streets/corner_02 -4194 65 -697 none
+P minecraft:jigsaw -4209 66 -703 -4205 71 -698 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -4205 66 -698 clockwise_180
+P minecraft:jigsaw -4208 67 -694 -4208 67 -694 -1 0
+Q feature:minecraft:pile_hay -4208 67 -694 counterclockwise_90
+P minecraft:jigsaw -4196 66 -694 -4196 69 -694 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4196 66 -694 clockwise_180
+P minecraft:jigsaw -4214 63 -694 -4210 64 -690 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4210 63 -694 clockwise_90
+P minecraft:jigsaw -4213 63 -685 -4211 64 -682 -1 0
+Q minecraft:village/desert/streets/straight_03 -4211 63 -685 clockwise_90
+P minecraft:jigsaw -4232 64 -698 -4229 65 -696 -1 0
+Q minecraft:village/desert/streets/straight_03 -4229 64 -696 clockwise_180
+P minecraft:jigsaw -4224 64 -698 -4221 65 -696 -1 0
+Q minecraft:village/desert/streets/straight_03 -4224 64 -698 none
+P minecraft:jigsaw -4193 66 -693 -4193 69 -693 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4193 66 -693 none
+P minecraft:jigsaw -4192 65 -691 -4188 66 -687 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4192 65 -691 none
+P minecraft:jigsaw -4208 67 -701 -4208 69 -701 -1 0
+Q minecraft:village/desert/villagers/unemployed -4208 67 -701 counterclockwise_90
+P minecraft:jigsaw -4209 65 -693 -4206 66 -690 -1 0
+Q minecraft:village/desert/streets/turn_01 -4209 65 -690 counterclockwise_90
+P minecraft:jigsaw -4214 64 -699 -4210 65 -695 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4214 64 -695 counterclockwise_90
+P minecraft:jigsaw -4217 63 -681 -4207 64 -671 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -4207 63 -681 clockwise_90
+P minecraft:jigsaw -4236 67 -698 -4233 68 -695 -1 0
+Q minecraft:village/desert/streets/turn_01 -4233 67 -695 clockwise_180
+P minecraft:jigsaw -4187 64 -691 -4183 65 -687 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4183 64 -687 clockwise_180
+P minecraft:jigsaw -4198 65 -690 -4193 66 -685 -1 0
+Q minecraft:village/desert/streets/corner_02 -4198 65 -685 counterclockwise_90
+P minecraft:jigsaw -4192 65 -686 -4188 66 -682 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4188 65 -682 clockwise_180
+P minecraft:jigsaw -4209 65 -689 -4205 66 -685 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4205 65 -685 clockwise_180
+P minecraft:jigsaw -4206 67 -693 -4206 70 -693 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4206 67 -693 clockwise_90
+P minecraft:jigsaw -4218 64 -698 -4215 65 -696 -1 0
+Q minecraft:village/desert/streets/straight_03 -4215 64 -696 clockwise_180
+P minecraft:jigsaw -4213 62 -703 -4211 63 -700 -1 0
+Q minecraft:village/desert/streets/straight_03 -4213 62 -700 counterclockwise_90
+P minecraft:jigsaw -4208 63 -672 -4208 66 -672 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4208 63 -672 counterclockwise_90
+P minecraft:jigsaw -4206 62 -680 -4200 63 -666 -1 0
+Q minecraft:village/desert/streets/corner_01 -4206 62 -680 none
+P minecraft:jigsaw -4230 62 -688 -4218 63 -661 -1 0
+Q minecraft:village/desert/streets/square_01 -4230 62 -688 none
+P minecraft:jigsaw -4217 62 -670 -4207 63 -660 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -4207 62 -670 clockwise_90
+P minecraft:jigsaw -4232 67 -698 -4227 68 -693 -1 0
+Q minecraft:village/desert/streets/corner_02 -4232 67 -698 none
+P minecraft:jigsaw -4244 67 -694 -4233 68 -680 -1 0
+Q minecraft:village/desert/streets/straight_01 -4233 67 -694 clockwise_90
+P minecraft:jigsaw -4187 63 -706 -4176 64 -692 -1 0
+Q minecraft:village/desert/streets/straight_01 -4187 63 -692 counterclockwise_90
+P minecraft:jigsaw -4186 63 -686 -4181 64 -681 -1 0
+Q minecraft:village/desert/streets/corner_02 -4181 63 -681 clockwise_180
+P minecraft:jigsaw -4182 63 -691 -4178 64 -687 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4182 63 -687 counterclockwise_90
+P minecraft:jigsaw -4198 65 -684 -4196 66 -681 -1 0
+Q minecraft:village/desert/streets/straight_03 -4198 65 -681 counterclockwise_90
+P minecraft:jigsaw -4194 66 -686 -4194 66 -686 -1 0
+Q feature:minecraft:pile_hay -4194 66 -686 none
+P minecraft:jigsaw -4192 64 -681 -4189 65 -678 -1 0
+Q minecraft:village/desert/streets/turn_01 -4192 64 -681 none
+P minecraft:jigsaw -4204 65 -689 -4200 66 -685 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4200 65 -689 clockwise_90
+P minecraft:jigsaw -4208 64 -684 -4206 65 -682 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -4206 64 -684 clockwise_90
+P minecraft:jigsaw -4213 62 -699 -4211 63 -696 -1 0
+Q minecraft:village/desert/streets/straight_03 -4211 62 -699 clockwise_90
+P minecraft:jigsaw -4214 63 -708 -4210 64 -704 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4210 63 -708 clockwise_90
+P minecraft:jigsaw -4203 63 -684 -4200 64 -681 -1 0
+Q minecraft:village/desert/streets/turn_01 -4203 63 -681 counterclockwise_90
+P minecraft:jigsaw -4201 63 -675 -4201 65 -675 -1 0
+Q minecraft:village/common/animals/cat_ragdoll -4201 63 -675 clockwise_90
+P minecraft:jigsaw -4206 63 -674 -4200 68 -670 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -4200 63 -674 clockwise_90
+P minecraft:jigsaw -4228 62 -686 -4222 66 -679 -1 0
+Q minecraft:village/desert/houses/desert_small_house_7 -4228 62 -679 counterclockwise_90
+P minecraft:jigsaw -4230 62 -672 -4220 67 -668 -1 0
+Q minecraft:village/desert/houses/desert_shepherd_house_1 -4220 62 -668 clockwise_180
+P minecraft:jigsaw -4245 62 -679 -4231 63 -662 -1 0
+Q minecraft:village/desert/streets/straight_02 -4231 62 -662 clockwise_180
+P minecraft:jigsaw -4227 63 -675 -4227 63 -675 -1 0
+Q feature:minecraft:patch_cactus -4227 63 -675 none
+P minecraft:jigsaw -4215 63 -669 -4215 63 -669 -1 0
+Q feature:minecraft:patch_cactus -4215 63 -669 clockwise_180
+P minecraft:jigsaw -4212 63 -665 -4212 66 -665 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4212 63 -665 none
+P minecraft:jigsaw -4208 63 -661 -4208 63 -661 -1 0
+Q feature:minecraft:pile_hay -4208 63 -661 counterclockwise_90
+P minecraft:jigsaw -4213 62 -659 -4211 63 -656 -1 0
+Q minecraft:village/desert/streets/straight_03 -4213 62 -656 counterclockwise_90
+P minecraft:jigsaw -4229 64 -692 -4227 65 -689 -1 0
+Q minecraft:village/desert/streets/straight_03 -4229 64 -689 counterclockwise_90
+P minecraft:jigsaw -4233 68 -693 -4233 71 -693 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4233 68 -693 clockwise_180
+P minecraft:jigsaw -4243 68 -693 -4237 74 -687 -1 0
+Q minecraft:village/desert/houses/desert_cartographer_house_1 -4237 68 -687 clockwise_180
+P minecraft:jigsaw -4183 64 -702 -4179 69 -696 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -4183 64 -702 none
+P minecraft:jigsaw -4187 65 -710 -4184 66 -707 -1 0
+Q minecraft:village/desert/streets/turn_01 -4187 65 -707 counterclockwise_90
+P minecraft:jigsaw -4187 66 -705 -4187 69 -705 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4187 66 -705 clockwise_90
+P minecraft:jigsaw -4187 65 -693 -4187 68 -693 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4187 65 -693 counterclockwise_90
+P minecraft:jigsaw -4187 62 -691 -4183 63 -687 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4183 62 -687 clockwise_180
+P minecraft:jigsaw -4180 62 -683 -4177 63 -680 -1 0
+Q minecraft:village/desert/streets/turn_01 -4180 62 -680 counterclockwise_90
+P minecraft:jigsaw -4177 62 -690 -4174 63 -688 -1 0
+Q minecraft:village/desert/streets/straight_03 -4177 62 -690 none
+P minecraft:jigsaw -4199 64 -680 -4195 65 -676 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4195 64 -676 clockwise_180
+P minecraft:jigsaw -4192 63 -686 -4188 64 -682 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4188 63 -686 clockwise_90
+P minecraft:jigsaw -4203 65 -693 -4201 66 -690 -1 0
+Q minecraft:village/desert/streets/straight_03 -4201 65 -693 clockwise_90
+P minecraft:jigsaw -4221 63 -723 -4210 64 -709 -1 0
+Q minecraft:village/desert/streets/straight_01 -4210 63 -723 clockwise_90
+P minecraft:jigsaw -4218 64 -708 -4215 65 -705 -1 0
+Q minecraft:village/desert/streets/turn_01 -4215 64 -708 clockwise_90
+P minecraft:jigsaw -4209 63 -708 -4205 64 -704 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4209 63 -708 none
+P minecraft:jigsaw -4225 63 -684 -4225 65 -684 -1 0
+Q minecraft:village/desert/villagers/unemployed -4225 63 -684 none
+P minecraft:jigsaw -4223 63 -670 -4223 65 -670 -1 0
+Q minecraft:village/common/animals/sheep_2 -4223 63 -670 clockwise_180
+P minecraft:jigsaw -4235 63 -674 -4231 67 -670 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 -4231 63 -670 clockwise_180
+P minecraft:jigsaw -4240 63 -674 -4236 80 -669 -1 0
+Q minecraft:village/desert/houses/desert_small_house_6 -4236 63 -674 clockwise_90
+P minecraft:jigsaw -4250 63 -678 -4246 64 -674 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -4246 63 -678 clockwise_90
+P minecraft:jigsaw -4236 64 -678 -4236 67 -678 -1 0
+Q minecraft:village/desert/desert_lamp_1 -4236 64 -678 none
+P minecraft:jigsaw -4222 62 -655 -4204 63 -640 -1 0
+Q minecraft:village/desert/streets/square_02 -4204 62 -655 clockwise_90
+P minecraft:jigsaw -4229 64 -695 -4227 65 -693 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -4229 64 -693 counterclockwise_90
+P minecraft:jigsaw -4242 69 -687 -4242 71 -687 -1 0
+Q minecraft:village/common/animals/cat_black -4242 69 -687 none
+P minecraft:jigsaw -4190 66 -710 -4188 67 -708 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -4188 66 -708 clockwise_180
+P minecraft:jigsaw -4179 62 -679 -4177 63 -677 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -4177 62 -679 clockwise_90
+P minecraft:jigsaw -4173 62 -690 -4171 63 -688 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -4173 62 -690 none
+P minecraft:jigsaw -4198 62 -675 -4196 63 -673 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -4196 62 -675 clockwise_90
+P minecraft:jigsaw -4213 66 -726 -4211 67 -724 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -4213 66 -724 counterclockwise_90
+P minecraft:jigsaw -4208 63 -711 -4206 64 -709 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -4208 63 -709 counterclockwise_90
+P minecraft:jigsaw -4208 63 -703 -4206 64 -701 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -4206 63 -703 clockwise_90
+P minecraft:jigsaw -4204 62 -707 -4202 63 -705 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -4204 62 -707 none
+P minecraft:jigsaw -4249 64 -673 -4247 65 -671 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -4247 64 -673 clockwise_90
+P minecraft:jigsaw -4253 65 -677 -4251 66 -675 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -4251 65 -675 clockwise_180
+P minecraft:jigsaw -4249 64 -681 -4247 65 -679 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -4249 64 -679 counterclockwise_90
+C -4238 76 -671 minecraft:chest minecraft:chests/village/village_desert_house 7895354729707617076
+C -4234 64 -671 minecraft:chest minecraft:chests/village/village_desert_house 5885486226860949506
+C -4232 18 -654 minecraft:chest minecraft:chests/simple_dungeon -9145388218975795267
+C -4233 18 -653 minecraft:chest minecraft:chests/simple_dungeon 2701945145651968321
+W -7777
+S village_desert 124 116 1940 62 1845 2019 140 1915
+P minecraft:jigsaw 1976 62 1856 1984 67 1872 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_1 1984 62 1856 clockwise_90
+P minecraft:jigsaw 1976 62 1857 1980 67 1862 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 1980 62 1862 clockwise_180
+P minecraft:jigsaw 1983 63 1865 1983 65 1865 -1 0
+Q minecraft:village/common/iron_golem 1983 63 1865 clockwise_180
+P minecraft:jigsaw 1983 63 1871 1983 65 1871 -1 0
+Q minecraft:village/desert/villagers/unemployed 1983 63 1871 clockwise_180
+P minecraft:jigsaw 1971 84 1866 1975 85 1870 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1971 84 1870 counterclockwise_90
+P minecraft:jigsaw 1980 63 1864 1981 66 1864 -1 0
+Q minecraft:village/desert/camel_spawn 1980 63 1864 counterclockwise_90
+P minecraft:jigsaw 1979 119 1873 1982 124 1876 -1 0
+Q minecraft:village/desert/streets/turn_01 1982 119 1873 clockwise_90
+P minecraft:jigsaw 1977 63 1871 1977 65 1871 -1 0
+Q minecraft:village/desert/villagers/unemployed 1977 63 1871 clockwise_90
+P minecraft:jigsaw 1978 64 1865 1978 66 1865 -1 0
+Q minecraft:village/common/animals/cat_siamese 1978 64 1865 none
+P minecraft:jigsaw 1984 63 1867 1984 64 1867 -1 0
+Q minecraft:village/desert/villagers/baby 1984 63 1867 clockwise_90
+P minecraft:jigsaw 1985 121 1856 1997 140 1883 -1 0
+Q minecraft:village/desert/streets/square_01 1985 121 1856 none
+P minecraft:jigsaw 1977 63 1859 1977 65 1859 -1 0
+Q minecraft:village/desert/villagers/unemployed 1977 63 1859 counterclockwise_90
+P minecraft:jigsaw 1970 83 1871 1987 102 1885 -1 0
+Q minecraft:village/desert/streets/straight_02 1987 83 1871 clockwise_90
+P minecraft:jigsaw 1969 62 1860 1974 67 1865 -1 0
+Q minecraft:village/desert/streets/corner_02 1969 62 1860 none
+P minecraft:jigsaw 1956 63 1866 1970 82 1877 -1 0
+Q minecraft:village/desert/streets/straight_01 1956 63 1866 none
+P minecraft:jigsaw 1976 80 1859 1990 99 1870 -1 0
+Q minecraft:village/desert/streets/straight_01 1990 80 1870 clockwise_180
+P minecraft:jigsaw 1983 119 1874 1986 120 1876 -1 0
+Q minecraft:village/desert/streets/straight_03 1986 119 1876 clockwise_180
+P minecraft:jigsaw 1976 119 1867 1981 124 1872 -1 0
+Q minecraft:village/desert/streets/corner_02 1976 119 1867 none
+P minecraft:jigsaw 1979 120 1876 1979 123 1876 -1 0
+Q minecraft:village/desert/desert_lamp_1 1979 120 1876 counterclockwise_90
+P minecraft:jigsaw 1998 66 1866 2002 67 1870 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1998 66 1870 counterclockwise_90
+P minecraft:jigsaw 1982 120 1867 1984 121 1869 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1984 120 1869 clockwise_180
+P minecraft:jigsaw 1971 118 1886 1982 137 1900 -1 0
+Q minecraft:village/desert/streets/straight_01 1971 118 1900 counterclockwise_90
+P minecraft:jigsaw 1972 109 1867 1975 114 1870 -1 0
+Q minecraft:village/desert/streets/turn_01 1975 109 1870 clockwise_180
+P minecraft:jigsaw 1971 62 1866 1974 67 1869 -1 0
+Q minecraft:village/desert/streets/turn_01 1971 62 1866 none
+P minecraft:jigsaw 1954 62 1852 1968 81 1863 -1 0
+Q minecraft:village/desert/streets/straight_01 1968 62 1863 clockwise_180
+P minecraft:jigsaw 1966 68 1870 1970 72 1875 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 1970 68 1875 clockwise_180
+P minecraft:jigsaw 1969 63 1866 1969 63 1866 -1 0
+Q feature:minecraft:patch_cactus 1969 63 1866 clockwise_180
+P minecraft:jigsaw 1952 62 1867 1955 63 1869 -1 0
+Q minecraft:village/desert/streets/straight_03 1955 62 1869 clockwise_180
+P minecraft:jigsaw 1976 82 1861 1980 86 1866 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 1976 82 1861 none
+P minecraft:jigsaw 1991 74 1853 2003 93 1880 -1 0
+Q minecraft:village/desert/streets/square_01 2003 74 1880 clockwise_180
+P minecraft:jigsaw 1987 119 1874 1990 120 1876 -1 0
+Q minecraft:village/desert/streets/straight_03 1987 119 1874 none
+P minecraft:jigsaw 1999 68 1862 2001 69 1865 -1 0
+Q minecraft:village/desert/streets/straight_03 1999 68 1865 counterclockwise_90
+P minecraft:jigsaw 1994 69 1867 1997 70 1869 -1 0
+Q minecraft:village/desert/streets/straight_03 1997 69 1869 clockwise_180
+P minecraft:jigsaw 1971 118 1899 1971 118 1899 -1 0
+Q feature:minecraft:patch_cactus 1971 118 1899 counterclockwise_90
+P minecraft:jigsaw 1968 117 1901 1974 136 1915 -1 0
+Q minecraft:village/desert/streets/corner_01 1968 117 1901 none
+P minecraft:jigsaw 1964 118 1871 1975 137 1885 -1 0
+Q minecraft:village/desert/streets/straight_01 1975 118 1871 clockwise_90
+P minecraft:jigsaw 1971 119 1887 1971 122 1887 -1 0
+Q minecraft:village/desert/desert_lamp_1 1971 119 1887 clockwise_180
+P minecraft:jigsaw 1975 118 1886 1981 123 1890 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 1975 118 1886 none
+P minecraft:jigsaw 1963 62 1855 1967 66 1859 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 1963 62 1855 none
+P minecraft:jigsaw 1950 62 1860 1953 67 1863 -1 0
+Q minecraft:village/desert/streets/turn_01 1953 62 1863 clockwise_180
+P minecraft:jigsaw 1955 63 1863 1955 66 1863 -1 0
+Q minecraft:village/desert/desert_lamp_1 1955 63 1863 clockwise_180
+P minecraft:jigsaw 1956 63 1853 1962 69 1859 -1 0
+Q minecraft:village/desert/houses/desert_cartographer_house_1 1956 63 1859 counterclockwise_90
+P minecraft:jigsaw 1967 63 1863 1967 66 1863 -1 0
+Q minecraft:village/desert/desert_lamp_1 1967 63 1863 counterclockwise_90
+P minecraft:jigsaw 1968 69 1874 1968 71 1874 -1 0
+Q minecraft:village/desert/villagers/unemployed 1968 69 1874 clockwise_90
+P minecraft:jigsaw 1948 62 1867 1951 63 1869 -1 0
+Q minecraft:village/desert/streets/straight_03 1948 62 1867 none
+P minecraft:jigsaw 1978 83 1862 1978 85 1862 -1 0
+Q minecraft:village/desert/villagers/nitwit 1978 83 1862 clockwise_90
+P minecraft:jigsaw 2004 75 1860 2019 94 1878 -1 0
+Q minecraft:village/desert/streets/square_02 2004 75 1860 none
+P minecraft:jigsaw 1993 83 1871 2002 89 1877 -1 0
+Q minecraft:village/desert/houses/desert_farm_2 2002 83 1871 clockwise_90
+P minecraft:jigsaw 1987 65 1867 1990 66 1869 -1 0
+Q minecraft:village/desert/streets/straight_03 1987 65 1867 none
+P minecraft:jigsaw 1991 119 1873 1995 120 1877 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1991 119 1877 counterclockwise_90
+P minecraft:jigsaw 1998 62 1857 2002 63 1861 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2002 62 1857 clockwise_90
+P minecraft:jigsaw 1998 64 1866 2002 65 1870 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2002 64 1870 clockwise_180
+P minecraft:jigsaw 1989 62 1866 1993 63 1870 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1989 62 1866 none
+P minecraft:jigsaw 1953 117 1898 1967 136 1915 -1 0
+Q minecraft:village/desert/streets/crossroad_01 1967 117 1898 clockwise_90
+P minecraft:jigsaw 1975 120 1884 1975 120 1884 -1 0
+Q feature:minecraft:pile_hay 1975 120 1884 clockwise_90
+P minecraft:jigsaw 1964 119 1878 1971 123 1884 -1 0
+Q minecraft:village/desert/houses/desert_small_house_7 1971 119 1884 clockwise_180
+P minecraft:jigsaw 1975 119 1872 1975 122 1872 -1 0
+Q minecraft:village/desert/desert_lamp_1 1975 119 1872 none
+P minecraft:jigsaw 1976 119 1887 1976 121 1887 -1 0
+Q minecraft:village/desert/villagers/unemployed 1976 119 1887 counterclockwise_90
+P minecraft:jigsaw 1966 63 1857 1966 65 1857 -1 0
+Q minecraft:village/desert/villagers/unemployed 1966 63 1857 clockwise_180
+P minecraft:jigsaw 1950 63 1860 1950 66 1860 -1 0
+Q minecraft:village/desert/desert_lamp_1 1950 63 1860 counterclockwise_90
+P minecraft:jigsaw 1950 62 1864 1952 63 1866 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1952 62 1864 clockwise_90
+P minecraft:jigsaw 1956 64 1854 1956 66 1854 -1 0
+Q minecraft:village/common/animals/cat_white 1956 64 1854 counterclockwise_90
+P minecraft:jigsaw 1941 62 1858 1947 81 1872 -1 0
+Q minecraft:village/desert/streets/corner_01 1947 62 1872 clockwise_180
+P minecraft:jigsaw 1996 119 1874 1999 120 1876 -1 0
+Q minecraft:village/desert/streets/straight_03 1996 119 1874 none
+P minecraft:jigsaw 1992 119 1878 1994 120 1881 -1 0
+Q minecraft:village/desert/streets/straight_03 1992 119 1881 counterclockwise_90
+P minecraft:jigsaw 1991 119 1868 1995 120 1872 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1991 119 1872 counterclockwise_90
+P minecraft:jigsaw 1999 62 1862 2002 67 1865 -1 0
+Q minecraft:village/desert/streets/turn_01 2002 62 1862 clockwise_90
+P minecraft:jigsaw 1994 62 1857 1997 67 1860 -1 0
+Q minecraft:village/desert/streets/turn_01 1997 62 1857 clockwise_90
+P minecraft:jigsaw 2003 62 1857 2007 63 1861 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2007 62 1861 clockwise_180
+P minecraft:jigsaw 1999 62 1853 2001 63 1856 -1 0
+Q minecraft:village/desert/streets/straight_03 1999 62 1856 counterclockwise_90
+P minecraft:jigsaw 1989 64 1861 1993 65 1865 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1989 64 1865 counterclockwise_90
+P minecraft:jigsaw 1994 62 1866 1998 63 1870 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1998 62 1866 clockwise_90
+P minecraft:jigsaw 1984 114 1866 1988 115 1870 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1988 114 1870 clockwise_180
+P minecraft:jigsaw 1963 117 1907 1967 122 1912 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 1967 117 1907 clockwise_90
+P minecraft:jigsaw 1959 116 1892 1964 121 1897 -1 0
+Q minecraft:village/desert/streets/corner_02 1959 116 1897 counterclockwise_90
+P minecraft:jigsaw 1960 117 1903 1960 119 1903 -1 0
+Q minecraft:village/common/animals/cat_white 1960 117 1903 counterclockwise_90
+P minecraft:jigsaw 1958 117 1907 1962 122 1912 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 1962 117 1907 clockwise_90
+P minecraft:jigsaw 1949 116 1904 1952 121 1907 -1 0
+Q minecraft:village/desert/streets/turn_01 1952 116 1907 clockwise_180
+P minecraft:jigsaw 1966 120 1881 1966 122 1881 -1 0
+Q minecraft:village/desert/villagers/unemployed 1966 120 1881 clockwise_180
+P minecraft:jigsaw 1942 62 1860 1946 67 1866 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 1942 62 1866 counterclockwise_90
+P minecraft:jigsaw 1940 112 1873 1951 131 1887 -1 0
+Q minecraft:village/desert/streets/straight_01 1940 112 1887 counterclockwise_90
+P minecraft:jigsaw 1942 63 1867 1942 65 1867 -1 0
+Q minecraft:village/common/animals/cat_black 1942 63 1867 counterclockwise_90
+P minecraft:jigsaw 2000 117 1873 2004 118 1877 -1 0
+Q minecraft:village/desert/streets/crossroad_03 2004 117 1877 clockwise_180
+P minecraft:jigsaw 1992 118 1882 1994 119 1885 -1 0
+Q minecraft:village/desert/streets/straight_03 1992 118 1885 counterclockwise_90
+P minecraft:jigsaw 2003 62 1863 2006 63 1865 -1 0
+Q minecraft:village/desert/streets/straight_03 2006 62 1865 clockwise_180
+P minecraft:jigsaw 1994 62 1853 1996 63 1856 -1 0
+Q minecraft:village/desert/streets/straight_03 1996 62 1853 clockwise_90
+P minecraft:jigsaw 2008 62 1858 2011 63 1860 -1 0
+Q minecraft:village/desert/streets/straight_03 2008 62 1858 none
+P minecraft:jigsaw 2004 62 1851 2009 67 1856 -1 0
+Q minecraft:village/desert/streets/corner_02 2004 62 1856 counterclockwise_90
+P minecraft:jigsaw 1998 62 1848 2002 63 1852 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1998 62 1848 none
+P minecraft:jigsaw 1990 62 1857 1992 63 1860 -1 0
+Q minecraft:village/desert/streets/straight_03 1992 62 1857 clockwise_90
+P minecraft:jigsaw 1994 62 1862 1997 67 1865 -1 0
+Q minecraft:village/desert/streets/turn_01 1994 62 1865 counterclockwise_90
+P minecraft:jigsaw 1983 68 1859 1988 73 1864 -1 0
+Q minecraft:village/desert/streets/corner_02 1988 68 1864 clockwise_180
+P minecraft:jigsaw 1999 69 1867 2002 70 1869 -1 0
+Q minecraft:village/desert/streets/straight_03 2002 69 1869 clockwise_180
+P minecraft:jigsaw 1984 77 1861 1988 78 1865 -1 0
+Q minecraft:village/desert/streets/crossroad_03 1988 77 1861 clockwise_90
+P minecraft:jigsaw 1985 119 1871 1987 120 1873 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1987 119 1871 clockwise_90
+P minecraft:jigsaw 1965 117 1892 1967 118 1894 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1965 117 1892 none
+P minecraft:jigsaw 1949 116 1908 1951 117 1910 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1951 116 1908 clockwise_90
+P minecraft:jigsaw 1941 111 1870 1943 116 1872 -1 0
+Q minecraft:village/desert/terminators/terminator_02 1941 111 1872 counterclockwise_90
+P minecraft:jigsaw 1941 112 1888 1943 113 1890 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1943 112 1888 clockwise_90
+P minecraft:jigsaw 2001 117 1870 2003 118 1872 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2001 117 1872 counterclockwise_90
+P minecraft:jigsaw 2005 116 1874 2007 121 1876 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2005 116 1874 none
+P minecraft:jigsaw 2001 116 1878 2003 121 1880 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2003 116 1878 clockwise_90
+P minecraft:jigsaw 1997 117 1874 1999 118 1876 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1999 117 1876 clockwise_180
+P minecraft:jigsaw 1992 117 1886 1994 118 1888 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1994 117 1886 clockwise_90
+P minecraft:jigsaw 2007 62 1863 2009 67 1865 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2007 62 1863 none
+P minecraft:jigsaw 1994 62 1850 1996 63 1852 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1994 62 1852 counterclockwise_90
+P minecraft:jigsaw 2012 62 1858 2014 63 1860 -1 0
+Q minecraft:village/desert/terminators/terminator_01 2012 62 1858 none
+P minecraft:jigsaw 2010 62 1851 2012 67 1853 -1 0
+Q minecraft:village/desert/terminators/terminator_02 2010 62 1851 none
+P minecraft:jigsaw 1999 62 1845 2001 67 1847 -1 0
+Q minecraft:village/desert/terminators/terminator_02 1999 62 1847 counterclockwise_90
+P minecraft:jigsaw 1990 62 1861 1992 63 1863 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1992 62 1861 clockwise_90
+P minecraft:jigsaw 1990 62 1854 1992 67 1856 -1 0
+Q minecraft:village/desert/terminators/terminator_02 1990 62 1856 counterclockwise_90
+P minecraft:jigsaw 1989 70 1862 1991 71 1864 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1989 70 1862 none
+P minecraft:jigsaw 1996 71 1867 1998 72 1869 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1998 71 1869 clockwise_180
+P minecraft:jigsaw 1985 62 1858 1987 63 1860 -1 0
+Q minecraft:village/desert/terminators/terminator_01 1985 62 1860 counterclockwise_90
+P minecraft:jigsaw 1985 69 1866 1987 74 1868 -1 0
+Q minecraft:village/desert/terminators/terminator_02 1987 69 1866 clockwise_90
+C 1966 63 1856 minecraft:chest minecraft:chests/village/village_desert_house 8509348155859988056
+C 1963 -37 1913 minecraft:chest minecraft:chests/ancient_city 8138280708260555126
+S village_desert -233 -17 -3793 48 -338 -3709 80 -188
+P minecraft:jigsaw -3739 62 -272 -3728 67 -261 -1 0
+Q minecraft:village/desert/town_centers/desert_meeting_point_2 -3728 62 -272 clockwise_90
+P minecraft:jigsaw -3748 62 -260 -3731 63 -246 -1 0
+Q minecraft:village/desert/streets/straight_02 -3748 62 -246 counterclockwise_90
+P minecraft:jigsaw -3750 63 -272 -3740 64 -262 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -3740 63 -272 clockwise_90
+P minecraft:jigsaw -3729 63 -266 -3729 66 -265 -1 0
+Q minecraft:village/desert/camel_spawn -3729 63 -266 none
+P minecraft:jigsaw -3727 62 -270 -3722 63 -265 -1 0
+Q minecraft:village/desert/streets/corner_02 -3722 62 -270 clockwise_90
+P minecraft:jigsaw -3736 63 -271 -3736 65 -271 -1 0
+Q minecraft:village/desert/villagers/unemployed -3736 63 -271 none
+P minecraft:jigsaw -3738 63 -271 -3738 65 -271 -1 0
+Q minecraft:village/common/iron_golem -3738 63 -271 counterclockwise_90
+P minecraft:jigsaw -3731 63 -262 -3731 65 -262 -1 0
+Q minecraft:village/common/animals/cat_red -3731 63 -262 counterclockwise_90
+P minecraft:jigsaw -3738 63 -262 -3738 65 -262 -1 0
+Q minecraft:village/desert/villagers/unemployed -3738 63 -262 clockwise_90
+P minecraft:jigsaw -3738 63 -268 -3738 65 -268 -1 0
+Q minecraft:village/desert/villagers/unemployed -3738 63 -268 clockwise_180
+P minecraft:jigsaw -3735 62 -277 -3731 63 -273 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3731 62 -277 clockwise_90
+P minecraft:jigsaw -3741 63 -259 -3736 80 -255 -1 0
+Q minecraft:village/desert/houses/desert_small_house_6 -3736 63 -255 clockwise_180
+P minecraft:jigsaw -3748 65 -245 -3731 66 -231 -1 0
+Q minecraft:village/desert/streets/straight_02 -3748 65 -231 counterclockwise_90
+P minecraft:jigsaw -3732 66 -251 -3732 69 -251 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3732 66 -251 none
+P minecraft:jigsaw -3741 64 -263 -3741 67 -263 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3741 64 -263 clockwise_180
+P minecraft:jigsaw -3754 63 -287 -3743 64 -273 -1 0
+Q minecraft:village/desert/streets/straight_01 -3743 63 -287 clockwise_90
+P minecraft:jigsaw -3761 63 -272 -3751 64 -262 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -3751 63 -262 clockwise_180
+P minecraft:jigsaw -3748 64 -271 -3748 67 -271 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3748 64 -271 clockwise_90
+P minecraft:jigsaw -3725 62 -285 -3714 63 -271 -1 0
+Q minecraft:village/desert/streets/straight_01 -3725 62 -271 counterclockwise_90
+P minecraft:jigsaw -3740 62 -277 -3736 63 -273 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3736 62 -277 clockwise_90
+P minecraft:jigsaw -3730 62 -276 -3727 63 -274 -1 0
+Q minecraft:village/desert/streets/straight_03 -3730 62 -276 none
+P minecraft:jigsaw -3735 62 -282 -3731 63 -278 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3731 62 -282 clockwise_90
+P minecraft:jigsaw -3738 64 -258 -3738 66 -258 -1 0
+Q minecraft:village/desert/villagers/unemployed -3738 64 -258 clockwise_180
+P minecraft:jigsaw -3731 66 -243 -3731 66 -243 -1 0
+Q feature:minecraft:patch_cactus -3731 66 -243 clockwise_90
+P minecraft:jigsaw -3736 65 -230 -3725 66 -216 -1 0
+Q minecraft:village/desert/streets/straight_01 -3736 65 -216 counterclockwise_90
+P minecraft:jigsaw -3740 65 -237 -3736 70 -231 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -3736 65 -231 clockwise_180
+P minecraft:jigsaw -3743 63 -286 -3743 66 -286 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3743 63 -286 clockwise_180
+P minecraft:jigsaw -3747 62 -292 -3743 63 -288 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3747 62 -292 none
+P minecraft:jigsaw -3758 66 -276 -3755 67 -273 -1 0
+Q minecraft:village/desert/streets/turn_01 -3758 66 -273 counterclockwise_90
+P minecraft:jigsaw -3761 63 -261 -3751 64 -251 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -3751 63 -251 clockwise_180
+P minecraft:jigsaw -3752 64 -270 -3752 67 -270 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3752 64 -270 clockwise_90
+P minecraft:jigsaw -3760 67 -263 -3760 67 -263 -1 0
+Q feature:minecraft:patch_cactus -3760 67 -263 counterclockwise_90
+P minecraft:jigsaw -3765 66 -268 -3762 67 -266 -1 0
+Q minecraft:village/desert/streets/straight_03 -3765 66 -268 none
+P minecraft:jigsaw -3721 62 -275 -3716 66 -271 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -3716 62 -275 clockwise_90
+P minecraft:jigsaw -3725 63 -272 -3725 66 -272 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3725 63 -272 clockwise_180
+P minecraft:jigsaw -3721 62 -284 -3714 66 -278 -1 0
+Q minecraft:village/desert/houses/desert_small_house_7 -3721 62 -284 none
+P minecraft:jigsaw -3725 63 -284 -3725 63 -284 -1 0
+Q feature:minecraft:patch_cactus -3725 63 -284 counterclockwise_90
+P minecraft:jigsaw -3726 62 -300 -3709 63 -286 -1 0
+Q minecraft:village/desert/streets/straight_02 -3709 62 -300 clockwise_90
+P minecraft:jigsaw -3739 62 -281 -3737 63 -278 -1 0
+Q minecraft:village/desert/streets/straight_03 -3739 62 -278 counterclockwise_90
+P minecraft:jigsaw -3734 62 -286 -3731 63 -283 -1 0
+Q minecraft:village/desert/streets/turn_01 -3731 62 -283 clockwise_180
+P minecraft:jigsaw -3730 62 -281 -3727 63 -279 -1 0
+Q minecraft:village/desert/streets/straight_03 -3727 62 -279 clockwise_180
+P minecraft:jigsaw -3732 66 -230 -3727 71 -226 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -3732 66 -230 none
+P minecraft:jigsaw -3746 63 -215 -3719 64 -203 -1 0
+Q minecraft:village/desert/streets/square_01 -3746 63 -203 counterclockwise_90
+P minecraft:jigsaw -3759 62 -307 -3742 63 -293 -1 0
+Q minecraft:village/desert/streets/straight_02 -3759 62 -293 counterclockwise_90
+P minecraft:jigsaw -3742 62 -291 -3739 63 -289 -1 0
+Q minecraft:village/desert/streets/straight_03 -3739 62 -289 clockwise_180
+P minecraft:jigsaw -3752 62 -292 -3748 63 -288 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3752 62 -288 counterclockwise_90
+P minecraft:jigsaw -3763 64 -277 -3759 65 -273 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3763 64 -273 counterclockwise_90
+P minecraft:jigsaw -3760 64 -252 -3760 67 -252 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3760 64 -252 none
+P minecraft:jigsaw -3756 64 -256 -3756 64 -256 -1 0
+Q feature:minecraft:pile_hay -3756 64 -256 clockwise_180
+P minecraft:jigsaw -3752 64 -259 -3752 67 -259 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3752 64 -259 none
+P minecraft:jigsaw -3770 64 -250 -3753 65 -236 -1 0
+Q minecraft:village/desert/streets/straight_02 -3770 64 -236 counterclockwise_90
+P minecraft:jigsaw -3776 63 -261 -3762 64 -255 -1 0
+Q minecraft:village/desert/streets/corner_01 -3762 63 -261 clockwise_90
+P minecraft:jigsaw -3776 66 -272 -3766 67 -262 -1 0
+Q minecraft:village/desert/streets/crossroad_02 -3776 66 -262 counterclockwise_90
+P minecraft:jigsaw -3717 63 -273 -3717 64 -273 -1 0
+Q minecraft:village/desert/villagers/baby -3717 63 -273 counterclockwise_90
+P minecraft:jigsaw -3716 63 -281 -3716 65 -281 -1 0
+Q minecraft:village/desert/villagers/unemployed -3716 63 -281 clockwise_90
+P minecraft:jigsaw -3721 62 -293 -3715 66 -286 -1 0
+Q minecraft:village/desert/houses/desert_mason_1 -3721 62 -293 none
+P minecraft:jigsaw -3726 63 -288 -3726 63 -288 -1 0
+Q feature:minecraft:patch_cactus -3726 63 -288 none
+P minecraft:jigsaw -3725 63 -295 -3725 63 -295 -1 0
+Q feature:minecraft:pile_hay -3725 63 -295 none
+P minecraft:jigsaw -3721 62 -299 -3716 66 -295 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -3716 62 -299 clockwise_90
+P minecraft:jigsaw -3727 62 -307 -3713 63 -301 -1 0
+Q minecraft:village/desert/streets/corner_01 -3727 62 -301 counterclockwise_90
+P minecraft:jigsaw -3742 62 -287 -3737 63 -282 -1 0
+Q minecraft:village/desert/streets/corner_02 -3742 62 -287 none
+P minecraft:jigsaw -3730 62 -286 -3727 63 -283 -1 0
+Q minecraft:village/desert/streets/turn_01 -3730 62 -283 counterclockwise_90
+P minecraft:jigsaw -3729 67 -228 -3729 69 -228 -1 0
+Q minecraft:village/desert/villagers/unemployed -3729 67 -228 none
+P minecraft:jigsaw -3743 64 -213 -3738 68 -209 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -3743 64 -209 counterclockwise_90
+P minecraft:jigsaw -3730 63 -212 -3724 68 -208 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -3730 63 -212 none
+P minecraft:jigsaw -3733 64 -206 -3733 64 -206 -1 0
+Q feature:minecraft:pile_hay -3733 64 -206 clockwise_90
+P minecraft:jigsaw -3736 65 -213 -3736 68 -213 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3736 65 -213 none
+P minecraft:jigsaw -3742 63 -207 -3737 68 -203 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -3737 63 -203 clockwise_180
+P minecraft:jigsaw -3736 63 -220 -3732 64 -216 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3736 63 -216 counterclockwise_90
+P minecraft:jigsaw -3741 63 -202 -3724 64 -188 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -3741 63 -202 none
+P minecraft:jigsaw -3753 62 -298 -3747 67 -294 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -3747 62 -294 clockwise_180
+P minecraft:jigsaw -3757 62 -320 -3730 63 -308 -1 0
+Q minecraft:village/desert/streets/square_01 -3757 62 -308 counterclockwise_90
+P minecraft:jigsaw -3751 62 -305 -3747 66 -301 -1 0
+Q minecraft:village/desert/houses/desert_small_house_4 -3751 62 -301 counterclockwise_90
+P minecraft:jigsaw -3742 63 -305 -3742 63 -305 -1 0
+Q feature:minecraft:patch_cactus -3742 63 -305 counterclockwise_90
+P minecraft:jigsaw -3738 62 -292 -3734 63 -288 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3738 62 -292 none
+P minecraft:jigsaw -3756 63 -291 -3753 64 -288 -1 0
+Q minecraft:village/desert/streets/turn_01 -3753 63 -288 clockwise_180
+P minecraft:jigsaw -3778 62 -284 -3764 63 -273 -1 0
+Q minecraft:village/desert/streets/straight_01 -3764 62 -273 clockwise_180
+P minecraft:jigsaw -3763 62 -282 -3759 63 -278 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3759 62 -282 clockwise_90
+P minecraft:jigsaw -3758 64 -276 -3755 65 -274 -1 0
+Q minecraft:village/desert/streets/straight_03 -3755 64 -274 clockwise_180
+P minecraft:jigsaw -3753 65 -248 -3753 65 -248 -1 0
+Q feature:minecraft:pile_hay -3753 65 -248 counterclockwise_90
+P minecraft:jigsaw -3765 64 -235 -3754 65 -221 -1 0
+Q minecraft:village/desert/streets/straight_01 -3754 64 -235 clockwise_90
+P minecraft:jigsaw -3762 64 -242 -3758 69 -236 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -3758 64 -236 clockwise_180
+P minecraft:jigsaw -3762 64 -248 -3758 68 -244 -1 0
+Q minecraft:village/desert/houses/desert_small_house_8 -3758 64 -248 clockwise_90
+P minecraft:jigsaw -3763 64 -259 -3763 64 -259 -1 0
+Q feature:minecraft:pile_hay -3763 64 -259 none
+P minecraft:jigsaw -3768 64 -266 -3764 65 -262 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3768 64 -266 none
+P minecraft:jigsaw -3767 64 -256 -3767 66 -256 -1 0
+Q minecraft:village/common/animals/cat_jellie -3767 64 -256 counterclockwise_90
+P minecraft:jigsaw -3772 63 -261 -3768 68 -255 -1 0
+Q minecraft:village/desert/houses/desert_farm_1 -3768 63 -255 clockwise_180
+P minecraft:jigsaw -3780 66 -269 -3777 67 -266 -1 0
+Q minecraft:village/desert/streets/turn_01 -3777 66 -269 clockwise_90
+P minecraft:jigsaw -3775 68 -271 -3775 68 -271 -1 0
+Q feature:minecraft:pile_hay -3775 68 -271 clockwise_90
+P minecraft:jigsaw -3772 59 -261 -3770 60 -258 -1 0
+Q minecraft:village/desert/streets/straight_03 -3772 59 -258 counterclockwise_90
+P minecraft:jigsaw -3768 67 -263 -3768 67 -263 -1 0
+Q feature:minecraft:patch_cactus -3768 67 -263 clockwise_180
+P minecraft:jigsaw -3717 63 -297 -3717 65 -297 -1 0
+Q minecraft:village/desert/villagers/unemployed -3717 63 -297 clockwise_90
+P minecraft:jigsaw -3733 62 -307 -3728 63 -302 -1 0
+Q minecraft:village/desert/streets/corner_02 -3733 62 -302 counterclockwise_90
+P minecraft:jigsaw -3721 62 -306 -3716 67 -302 -1 0
+Q minecraft:village/desert/houses/desert_small_house_1 -3721 62 -306 none
+P minecraft:jigsaw -3741 63 -283 -3741 66 -283 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3741 63 -283 clockwise_180
+P minecraft:jigsaw -3727 63 -286 -3727 66 -286 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3727 63 -286 none
+P minecraft:jigsaw -3742 65 -211 -3742 67 -211 -1 0
+Q minecraft:village/desert/villagers/unemployed -3742 65 -211 clockwise_180
+P minecraft:jigsaw -3729 64 -211 -3729 66 -211 -1 0
+Q minecraft:village/desert/villagers/unemployed -3729 64 -211 counterclockwise_90
+P minecraft:jigsaw -3730 64 -209 -3730 66 -209 -1 0
+Q minecraft:village/common/animals/cat_jellie -3730 64 -209 clockwise_180
+P minecraft:jigsaw -3740 64 -205 -3740 65 -205 -1 0
+Q minecraft:village/desert/villagers/baby -3740 64 -205 none
+P minecraft:jigsaw -3731 63 -220 -3727 64 -216 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3727 63 -220 clockwise_90
+P minecraft:jigsaw -3736 63 -225 -3732 64 -221 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3732 63 -221 clockwise_180
+P minecraft:jigsaw -3751 64 -227 -3737 65 -216 -1 0
+Q minecraft:village/desert/streets/straight_01 -3737 64 -216 clockwise_180
+P minecraft:jigsaw -3732 63 -202 -3727 68 -198 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -3732 63 -198 counterclockwise_90
+P minecraft:jigsaw -3740 64 -202 -3736 69 -197 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -3736 64 -197 clockwise_180
+P minecraft:jigsaw -3731 63 -190 -3731 66 -190 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3731 63 -190 clockwise_180
+P minecraft:jigsaw -3745 66 -196 -3742 67 -194 -1 0
+Q minecraft:village/desert/streets/straight_03 -3742 66 -194 clockwise_180
+P minecraft:jigsaw -3736 64 -195 -3736 66 -195 -1 0
+Q minecraft:village/common/animals/cat_persian -3736 64 -195 clockwise_180
+P minecraft:jigsaw -3741 65 -193 -3737 70 -188 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -3741 65 -193 none
+P minecraft:jigsaw -3747 63 -297 -3747 65 -297 -1 0
+Q minecraft:village/common/animals/cat_persian -3747 63 -297 none
+P minecraft:jigsaw -3748 63 -295 -3748 65 -295 -1 0
+Q minecraft:village/desert/villagers/unemployed -3748 63 -295 counterclockwise_90
+P minecraft:jigsaw -3744 63 -311 -3744 66 -311 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3744 63 -311 clockwise_90
+P minecraft:jigsaw -3741 62 -314 -3736 66 -310 -1 0
+Q minecraft:village/desert/houses/desert_small_house_3 -3736 62 -314 clockwise_90
+P minecraft:jigsaw -3753 63 -320 -3749 69 -312 -1 0
+Q minecraft:village/desert/houses/desert_library_1 -3749 63 -320 clockwise_90
+P minecraft:jigsaw -3755 64 -335 -3738 65 -321 -1 0
+Q minecraft:village/desert/streets/crossroad_01 -3738 64 -321 clockwise_180
+P minecraft:jigsaw -3749 63 -304 -3749 65 -304 -1 0
+Q minecraft:village/desert/villagers/unemployed -3749 63 -304 clockwise_90
+P minecraft:jigsaw -3740 62 -298 -3735 63 -293 -1 0
+Q minecraft:village/desert/streets/corner_02 -3740 62 -298 none
+P minecraft:jigsaw -3733 62 -291 -3730 63 -289 -1 0
+Q minecraft:village/desert/streets/straight_03 -3733 62 -291 none
+P minecraft:jigsaw -3756 65 -291 -3756 68 -291 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3756 65 -291 clockwise_180
+P minecraft:jigsaw -3793 67 -280 -3779 68 -274 -1 0
+Q minecraft:village/desert/streets/corner_01 -3779 67 -280 clockwise_90
+P minecraft:jigsaw -3765 63 -273 -3765 66 -273 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3765 63 -273 clockwise_180
+P minecraft:jigsaw -3763 62 -277 -3759 63 -273 -1 0
+Q minecraft:village/desert/streets/crossroad_03 -3763 62 -273 counterclockwise_90
+P minecraft:jigsaw -3777 67 -284 -3771 71 -277 -1 0
+Q minecraft:village/desert/houses/desert_small_house_7 -3777 67 -277 counterclockwise_90
+P minecraft:jigsaw -3770 63 -283 -3764 69 -277 -1 0
+Q minecraft:village/desert/houses/desert_armorer_1 -3770 63 -277 counterclockwise_90
+P minecraft:jigsaw -3762 62 -286 -3759 63 -283 -1 0
+Q minecraft:village/desert/streets/turn_01 -3759 62 -283 clockwise_180
+P minecraft:jigsaw -3758 62 -282 -3755 63 -279 -1 0
+Q minecraft:village/desert/streets/turn_01 -3758 62 -282 none
+P minecraft:jigsaw -3764 65 -235 -3758 70 -231 -1 0
+Q minecraft:village/desert/houses/desert_small_house_2 -3758 65 -231 clockwise_180
+P minecraft:jigsaw -3754 70 -222 -3754 70 -222 -1 0
+Q feature:minecraft:pile_hay -3754 70 -222 none
+P minecraft:jigsaw -3765 69 -220 -3754 70 -206 -1 0
+Q minecraft:village/desert/streets/straight_01 -3754 69 -220 clockwise_90
+P minecraft:jigsaw -3754 65 -234 -3754 68 -234 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3754 65 -234 none
+P minecraft:jigsaw -3763 66 -230 -3758 71 -226 -1 0
+Q minecraft:village/desert/houses/desert_small_house_5 -3758 66 -230 clockwise_90
+P minecraft:jigsaw -3760 65 -246 -3760 67 -246 -1 0
+Q minecraft:village/desert/villagers/unemployed -3760 65 -246 none
+P minecraft:jigsaw -3780 67 -266 -3780 70 -266 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3780 67 -266 counterclockwise_90
+P minecraft:jigsaw -3780 67 -272 -3778 68 -270 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -3780 67 -270 counterclockwise_90
+P minecraft:jigsaw -3772 50 -265 -3770 51 -262 -1 0
+Q minecraft:village/desert/streets/straight_03 -3770 50 -265 clockwise_90
+P minecraft:jigsaw -3772 48 -257 -3767 49 -252 -1 0
+Q minecraft:village/desert/streets/corner_02 -3767 48 -252 clockwise_180
+P minecraft:jigsaw -3733 62 -301 -3728 63 -296 -1 0
+Q minecraft:village/desert/streets/corner_02 -3728 62 -296 clockwise_180
+P minecraft:jigsaw -3729 63 -303 -3729 66 -303 -1 0
+Q minecraft:village/desert/desert_lamp_1 -3729 63 -303 clockwise_90
+P minecraft:jigsaw -3718 63 -304 -3718 65 -304 -1 0
+Q minecraft:village/desert/villagers/unemployed -3718 63 -304 clockwise_90
+P minecraft:jigsaw -3726 62 -219 -3724 63 -217 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -3726 62 -219 none
+P minecraft:jigsaw -3730 62 -223 -3728 63 -221 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -3730 62 -221 counterclockwise_90
+P minecraft:jigsaw -3748 68 -196 -3746 69 -194 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -3746 68 -194 clockwise_180
+P minecraft:jigsaw -3746 66 -338 -3744 67 -336 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -3746 66 -336 counterclockwise_90
+P minecraft:jigsaw -3737 65 -329 -3735 66 -327 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -3737 65 -329 none
+P minecraft:jigsaw -3729 62 -291 -3727 63 -289 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -3729 62 -291 none
+P minecraft:jigsaw -3784 66 -283 -3782 67 -281 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -3784 66 -281 counterclockwise_90
+P minecraft:jigsaw -3758 63 -286 -3756 64 -284 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -3758 63 -286 none
+P minecraft:jigsaw -3757 71 -205 -3755 72 -203 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -3755 71 -205 clockwise_90
+P minecraft:jigsaw -3772 62 -268 -3770 63 -266 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -3772 62 -266 counterclockwise_90
+P minecraft:jigsaw -3766 63 -254 -3764 64 -252 -1 0
+Q minecraft:village/desert/terminators/terminator_02 -3766 63 -254 none
+P minecraft:jigsaw -3772 48 -260 -3770 49 -258 -1 0
+Q minecraft:village/desert/terminators/terminator_01 -3772 48 -258 counterclockwise_90
+C -3792 8 -319 minecraft:chest minecraft:chests/ruined_portal 4280392023140730656
+C -3750 63 -304 minecraft:chest minecraft:chests/village/village_desert_house -1642571006761281137
+C -3739 76 -257 minecraft:chest minecraft:chests/village/village_desert_house -5580142850220155440

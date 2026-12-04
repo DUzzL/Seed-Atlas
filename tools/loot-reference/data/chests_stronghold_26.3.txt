@@ -1,0 +1,1281 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; C <x y z> <block> <table> <loot seed>
+W 12345
+S stronghold -35 -103 -627 -6 -1748 -522 22 -1628
+P minecraft:shstart -558 12 -1646 -554 22 -1642 2 0
+P minecraft:sh5c -561 10 -1657 -552 18 -1647 2 1
+P minecraft:shssd -557 4 -1665 -553 14 -1658 2 2
+P minecraft:shs -568 12 -1651 -562 16 -1647 1 2
+P minecraft:shlt -551 12 -1651 -547 16 -1647 3 2
+P minecraft:shssd -551 6 -1659 -547 16 -1652 2 3
+P minecraft:shlt -557 4 -1670 -553 8 -1666 2 3
+P minecraft:shs -575 12 -1651 -569 16 -1647 1 3
+P minecraft:shcc -582 12 -1651 -576 16 -1647 1 4
+P minecraft:shlt -574 12 -1656 -570 16 -1652 2 4
+P minecraft:shph -593 12 -1651 -583 16 -1643 1 5
+P minecraft:shrt -579 12 -1656 -575 16 -1652 1 5
+P minecraft:shssd -551 0 -1667 -547 10 -1660 2 4
+P minecraft:shlt -562 4 -1670 -558 8 -1666 1 4
+P minecraft:shs -579 12 -1663 -575 16 -1657 2 6
+P minecraft:shlt -551 0 -1672 -547 4 -1668 2 5
+P minecraft:shrt -598 12 -1651 -594 16 -1647 1 6
+P minecraft:shs -579 12 -1670 -575 16 -1664 2 7
+P minecraft:shrt -584 12 -1662 -580 16 -1658 1 7
+P minecraft:shlt -574 12 -1662 -570 16 -1658 3 7
+P minecraft:shssd -584 6 -1670 -580 16 -1663 2 8
+P minecraft:shs -584 6 -1677 -580 10 -1671 2 9
+P minecraft:shrt -579 12 -1675 -575 16 -1671 2 8
+P minecraft:shs -574 12 -1669 -568 16 -1665 3 8
+P minecraft:shfc -574 12 -1665 -570 16 -1663 2 8
+P minecraft:shcc -567 12 -1669 -561 16 -1665 3 9
+P minecraft:shs -573 12 -1676 -569 16 -1670 2 9
+P minecraft:shfc -573 12 -1664 -569 16 -1662 0 9
+P minecraft:shph -598 12 -1662 -590 16 -1652 2 7
+P minecraft:shfc -574 12 -1675 -573 16 -1671 3 9
+P minecraft:shs -584 6 -1684 -580 10 -1678 2 10
+P minecraft:shlt -589 6 -1676 -585 10 -1672 1 10
+P minecraft:shs -579 6 -1676 -573 10 -1672 3 10
+P minecraft:shssd -598 6 -1670 -594 16 -1663 2 8
+P minecraft:shsd -572 0 -1676 -568 10 -1672 3 11
+P minecraft:shcc -589 6 -1671 -585 10 -1665 0 11
+P minecraft:shs -567 0 -1676 -561 4 -1672 3 12
+P minecraft:shrt -589 6 -1664 -585 10 -1660 0 12
+P minecraft:shcc -598 6 -1677 -594 10 -1671 2 9
+P minecraft:shpr -576 12 -1692 -566 19 -1677 2 10
+P minecraft:shfc -575 12 -1675 -574 16 -1671 1 10
+P minecraft:shrt -568 12 -1675 -564 16 -1671 3 10
+P minecraft:shfc -568 12 -1670 -564 16 -1669 0 11
+P minecraft:shph -598 6 -1688 -590 10 -1678 2 10
+P minecraft:shs -598 6 -1695 -594 10 -1689 2 11
+P minecraft:shrc -601 6 -1706 -591 12 -1696 2 12
+P minecraft:shs -605 6 -1694 -599 10 -1690 1 12
+P minecraft:shli -620 6 -1697 -606 16 -1684 1 13
+P minecraft:shph -584 6 -1695 -576 10 -1685 2 11
+P minecraft:shlt -589 6 -1683 -585 10 -1679 1 11
+P minecraft:shs -598 6 -1713 -594 10 -1707 2 13
+P minecraft:shrt -606 6 -1703 -602 10 -1699 1 13
+P minecraft:shs -590 6 -1703 -584 10 -1699 3 13
+P minecraft:shrt -562 4 -1665 -558 8 -1661 0 5
+P minecraft:shs -560 0 -1676 -554 4 -1672 3 13
+P minecraft:shfc -553 0 -1676 -551 4 -1672 3 14
+P minecraft:shlt -559 0 -1681 -555 4 -1677 2 14
+P minecraft:shs -583 6 -1703 -577 10 -1699 3 14
+P minecraft:shlt -589 6 -1698 -585 10 -1694 0 14
+P minecraft:shfc -589 6 -1678 -585 10 -1676 0 12
+P minecraft:shsd -606 0 -1708 -602 10 -1704 2 14
+P minecraft:shs -566 0 -1681 -560 4 -1677 1 15
+P minecraft:shlt -598 6 -1718 -594 10 -1714 2 14
+P minecraft:shs -576 6 -1703 -570 10 -1699 3 15
+P minecraft:shlt -582 6 -1708 -578 10 -1704 2 15
+P minecraft:shs -605 6 -1718 -599 10 -1714 1 15
+P minecraft:shrt -587 6 -1708 -583 10 -1704 1 16
+P minecraft:shfc -584 6 -1698 -580 10 -1696 2 12
+P minecraft:shs -569 6 -1703 -563 10 -1699 3 16
+P minecraft:shsd -575 0 -1708 -571 10 -1704 2 16
+P minecraft:shs -573 0 -1681 -567 4 -1677 1 16
+P minecraft:shlt -565 0 -1686 -561 4 -1682 2 16
+P minecraft:shrt -578 0 -1681 -574 4 -1677 1 17
+P minecraft:shs -572 0 -1688 -568 4 -1682 2 17
+P minecraft:shlt -610 6 -1718 -606 10 -1714 1 16
+P minecraft:shrc -578 0 -1719 -568 6 -1709 2 17
+P minecraft:sh5c -590 4 -1719 -581 12 -1709 2 17
+P minecraft:shrc -578 0 -1730 -568 6 -1720 2 18
+P minecraft:shrt -567 0 -1716 -563 4 -1712 3 18
+P minecraft:shs -562 6 -1703 -556 10 -1699 3 17
+P minecraft:shli -571 6 -1698 -558 11 -1684 0 17
+P minecraft:shph -567 0 -1711 -559 4 -1701 0 19
+P minecraft:shlt -555 6 -1703 -551 10 -1699 3 18
+P minecraft:shrt -561 6 -1708 -557 10 -1704 2 18
+P minecraft:shs -555 6 -1710 -551 10 -1704 2 19
+P minecraft:shlt -555 6 -1715 -551 10 -1711 2 20
+P minecraft:shs -550 6 -1709 -544 10 -1705 3 20
+P minecraft:shrt -586 4 -1724 -582 8 -1720 2 18
+P minecraft:shs -580 8 -1719 -574 12 -1715 3 18
+P minecraft:shsd -543 0 -1709 -539 10 -1705 3 21
+P minecraft:shrt -567 0 -1700 -563 4 -1696 0 20
+P minecraft:shs -562 6 -1715 -556 10 -1711 1 21
+P minecraft:shlt -538 0 -1709 -534 4 -1705 3 22
+P minecraft:shs -573 8 -1719 -567 12 -1715 3 19
+P minecraft:shrt -579 8 -1724 -575 12 -1720 2 19
+P minecraft:shsd -578 -6 -1686 -574 4 -1682 2 18
+P minecraft:shlt -578 -6 -1691 -574 -2 -1687 2 19
+P minecraft:shrt -567 4 -1665 -563 8 -1661 1 6
+P minecraft:shs -538 0 -1716 -534 4 -1710 2 23
+P minecraft:shfc -568 0 -1686 -566 4 -1682 1 17
+P minecraft:shrt -538 0 -1721 -534 4 -1717 2 24
+P minecraft:shs -545 0 -1715 -539 4 -1711 1 24
+P minecraft:shlt -574 8 -1724 -570 12 -1720 3 20
+P minecraft:shs -585 -6 -1691 -579 -2 -1687 1 20
+P minecraft:shrt -575 0 -1735 -571 4 -1731 2 19
+P minecraft:shs -567 0 -1727 -561 4 -1723 3 19
+P minecraft:sh5c -560 -2 -1730 -550 6 -1721 3 20
+P minecraft:shs -566 0 -1734 -562 4 -1728 2 20
+P minecraft:shfc -556 6 -1708 -555 10 -1704 3 19
+P minecraft:shlt -549 -2 -1726 -545 2 -1722 3 21
+P minecraft:shs -554 2 -1737 -550 6 -1731 2 21
+P minecraft:shlt -549 -2 -1731 -545 2 -1727 2 22
+P minecraft:shrt -561 6 -1720 -557 10 -1716 2 22
+P minecraft:shs -552 0 -1715 -546 4 -1711 1 25
+P minecraft:shfc -544 0 -1710 -540 4 -1709 0 25
+P minecraft:shlt -574 8 -1729 -570 12 -1725 2 21
+P minecraft:shs -556 6 -1720 -550 10 -1716 3 23
+P minecraft:shlt -572 0 -1700 -568 4 -1696 1 21
+P minecraft:shs -533 0 -1721 -527 4 -1717 3 25
+P minecraft:shrt -566 0 -1739 -562 4 -1735 2 21
+P minecraft:shfc -568 0 -1733 -567 4 -1729 1 21
+P minecraft:shlt -572 8 -1714 -568 12 -1710 0 20
+P minecraft:shfc -570 0 -1735 -568 4 -1731 3 20
+P minecraft:shrt -610 6 -1713 -606 10 -1709 0 17
+P minecraft:shlt -557 0 -1715 -553 4 -1711 1 26
+P minecraft:shs -551 0 -1710 -547 4 -1704 0 26
+P minecraft:shlt -549 6 -1720 -545 10 -1716 3 24
+P minecraft:shrt -561 0 -1739 -557 4 -1735 3 22
+P minecraft:shlt -526 0 -1721 -522 4 -1717 3 26
+P minecraft:shrt -532 0 -1726 -528 4 -1722 2 26
+P minecraft:shs -532 0 -1716 -528 4 -1710 0 26
+P minecraft:shlt -567 4 -1670 -563 8 -1666 2 7
+P minecraft:shs -557 0 -1710 -553 4 -1704 0 27
+P minecraft:shlt -551 0 -1703 -547 4 -1699 0 27
+P minecraft:shfc -553 0 -1709 -552 4 -1705 1 27
+P minecraft:shfc -546 0 -1709 -544 4 -1705 3 27
+P minecraft:shs -574 4 -1670 -568 8 -1666 1 8
+P minecraft:shrt -579 8 -1729 -575 12 -1725 1 22
+P minecraft:shs -572 0 -1695 -568 4 -1689 0 22
+P minecraft:shrt -567 8 -1714 -563 12 -1710 3 21
+P minecraft:shs -579 8 -1736 -575 12 -1730 2 23
+P minecraft:shlt -526 0 -1726 -522 4 -1722 2 27
+P minecraft:shs -546 0 -1703 -540 4 -1699 3 28
+P minecraft:shrc -596 -6 -1694 -586 0 -1684 1 21
+P minecraft:shrt -584 -6 -1686 -580 -2 -1682 0 21
+P minecraft:shs -579 0 -1694 -573 4 -1690 1 23
+P minecraft:shlt -579 4 -1670 -575 8 -1666 1 9
+P minecraft:shrt -573 4 -1665 -569 8 -1661 0 9
+P minecraft:shs -579 4 -1665 -575 8 -1659 0 10
+P minecraft:shfc -527 0 -1726 -526 4 -1722 3 27
+P minecraft:shfc -586 -6 -1686 -585 -2 -1682 1 22
+P minecraft:shfc -575 4 -1665 -574 8 -1661 1 10
+P minecraft:shfc -528 0 -1726 -527 4 -1722 1 28
+P minecraft:shrt -615 6 -1713 -611 10 -1709 1 18
+P minecraft:shrc -582 4 -1658 -572 10 -1648 0 11
+P minecraft:shfc -574 4 -1664 -573 8 -1660 3 11
+P minecraft:shlt -579 4 -1647 -575 8 -1643 0 12
+P minecraft:shs -589 4 -1655 -583 8 -1651 1 12
+P minecraft:shlt -571 4 -1655 -567 8 -1651 3 12
+P minecraft:shrt -574 4 -1647 -570 8 -1643 3 13
+P minecraft:shlt -571 4 -1660 -567 8 -1656 2 13
+P minecraft:shrt -554 2 -1742 -550 6 -1738 2 22
+P minecraft:shs -579 8 -1743 -575 12 -1737 2 24
+P minecraft:shrt -574 8 -1735 -570 12 -1731 3 24
+P minecraft:shlt -557 0 -1703 -553 4 -1699 0 28
+P minecraft:shfc -559 0 -1709 -558 4 -1705 1 28
+P minecraft:shfc -552 0 -1709 -551 4 -1705 3 28
+P minecraft:shs -615 6 -1720 -611 10 -1714 2 19
+P minecraft:shrt -549 2 -1742 -545 6 -1738 3 23
+P minecraft:shlt -549 6 -1725 -545 10 -1721 2 25
+P minecraft:shfc -574 8 -1730 -570 12 -1729 0 25
+P minecraft:shs -615 6 -1727 -611 10 -1721 2 20
+P minecraft:shlt -620 6 -1719 -616 10 -1715 1 20
+P minecraft:shs -615 6 -1734 -611 10 -1728 2 21
+P minecraft:shfc -574 4 -1660 -572 8 -1656 1 14
+P minecraft:shlt -584 0 -1694 -580 4 -1690 1 24
+P minecraft:shs -539 0 -1703 -533 4 -1699 3 29
+P minecraft:shfc -545 0 -1705 -541 4 -1704 2 29
+P minecraft:shrt -594 4 -1655 -590 8 -1651 1 13
+P minecraft:shs -588 4 -1650 -584 8 -1644 0 13
+P minecraft:shlt -579 8 -1748 -575 12 -1744 2 25
+P minecraft:shs -586 8 -1742 -580 12 -1738 1 25
+P minecraft:shrt -588 4 -1643 -584 8 -1639 0 14
+P minecraft:shs -574 4 -1642 -570 8 -1636 0 14
+P minecraft:shrt -601 -6 -1691 -597 -2 -1687 1 22
+P minecraft:shrc -596 -6 -1705 -586 0 -1695 2 22
+P minecraft:shs -593 -6 -1683 -589 -2 -1677 0 22
+P minecraft:shrt -601 -6 -1696 -597 -2 -1692 2 23
+P minecraft:shlt -584 8 -1748 -580 12 -1744 1 26
+P minecraft:shs -594 4 -1662 -590 8 -1656 2 14
+P minecraft:shlt -615 6 -1739 -611 10 -1735 2 22
+P minecraft:shrt -620 6 -1733 -616 10 -1729 1 22
+P minecraft:shs -610 6 -1733 -604 10 -1729 3 22
+P minecraft:shfc -552 0 -1703 -551 4 -1699 3 29
+P minecraft:shrt -591 8 -1742 -587 12 -1738 1 26
+P minecraft:shfc -585 8 -1744 -581 12 -1743 2 26
+P minecraft:shlt -584 0 -1689 -580 4 -1685 0 25
+P minecraft:shs -622 6 -1739 -616 10 -1735 1 23
+P minecraft:shrt -603 6 -1733 -599 10 -1729 3 23
+P minecraft:shlt -609 6 -1738 -605 10 -1734 2 23
+P minecraft:shrt -603 6 -1728 -599 10 -1724 0 24
+P minecraft:shlt -608 6 -1728 -604 10 -1724 1 25
+P minecraft:shrt -591 8 -1747 -587 12 -1743 2 27
+P minecraft:shs -620 6 -1714 -616 10 -1708 0 21
+P minecraft:shrt -627 6 -1739 -623 10 -1735 1 24
+P minecraft:shlt -621 6 -1744 -617 10 -1740 2 24
+P minecraft:shfc -621 6 -1734 -617 10 -1733 0 24
+P minecraft:shs -593 -6 -1712 -589 -2 -1706 2 23
+P minecraft:shlt -601 -6 -1702 -597 -2 -1698 1 23
+P minecraft:shrt -585 -6 -1702 -581 -2 -1698 3 23
+P minecraft:shfc -586 8 -1747 -584 12 -1743 3 28
+P minecraft:shfc -584 8 -1743 -580 12 -1742 0 27
+P minecraft:shlt -574 4 -1635 -570 8 -1631 0 15
+P minecraft:shrt -579 4 -1641 -575 8 -1637 1 15
+P minecraft:shs -569 4 -1641 -563 8 -1637 3 15
+P minecraft:shrt -532 0 -1709 -528 4 -1705 0 27
+P minecraft:sh5c -562 2 -1644 -552 10 -1635 3 16
+P minecraft:shrt -568 4 -1646 -564 8 -1642 2 16
+P minecraft:shs -627 6 -1746 -623 10 -1740 2 25
+P minecraft:shfc -579 4 -1643 -575 8 -1642 2 16
+P minecraft:shlt -593 4 -1643 -589 8 -1639 1 15
+P minecraft:shfc -623 6 -1744 -622 10 -1740 1 25
+P minecraft:shfc -620 6 -1735 -616 10 -1734 2 23
+P minecraft:shs -620 6 -1707 -616 10 -1701 0 22
+P minecraft:sh5c -596 2 -1638 -587 10 -1628 0 16
+C -639 55 -1658 minecraft:chest minecraft:chests/simple_dungeon 3834410802929334526
+C -611 9 -1694 minecraft:chest minecraft:chests/stronghold_library 4791656107257713630
+C -593 -15 -1704 minecraft:chest minecraft:chests/simple_dungeon 2603641974617800365
+C -607 14 -1685 minecraft:chest minecraft:chests/stronghold_library 6147945635121900950
+C -595 8 -1674 minecraft:chest minecraft:chests/stronghold_corridor 4960195098873836818
+C -586 8 -1668 minecraft:chest minecraft:chests/stronghold_corridor 2290894551100594173
+C -579 8 -1650 minecraft:chest minecraft:chests/stronghold_crossing -2167784025235152214
+C -579 14 -1648 minecraft:chest minecraft:chests/stronghold_corridor -6841838626531611739
+C -573 -13 -1690 minecraft:chest minecraft:chests/simple_dungeon -7569521787044524605
+C -574 -13 -1691 minecraft:chest minecraft:chests/simple_dungeon -2672561767277894251
+C -568 9 -1693 minecraft:chest minecraft:chests/stronghold_library 3443740233605873330
+C -564 14 -1666 minecraft:chest minecraft:chests/stronghold_corridor -5865020466936867782
+S stronghold 110 23 1731 -26 349 1857 -2 456
+P minecraft:shstart 1762 -14 370 1766 -4 374 0 0
+P minecraft:sh5c 1759 -16 375 1768 -8 385 0 1
+P minecraft:shlt 1763 -16 386 1767 -12 390 0 2
+P minecraft:shs 1752 -12 381 1758 -8 385 1 2
+P minecraft:sh5c 1769 -14 378 1779 -6 387 3 2
+P minecraft:shlt 1780 -14 382 1784 -10 386 3 3
+P minecraft:shrt 1775 -10 373 1779 -6 377 2 3
+P minecraft:shrc 1772 -10 388 1782 -4 398 0 3
+P minecraft:shcc 1780 -14 375 1784 -10 381 2 4
+P minecraft:shrt 1747 -12 381 1751 -8 385 1 3
+P minecraft:shlt 1753 -12 386 1757 -8 390 0 3
+P minecraft:shrt 1780 -14 370 1784 -10 374 2 5
+P minecraft:shlt 1775 -10 399 1779 -6 403 0 4
+P minecraft:shs 1765 -10 391 1771 -6 395 1 4
+P minecraft:shrc 1783 -10 388 1793 -4 398 3 4
+P minecraft:shlt 1758 -12 386 1762 -8 390 3 4
+P minecraft:shph 1780 -10 399 1790 -6 407 3 5
+P minecraft:shs 1794 -10 391 1800 -6 395 3 5
+P minecraft:shssd 1786 -16 380 1790 -6 387 2 5
+P minecraft:shlt 1786 -16 375 1790 -12 379 2 6
+P minecraft:shs 1785 -14 370 1791 -10 374 3 6
+P minecraft:shlt 1791 -10 399 1795 -6 403 3 6
+P minecraft:shs 1758 -10 391 1764 -6 395 1 5
+P minecraft:shlt 1766 -10 396 1770 -6 400 0 5
+P minecraft:shs 1801 -10 391 1807 -6 395 3 6
+P minecraft:shrt 1747 -12 376 1751 -8 380 2 4
+P minecraft:shrc 1808 -10 388 1818 -4 398 3 7
+P minecraft:shsd 1819 -16 391 1823 -6 395 3 8
+P minecraft:shlt 1811 -10 383 1815 -6 387 2 8
+P minecraft:shrc 1808 -10 399 1818 -4 409 0 8
+P minecraft:shli 1792 -14 367 1806 -4 380 3 7
+P minecraft:shssd 1786 -20 362 1790 -10 369 2 7
+P minecraft:sh5c 1824 -18 388 1834 -10 397 3 9
+P minecraft:shrt 1835 -18 392 1839 -14 396 3 10
+P minecraft:shs 1824 -16 381 1828 -12 387 2 10
+P minecraft:shlt 1830 -14 383 1834 -10 387 2 10
+P minecraft:shsd 1830 -20 398 1834 -10 402 0 10
+P minecraft:shlt 1786 -20 357 1790 -16 361 2 8
+P minecraft:shrc 1827 -20 403 1837 -14 413 0 11
+P minecraft:shsd 1811 -16 410 1815 -6 414 0 9
+P minecraft:shs 1801 -10 402 1807 -6 406 1 9
+P minecraft:sh5c 1819 -12 399 1829 -4 408 3 9
+P minecraft:shpr 1821 -16 365 1831 -9 380 2 11
+P minecraft:shlt 1819 -16 382 1823 -12 386 1 11
+P minecraft:shs 1779 -20 357 1785 -16 361 1 9
+P minecraft:shrt 1830 -20 414 1834 -16 418 0 12
+P minecraft:shs 1820 -20 406 1826 -16 410 1 12
+P minecraft:shsd 1838 -26 406 1842 -16 410 3 12
+P minecraft:shrt 1835 -18 397 1839 -14 401 0 11
+P minecraft:shs 1823 -20 414 1829 -16 418 1 13
+P minecraft:shfc 1771 -10 396 1772 -6 400 3 6
+P minecraft:shrc 1768 -20 354 1778 -14 364 1 10
+P minecraft:shlt 1780 -20 362 1784 -16 366 0 10
+P minecraft:shph 1757 -20 357 1767 -16 365 1 11
+P minecraft:shlt 1771 -20 349 1775 -16 353 2 11
+P minecraft:shcc 1771 -20 365 1775 -16 371 0 11
+P minecraft:shrt 1806 -10 383 1810 -6 387 1 9
+P minecraft:shlt 1766 -20 349 1770 -16 353 1 12
+P minecraft:shs 1752 -12 376 1758 -8 380 3 5
+P minecraft:shlt 1753 -10 391 1757 -6 395 1 6
+P minecraft:shsd 1759 -16 396 1763 -6 400 0 6
+P minecraft:shcc 1830 -12 403 1836 -8 407 3 10
+P minecraft:shlt 1819 -10 409 1823 -6 413 0 10
+P minecraft:shcc 1825 -8 409 1829 -4 415 0 10
+P minecraft:shs 1837 -12 403 1843 -8 407 3 11
+P minecraft:shlt 1753 -10 396 1757 -6 400 0 7
+P minecraft:shrt 1753 -12 371 1757 -8 375 2 6
+P minecraft:shlt 1825 -8 416 1829 -4 420 0 11
+P minecraft:shs 1816 -20 414 1822 -16 418 1 14
+P minecraft:shlt 1843 -26 406 1847 -22 410 3 13
+P minecraft:shs 1843 -26 399 1847 -22 405 2 14
+P minecraft:shph 1843 -26 388 1851 -22 398 2 15
+P minecraft:shlt 1838 -26 400 1842 -22 404 1 15
+P minecraft:shs 1843 -26 381 1847 -22 387 2 16
+P minecraft:shfc 1817 -20 411 1821 -16 413 2 15
+P minecraft:shlt 1817 -20 419 1821 -16 423 0 15
+P minecraft:shrt 1771 -20 372 1775 -16 376 0 12
+P minecraft:shs 1844 -12 403 1850 -8 407 3 12
+P minecraft:shli 1835 -12 388 1848 -2 402 2 12
+P minecraft:shlt 1830 -8 416 1834 -4 420 3 12
+P minecraft:shfc 1785 -20 362 1786 -16 366 3 11
+P minecraft:shrt 1811 -16 415 1815 -12 419 0 10
+P minecraft:shlt 1759 -16 401 1763 -12 405 0 7
+P minecraft:shrt 1830 -8 411 1834 -4 415 2 13
+P minecraft:shlt 1821 -20 401 1825 -16 405 2 13
+P minecraft:shs 1814 -20 401 1820 -16 405 1 14
+P minecraft:shph 1803 -20 401 1813 -16 409 1 15
+P minecraft:shfc 1838 -26 405 1842 -22 406 0 16
+P minecraft:shrt 1798 -20 401 1802 -16 405 1 16
+P minecraft:shs 1804 -16 415 1810 -12 419 1 11
+P minecraft:shlt 1796 -10 402 1800 -6 406 1 10
+P minecraft:shrt 1802 -10 407 1806 -6 411 0 10
+P minecraft:shlt 1796 -10 407 1800 -6 411 0 11
+P minecraft:shfc 1800 -10 407 1801 -6 411 1 11
+P minecraft:shs 1750 -20 357 1756 -16 361 1 12
+P minecraft:shrt 1764 -16 401 1768 -12 405 3 8
+P minecraft:shlt 1764 -16 406 1768 -12 410 0 9
+P minecraft:shs 1797 -16 415 1803 -12 419 1 12
+P minecraft:sh5c 1802 -18 420 1811 -10 430 0 12
+P minecraft:shlt 1769 -16 406 1773 -12 410 3 10
+P minecraft:shfc 1801 -10 407 1802 -6 411 3 12
+P minecraft:shs 1843 -26 374 1847 -22 380 2 17
+P minecraft:shlt 1838 -26 382 1842 -22 386 1 17
+P minecraft:shs 1743 -20 357 1749 -16 361 1 13
+P minecraft:shlt 1751 -20 352 1755 -16 356 2 13
+P minecraft:shs 1751 -20 362 1755 -16 368 0 13
+P minecraft:shrt 1738 -20 357 1742 -16 361 1 14
+P minecraft:shs 1744 -20 362 1748 -16 368 0 14
+P minecraft:shrt 1822 -20 419 1826 -16 423 3 16
+P minecraft:shph 1769 -16 395 1777 -12 405 2 11
+P minecraft:shlt 1851 -12 403 1855 -8 407 3 13
+P minecraft:shrt 1845 -12 408 1849 -8 412 0 13
+P minecraft:shlt 1840 -12 408 1844 -8 412 1 14
+P minecraft:shrt 1792 -16 415 1796 -12 419 1 13
+P minecraft:shlt 1835 -8 411 1839 -4 415 3 14
+P minecraft:shs 1838 -26 387 1842 -22 393 0 18
+P minecraft:shrt 1822 -20 424 1826 -16 428 0 17
+P minecraft:shs 1815 -20 424 1821 -16 428 1 18
+P minecraft:shlt 1838 -26 394 1842 -22 398 0 19
+P minecraft:shs 1798 -20 394 1802 -16 400 2 17
+P minecraft:shrt 1792 -16 410 1796 -12 414 2 14
+P minecraft:shs 1806 -18 431 1810 -14 437 0 13
+P minecraft:shrt 1797 -16 420 1801 -12 424 1 13
+P minecraft:shs 1795 -14 426 1801 -10 430 1 13
+P minecraft:shrt 1843 -26 369 1847 -22 373 2 18
+P minecraft:shlt 1769 -16 390 1773 -12 394 2 12
+P minecraft:shs 1798 -20 387 1802 -16 393 2 18
+P minecraft:shlt 1793 -20 395 1797 -16 399 1 18
+P minecraft:shrt 1848 -26 369 1852 -22 373 3 19
+P minecraft:shs 1806 -18 438 1810 -14 444 0 14
+P minecraft:shlt 1801 -18 432 1805 -14 436 1 14
+P minecraft:shs 1811 -18 432 1817 -14 436 3 14
+P minecraft:shrt 1790 -14 426 1794 -10 430 1 14
+P minecraft:shs 1796 -14 431 1800 -10 437 0 14
+P minecraft:shrt 1796 -14 438 1800 -10 442 0 15
+P minecraft:shs 1789 -14 432 1795 -10 436 1 15
+P minecraft:shlt 1791 -14 438 1795 -10 442 1 16
+P minecraft:shrt 1798 -20 382 1802 -16 386 2 19
+P minecraft:shs 1744 -20 369 1748 -16 375 0 15
+P minecraft:shssd 1736 -26 363 1743 -16 367 1 15
+P minecraft:shs 1851 -12 396 1855 -8 402 2 14
+P minecraft:shssd 1840 -18 413 1844 -8 420 0 15
+P minecraft:shs 1818 -18 432 1824 -14 436 3 15
+P minecraft:shrt 1744 -20 376 1748 -16 380 0 16
+P minecraft:shs 1806 -18 445 1810 -14 451 0 15
+P minecraft:shlt 1731 -26 363 1735 -22 367 1 16
+P minecraft:shrt 1784 -14 432 1788 -10 436 1 16
+P minecraft:shfc 1790 -14 430 1794 -10 431 2 16
+P minecraft:shlt 1790 -14 421 1794 -10 425 2 15
+P minecraft:shs 1751 -20 369 1755 -16 375 0 14
+P minecraft:shlt 1825 -18 432 1829 -14 436 3 16
+P minecraft:shs 1848 -26 374 1852 -22 380 0 20
+P minecraft:shlt 1785 -14 421 1789 -10 425 1 16
+P minecraft:shs 1848 -26 381 1852 -22 387 0 21
+P minecraft:shrt 1853 -26 375 1857 -22 379 3 21
+P minecraft:shlt 1797 -16 410 1801 -12 414 3 15
+P minecraft:shrt 1785 -14 426 1789 -10 430 0 17
+P minecraft:shs 1731 -26 368 1735 -22 374 0 17
+P minecraft:shlt 1801 -18 437 1805 -14 441 0 15
+P minecraft:shrt 1791 -14 443 1795 -10 447 0 17
+P minecraft:shlt 1793 -20 400 1797 -16 404 0 19
+P minecraft:shrt 1806 -18 452 1810 -14 456 0 16
+P minecraft:shssd 1811 -24 446 1818 -14 450 3 16
+C 1732 -54 430 minecraft:chest minecraft:chests/simple_dungeon -3485533865274081376
+C 1774 -18 368 minecraft:chest minecraft:chests/stronghold_corridor 1774870239964871647
+C 1783 -12 378 minecraft:chest minecraft:chests/stronghold_corridor -1526701057297171256
+C 1797 -11 370 minecraft:chest minecraft:chests/stronghold_library 4378009362307024487
+C 1793 -6 379 minecraft:chest minecraft:chests/stronghold_library 628425199467953490
+C 1805 -17 451 minecraft:chest minecraft:chests/simple_dungeon -6436609720951682242
+C 1816 -6 391 minecraft:chest minecraft:chests/stronghold_crossing 3061246195458378037
+C 1838 -9 397 minecraft:chest minecraft:chests/stronghold_library 6839197854417075603
+C 1828 -6 412 minecraft:chest minecraft:chests/stronghold_corridor -2600024045351556263
+C 1833 -10 406 minecraft:chest minecraft:chests/stronghold_corridor 3993311231999827715
+C 1847 -4 401 minecraft:chest minecraft:chests/stronghold_library -8832696237325178087
+W 1
+S stronghold -71 53 -1168 -6 834 -1078 34 959
+P minecraft:shstart -1134 24 850 -1130 34 854 3 0
+P minecraft:sh5c -1129 22 847 -1119 30 856 3 1
+P minecraft:shrt -1118 22 851 -1114 26 855 3 2
+P minecraft:shph -1129 24 857 -1121 28 867 0 2
+P minecraft:sh5c -1132 22 868 -1123 30 878 0 3
+P minecraft:shssd -1128 16 879 -1124 26 886 0 4
+P minecraft:shsd -1122 18 868 -1118 28 872 3 4
+P minecraft:shlt -1122 26 874 -1118 30 878 3 4
+P minecraft:shs -1117 18 868 -1111 22 872 3 5
+P minecraft:shrt -1128 16 887 -1124 20 891 0 5
+P minecraft:shlt -1133 16 887 -1129 20 891 1 6
+P minecraft:shs -1110 18 868 -1104 22 872 3 6
+P minecraft:shsd -1116 12 863 -1112 22 867 2 6
+P minecraft:shlt -1103 18 868 -1099 22 872 3 7
+P minecraft:shs -1103 18 861 -1099 22 867 2 8
+P minecraft:shcc -1116 12 856 -1112 16 862 2 7
+P minecraft:shs -1103 18 854 -1099 22 860 2 9
+P minecraft:shsd -1098 12 862 -1094 22 866 3 9
+P minecraft:shssd -1133 10 892 -1129 20 899 0 7
+P minecraft:shs -1116 12 849 -1112 16 855 2 8
+P minecraft:shli -1119 12 834 -1106 17 848 2 9
+P minecraft:shlt -1121 12 850 -1117 16 854 1 9
+P minecraft:shs -1133 10 900 -1129 14 906 0 8
+P minecraft:shlt -1121 12 855 -1117 16 859 0 10
+P minecraft:shcc -1118 22 856 -1114 26 862 0 3
+P minecraft:shrc -1136 10 907 -1126 16 917 0 9
+P minecraft:shlt -1138 10 901 -1134 14 905 1 9
+P minecraft:shs -1128 10 901 -1122 14 905 3 9
+P minecraft:shrc -1136 10 918 -1126 16 928 0 10
+P minecraft:shs -1143 10 910 -1137 14 914 1 10
+P minecraft:shpr -1125 10 907 -1110 17 917 3 10
+P minecraft:shli -1136 10 929 -1123 20 943 0 11
+P minecraft:shsd -1141 4 921 -1137 14 925 1 11
+P minecraft:shlt -1125 10 921 -1121 14 925 3 11
+P minecraft:shs -1093 12 862 -1087 16 866 3 10
+P minecraft:shfc -1138 10 906 -1134 14 907 0 10
+P minecraft:shlt -1086 12 862 -1082 16 866 3 11
+P minecraft:shs -1148 4 921 -1142 8 925 1 12
+P minecraft:shlt -1121 10 901 -1117 14 905 3 10
+P minecraft:shfc -1127 10 906 -1123 14 907 0 10
+P minecraft:shfc -1125 10 918 -1121 14 920 2 12
+P minecraft:shs -1121 10 894 -1117 14 900 2 11
+P minecraft:shlt -1153 4 921 -1149 8 925 1 13
+P minecraft:shs -1147 4 914 -1143 8 920 2 13
+P minecraft:shrt -1147 4 909 -1143 8 913 2 14
+P minecraft:shlt -1152 4 915 -1148 8 919 1 14
+P minecraft:shs -1142 4 915 -1136 8 919 3 14
+P minecraft:shfc -1152 4 920 -1148 8 921 0 15
+P minecraft:shlt -1121 10 889 -1117 14 893 2 12
+P minecraft:shsd -1126 4 895 -1122 14 899 1 12
+P minecraft:shs -1116 10 895 -1110 14 899 3 12
+P minecraft:shph -1103 18 843 -1095 22 853 2 10
+P minecraft:shcc -1103 18 836 -1099 22 842 2 11
+P minecraft:shrc -1109 10 892 -1099 16 902 3 13
+P minecraft:shlt -1115 10 890 -1111 14 894 2 13
+P minecraft:shs -1115 10 900 -1111 14 906 0 13
+P minecraft:shssd -1142 -2 909 -1135 8 913 3 15
+P minecraft:shs -1135 4 915 -1129 8 919 3 15
+P minecraft:sh5c -1089 10 851 -1080 18 861 2 12
+P minecraft:shfc -1117 10 890 -1116 14 894 1 14
+P minecraft:shrc -1156 4 926 -1146 10 936 0 14
+P minecraft:shssd -1128 -2 915 -1121 8 919 3 16
+P minecraft:shs -1133 4 895 -1127 8 899 1 13
+P minecraft:shrt -1148 10 910 -1144 14 914 1 11
+P minecraft:shfc -1142 10 907 -1138 14 909 2 11
+P minecraft:shlt -1126 10 889 -1122 14 893 1 13
+P minecraft:shs -1140 4 895 -1134 8 899 1 14
+P minecraft:shrt -1132 4 900 -1128 8 904 0 14
+P minecraft:shs -1134 -2 909 -1128 2 913 3 16
+P minecraft:shlt -1127 -2 909 -1123 2 913 3 17
+P minecraft:shrt -1133 -2 904 -1129 2 908 2 17
+P minecraft:shlt -1133 -2 914 -1129 2 918 0 17
+P minecraft:shph -1127 -2 898 -1119 2 908 2 18
+P minecraft:sh5c -1120 -4 912 -1110 4 921 3 17
+P minecraft:shlt -1109 -4 916 -1105 0 920 3 18
+P minecraft:shrt -1120 -2 922 -1116 2 926 0 18
+P minecraft:shssd -1114 -6 922 -1110 4 929 0 18
+P minecraft:sh5c -1156 2 937 -1147 10 947 0 15
+P minecraft:shlt -1161 4 929 -1157 8 933 1 15
+P minecraft:shrt -1145 4 929 -1141 8 933 3 15
+P minecraft:shph -1143 4 900 -1133 8 908 1 15
+P minecraft:shlt -1152 2 948 -1148 6 952 0 16
+P minecraft:shs -1163 4 937 -1157 8 941 1 16
+P minecraft:shlt -1161 6 943 -1157 10 947 1 16
+P minecraft:shs -1146 4 937 -1140 8 941 3 16
+P minecraft:shcc -1146 6 943 -1140 10 947 3 16
+P minecraft:shs -1161 6 948 -1157 10 954 0 17
+P minecraft:shfc -1161 4 934 -1157 8 936 0 16
+P minecraft:shrt -1168 4 937 -1164 8 941 1 17
+P minecraft:shfc -1128 -2 904 -1127 2 908 3 18
+P minecraft:shfc -1117 10 901 -1116 14 905 1 14
+P minecraft:shfc -1110 10 901 -1109 14 905 3 14
+P minecraft:shs -1114 -6 930 -1110 -2 936 0 19
+P minecraft:shlt -1145 4 895 -1141 8 899 1 15
+P minecraft:shph -1139 4 884 -1131 8 894 2 15
+P minecraft:shrc -1088 10 840 -1078 16 850 2 13
+P minecraft:shlt -1094 14 851 -1090 18 855 1 13
+P minecraft:shrt -1094 12 857 -1090 16 861 1 13
+P minecraft:shlt -1161 6 955 -1157 10 959 0 18
+P minecraft:shrt -1114 -6 937 -1110 -2 941 0 20
+P minecraft:shs -1121 -6 931 -1115 -2 935 1 20
+P minecraft:shrc -1109 -6 928 -1099 0 938 3 20
+C -1166 -46 952 minecraft:chest minecraft:chests/simple_dungeon -4740122803280665844
+C -1143 8 946 minecraft:chest minecraft:chests/stronghold_corridor 4583259957654804062
+C -1133 14 915 minecraft:chest minecraft:chests/stronghold_crossing 7178956617228772332
+C -1133 13 934 minecraft:chest minecraft:chests/stronghold_library 3983835502347323390
+C -1124 18 930 minecraft:chest minecraft:chests/stronghold_library 8815552312242337966
+C -1116 15 843 minecraft:chest minecraft:chests/stronghold_library 30087743830551889
+C -1115 24 859 minecraft:chest minecraft:chests/stronghold_corridor 7886664931824522336
+C -1113 14 859 minecraft:chest minecraft:chests/stronghold_corridor 7074649630893796025
+C -1106 21 924 minecraft:chest minecraft:chests/simple_dungeon 4056673703438833385
+C -1100 20 839 minecraft:chest minecraft:chests/stronghold_corridor 1947128189747535507
+C -1104 21 918 minecraft:chest minecraft:chests/simple_dungeon 3098317908248958325
+C -1098 -17 938 minecraft:chest minecraft:chests/simple_dungeon 6939941787612140264
+C -1096 -17 937 minecraft:chest minecraft:chests/simple_dungeon -1283521396525380094
+S stronghold 108 44 1730 -3 691 1762 13 724
+P minecraft:shstart 1730 3 706 1734 13 710 3 0
+P minecraft:sh5c 1735 1 703 1745 9 712 3 1
+P minecraft:shrt 1746 1 707 1750 5 711 3 2
+P minecraft:shs 1735 3 713 1739 7 719 0 2
+P minecraft:shlt 1735 3 720 1739 7 724 0 3
+P minecraft:shs 1740 3 714 1746 7 718 3 3
+P minecraft:shssd 1747 -3 714 1754 7 718 3 4
+P minecraft:shlt 1755 -3 714 1759 1 718 3 5
+P minecraft:shs 1755 -3 707 1759 1 713 2 6
+P minecraft:shpr 1752 -3 691 1762 4 706 2 7
+P minecraft:shsd 1740 -3 720 1744 7 724 3 4
+P minecraft:shlt 1745 -3 720 1749 1 724 3 5
+P minecraft:shfc 1745 -3 718 1749 1 719 2 6
+C 1746 19 735 minecraft:chest minecraft:chests/simple_dungeon 9052919855787364143
+C 1748 19 732 minecraft:chest minecraft:chests/simple_dungeon -116081908309620392
+W 42
+S stronghold 107 48 1653 -15 690 1738 17 815
+P minecraft:shstart 1714 7 770 1718 17 774 2 0
+P minecraft:sh5c 1711 5 759 1720 13 769 2 1
+P minecraft:shs 1715 5 752 1719 9 758 2 2
+P minecraft:shrt 1721 7 765 1725 11 769 3 2
+P minecraft:shs 1715 5 745 1719 9 751 2 3
+P minecraft:shssd 1707 -1 753 1714 9 757 1 3
+P minecraft:shrt 1720 5 753 1724 9 757 3 3
+P minecraft:shfc 1720 5 758 1724 9 759 0 4
+P minecraft:shcc 1721 7 770 1725 11 776 0 3
+P minecraft:shlt 1721 7 777 1725 11 781 0 4
+P minecraft:shrt 1702 -1 753 1706 3 757 1 4
+P minecraft:shcc 1715 5 738 1719 9 744 2 4
+P minecraft:shrt 1715 5 733 1719 9 737 2 5
+P minecraft:shssd 1726 1 777 1733 11 781 3 5
+P minecraft:shrc 1699 -1 742 1709 5 752 2 5
+P minecraft:shlt 1734 1 777 1738 5 781 3 6
+P minecraft:shsd 1702 -7 737 1706 3 741 2 6
+P minecraft:shrc 1688 -1 742 1698 5 752 1 6
+P minecraft:shrt 1710 -1 745 1714 3 749 3 6
+P minecraft:shcc 1734 1 770 1738 5 776 2 7
+P minecraft:shpr 1720 5 730 1735 12 740 3 6
+P minecraft:shlt 1734 1 765 1738 5 769 2 8
+P minecraft:shs 1727 1 765 1733 5 769 1 9
+P minecraft:shli 1673 -1 742 1687 9 755 1 7
+P minecraft:shph 1691 -1 731 1699 3 741 2 7
+P minecraft:shs 1691 -1 753 1695 3 759 0 7
+P minecraft:shph 1702 -7 726 1710 -3 736 2 7
+P minecraft:shfc 1710 -1 750 1714 3 752 0 7
+P minecraft:shcc 1691 -1 760 1695 3 766 0 8
+P minecraft:shs 1702 -7 719 1706 -3 725 2 8
+P minecraft:shlt 1691 -1 726 1695 3 730 2 8
+P minecraft:shrt 1722 1 765 1726 5 769 1 10
+P minecraft:shlt 1728 1 760 1732 5 764 2 10
+P minecraft:shrt 1728 1 770 1732 5 774 0 10
+P minecraft:shs 1691 -1 767 1695 3 773 0 9
+P minecraft:shrt 1722 1 760 1726 5 764 2 11
+P minecraft:shs 1691 -1 774 1695 3 780 0 10
+P minecraft:shli 1676 -1 765 1690 9 778 1 10
+P minecraft:shssd 1696 -7 768 1703 3 772 3 10
+P minecraft:shrc 1699 -7 708 1709 -1 718 2 9
+P minecraft:shs 1691 -1 781 1695 3 787 0 11
+P minecraft:shrt 1696 -1 775 1700 3 779 3 11
+P minecraft:shssd 1696 -7 780 1700 3 787 0 12
+P minecraft:shfc 1727 1 760 1728 5 764 3 12
+P minecraft:shrt 1704 -7 768 1708 -3 772 3 11
+P minecraft:shrc 1688 -1 788 1698 5 798 0 12
+P minecraft:shs 1684 -1 782 1690 3 786 1 12
+P minecraft:shssd 1704 -13 773 1708 -3 780 0 12
+P minecraft:shlt 1696 -7 788 1700 -3 792 0 13
+P minecraft:shs 1704 -13 781 1708 -9 787 0 13
+P minecraft:shlt 1723 1 770 1727 5 774 1 11
+P minecraft:shs 1701 -7 788 1707 -3 792 3 14
+P minecraft:shfc 1723 1 775 1727 5 777 0 12
+P minecraft:shsd 1686 -7 726 1690 3 730 1 9
+P minecraft:shlt 1708 -7 788 1712 -3 792 3 15
+P minecraft:shs 1702 -7 781 1706 -3 787 2 15
+P minecraft:shrt 1702 -7 793 1706 -3 797 0 15
+P minecraft:shfc 1726 1 760 1727 5 764 1 11
+P minecraft:shph 1702 -7 697 1710 -3 707 2 10
+P minecraft:shrt 1694 -7 711 1698 -3 715 1 10
+P minecraft:sh5c 1710 -9 708 1720 -1 717 3 10
+P minecraft:shs 1677 -1 782 1683 3 786 1 13
+P minecraft:shfc 1685 -1 787 1689 3 788 0 13
+P minecraft:shrt 1704 -13 788 1708 -9 792 0 14
+P minecraft:shlt 1699 -13 782 1703 -9 786 1 14
+P minecraft:shs 1709 -13 782 1715 -9 786 3 14
+P minecraft:shrt 1716 -13 782 1720 -9 786 3 15
+P minecraft:shph 1710 -13 771 1718 -9 781 2 15
+P minecraft:shlt 1710 -13 787 1714 -9 791 0 15
+P minecraft:shs 1708 -7 781 1712 -3 787 2 16
+P minecraft:shfc 1700 -7 782 1701 -3 786 1 16
+P minecraft:shfc 1707 -7 782 1708 -3 786 3 16
+P minecraft:shlt 1702 -7 692 1706 -3 696 2 11
+P minecraft:shrt 1672 -1 782 1676 3 786 1 14
+P minecraft:shfc 1706 -7 782 1707 -3 786 1 17
+P minecraft:shs 1710 -13 764 1714 -9 770 2 16
+P minecraft:shrt 1697 -7 692 1701 -3 696 1 12
+P minecraft:shsd 1694 -13 706 1698 -3 710 2 11
+P minecraft:shs 1697 -13 788 1703 -9 792 1 15
+P minecraft:shrc 1675 -7 723 1685 -1 733 1 10
+P minecraft:shlt 1691 -1 799 1695 3 803 0 13
+P minecraft:shsd 1683 -7 791 1687 3 795 1 13
+P minecraft:shlt 1699 -1 791 1703 3 795 3 13
+P minecraft:shfc 1672 -1 779 1676 3 781 2 15
+P minecraft:shsd 1678 -13 791 1682 -3 795 1 14
+P minecraft:shs 1694 -13 699 1698 -9 705 2 12
+P minecraft:shrt 1696 -1 799 1700 3 803 3 14
+P minecraft:shs 1716 -13 787 1720 -9 793 0 16
+P minecraft:shrt 1716 -13 794 1720 -9 798 0 17
+P minecraft:shs 1721 -13 788 1727 -9 792 3 17
+P minecraft:shrc 1664 -7 723 1674 -1 733 1 11
+P minecraft:shs 1678 -7 716 1682 -3 722 2 11
+P minecraft:shrt 1678 -7 734 1682 -3 738 0 11
+P minecraft:shs 1709 -13 794 1715 -9 798 1 18
+P minecraft:shlt 1694 -13 694 1698 -9 698 2 13
+P minecraft:shrt 1689 -13 700 1693 -9 704 1 13
+P minecraft:shs 1696 -1 804 1700 3 810 0 15
+P minecraft:shlt 1689 -13 695 1693 -9 699 2 14
+P minecraft:shs 1671 -7 734 1677 -3 738 1 12
+P minecraft:shrt 1696 -1 811 1700 3 815 0 16
+P minecraft:shlt 1701 -1 805 1705 3 809 3 16
+P minecraft:sh5c 1653 -9 723 1663 -1 732 1 12
+P minecraft:shs 1667 -7 716 1671 -3 722 2 12
+P minecraft:shlt 1721 -9 712 1725 -5 716 3 11
+P minecraft:shph 1716 -5 697 1724 -1 707 2 11
+P minecraft:shs 1716 -5 690 1720 -1 696 2 12
+P minecraft:sh5c 1664 -9 705 1673 -1 715 2 13
+P minecraft:shrt 1662 -7 717 1666 -3 721 1 13
+P minecraft:shlt 1672 -7 717 1676 -3 721 3 13
+P minecraft:shrt 1710 -13 759 1714 -9 763 2 17
+P minecraft:shs 1703 -13 765 1709 -9 769 1 17
+P minecraft:shrt 1704 -13 794 1708 -9 798 1 19
+P minecraft:shs 1668 -9 698 1672 -5 704 2 14
+P minecraft:shrt 1659 -5 705 1663 -1 709 1 14
+P minecraft:shlt 1659 -7 711 1663 -3 715 1 14
+P minecraft:shs 1674 -7 711 1680 -3 715 3 14
+P minecraft:shfc 1715 -13 787 1716 -9 791 3 16
+P minecraft:shrt 1673 -13 791 1677 -9 795 1 15
+P minecraft:shlt 1715 -13 759 1719 -9 763 3 18
+P minecraft:shs 1689 -1 811 1695 3 815 1 17
+P minecraft:sh5c 1728 -15 785 1738 -7 794 3 18
+C 1656 -50 693 minecraft:chest minecraft:chests/simple_dungeon -8883070871185128383
+C 1677 -3 726 minecraft:chest minecraft:chests/stronghold_crossing 8969992160143875438
+C 1665 71 787 minecraft:chest minecraft:chests/village/village_tannery -5122679397823149520
+C 1666 -26 790 minecraft:chest minecraft:chests/simple_dungeon -3693068652662443228
+C 1665 -26 790 minecraft:chest minecraft:chests/simple_dungeon -787649932758659199
+C 1682 2 745 minecraft:chest minecraft:chests/stronghold_library -6066843368609223746
+C 1690 3 745 minecraft:chest minecraft:chests/stronghold_crossing -1039547792987660236
+C 1694 1 763 minecraft:chest minecraft:chests/stronghold_corridor 6037603117252191489
+C 1686 7 754 minecraft:chest minecraft:chests/stronghold_library -2204579389142857626
+C 1689 7 777 minecraft:chest minecraft:chests/stronghold_library 7623086924392556570
+C 1685 2 768 minecraft:chest minecraft:chests/stronghold_library -8337873501480524819
+C 1697 46 700 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 1562819727920668062
+C 1698 46 700 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold -7425217559913936971
+C 1696 46 702 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 4036804056195501633
+C 1697 46 701 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 4664582692486332151
+C 1697 46 702 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 5326281793940601694
+C 1701 46 703 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 3261948299207434554
+C 1702 46 702 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold -4809292131716258813
+C 1699 46 703 minecraft:chest minecraft:chests/underwater_ruin_small 386935289147566215
+C 1718 7 741 minecraft:chest minecraft:chests/stronghold_corridor 7628790545428387354
+C 1724 9 773 minecraft:chest minecraft:chests/stronghold_corridor 8963219045020836418
+C 1737 3 773 minecraft:chest minecraft:chests/stronghold_corridor -3024406497123200097
+W 2024
+S stronghold 91 -28 1352 -41 -524 1477 -7 -396
+P minecraft:shstart 1458 -19 -446 1462 -9 -442 1 0
+P minecraft:sh5c 1447 -21 -449 1457 -13 -440 1 1
+P minecraft:shs 1440 -21 -445 1446 -17 -441 1 2
+P minecraft:shrc 1444 -17 -439 1454 -11 -429 0 2
+P minecraft:shs 1433 -21 -445 1439 -17 -441 1 3
+P minecraft:shrt 1441 -21 -450 1445 -17 -446 2 3
+P minecraft:shrc 1422 -21 -448 1432 -15 -438 1 4
+P minecraft:shrt 1434 -21 -440 1438 -17 -436 0 4
+P minecraft:shfc 1432 -21 -440 1433 -17 -436 1 5
+P minecraft:shlt 1417 -21 -445 1421 -17 -441 1 5
+P minecraft:shrc 1422 -21 -459 1432 -15 -449 2 5
+P minecraft:shlt 1425 -21 -437 1429 -17 -433 0 5
+P minecraft:shfc 1446 -21 -450 1447 -17 -446 3 4
+P minecraft:shs 1417 -21 -440 1421 -17 -434 0 6
+P minecraft:shrt 1447 -17 -428 1451 -13 -424 0 3
+P minecraft:shsd 1439 -23 -436 1443 -13 -432 1 3
+P minecraft:shrt 1455 -17 -436 1459 -13 -432 3 3
+P minecraft:shcc 1440 -17 -428 1446 -13 -424 1 4
+P minecraft:shfc 1430 -21 -437 1432 -17 -433 3 6
+P minecraft:shs 1455 -17 -431 1459 -13 -425 0 4
+P minecraft:shph 1425 -21 -470 1433 -17 -460 2 6
+P minecraft:shpr 1406 -21 -459 1421 -14 -449 1 6
+P minecraft:shssd 1433 -27 -456 1440 -17 -452 3 6
+P minecraft:shs 1433 -17 -428 1439 -13 -424 1 5
+P minecraft:shcc 1425 -21 -477 1429 -17 -471 2 7
+P minecraft:shsd 1425 -27 -482 1429 -17 -478 2 8
+P minecraft:shssd 1441 -33 -456 1448 -23 -452 3 7
+P minecraft:shrc 1422 -27 -493 1432 -21 -483 2 9
+P minecraft:shrt 1425 -27 -498 1429 -23 -494 2 10
+P minecraft:shssd 1414 -33 -490 1421 -23 -486 1 10
+P minecraft:shs 1433 -27 -490 1439 -23 -486 3 10
+P minecraft:shrt 1417 -21 -433 1421 -17 -429 0 7
+P minecraft:shs 1410 -21 -439 1416 -17 -435 1 7
+P minecraft:shlt 1440 -27 -490 1444 -23 -486 3 11
+P minecraft:shsd 1434 -33 -495 1438 -23 -491 2 11
+P minecraft:shs 1434 -27 -485 1438 -23 -479 0 11
+P minecraft:shli 1452 -17 -424 1465 -7 -410 0 5
+P minecraft:shs 1410 -21 -433 1416 -17 -429 1 8
+P minecraft:shlt 1440 -27 -495 1444 -23 -491 2 12
+P minecraft:shssd 1434 -39 -503 1438 -29 -496 2 12
+P minecraft:shcc 1407 -33 -490 1413 -29 -486 1 11
+P minecraft:shs 1403 -21 -433 1409 -17 -429 1 9
+P minecraft:shfc 1411 -21 -435 1415 -17 -434 2 9
+P minecraft:shrt 1411 -21 -428 1415 -17 -424 0 9
+P minecraft:shlt 1406 -21 -428 1410 -17 -424 1 10
+P minecraft:shs 1449 -33 -456 1455 -29 -452 3 8
+P minecraft:shlt 1456 -33 -456 1460 -29 -452 3 9
+P minecraft:shssd 1450 -39 -464 1454 -29 -457 2 9
+P minecraft:shrt 1456 -33 -461 1460 -29 -457 2 10
+P minecraft:shs 1406 -21 -423 1410 -17 -417 0 11
+P minecraft:shph 1422 -17 -428 1432 -13 -420 1 6
+P minecraft:shlt 1434 -17 -423 1438 -13 -419 0 6
+P minecraft:shrt 1461 -33 -461 1465 -29 -457 3 11
+P minecraft:shs 1450 -39 -471 1454 -35 -465 2 10
+P minecraft:shlt 1398 -21 -433 1402 -17 -429 1 10
+P minecraft:shs 1461 -33 -456 1465 -29 -450 0 12
+P minecraft:shrt 1406 -21 -416 1410 -17 -412 0 12
+P minecraft:shsd 1401 -27 -422 1405 -17 -418 1 12
+P minecraft:shs 1411 -21 -422 1417 -17 -418 3 12
+P minecraft:shrt 1396 -27 -422 1400 -23 -418 1 13
+P minecraft:shlt 1396 -27 -427 1400 -23 -423 2 14
+P minecraft:shcc 1439 -17 -423 1445 -13 -419 3 7
+P minecraft:shs 1389 -27 -427 1395 -23 -423 1 15
+P minecraft:shsd 1405 -27 -439 1409 -17 -435 1 8
+P minecraft:shrt 1398 -21 -428 1402 -17 -424 0 11
+P minecraft:shs 1434 -27 -478 1438 -23 -472 0 12
+P minecraft:shli 1383 -21 -431 1397 -11 -418 1 12
+P minecraft:shlt 1417 -17 -428 1421 -13 -424 1 7
+P minecraft:shs 1382 -27 -427 1388 -23 -423 1 16
+P minecraft:shlt 1390 -27 -432 1394 -23 -428 2 16
+P minecraft:shrt 1390 -27 -422 1394 -23 -418 0 16
+P minecraft:shs 1399 -21 -416 1405 -17 -412 1 13
+P minecraft:shlt 1402 -33 -490 1406 -29 -486 1 12
+P minecraft:shrt 1402 -33 -485 1406 -29 -481 0 13
+P minecraft:shlt 1400 -27 -439 1404 -23 -435 1 9
+P minecraft:shs 1434 -27 -471 1438 -23 -465 0 13
+P minecraft:shlt 1429 -27 -477 1433 -23 -473 1 13
+P minecraft:shrt 1446 -17 -423 1450 -13 -419 3 8
+P minecraft:shrc 1371 -27 -430 1381 -21 -420 1 17
+P minecraft:shs 1383 -27 -422 1387 -23 -416 0 17
+P minecraft:shrt 1450 -39 -476 1454 -35 -472 2 11
+P minecraft:shs 1443 -39 -470 1449 -35 -466 1 11
+P minecraft:sh5c 1455 -41 -473 1465 -33 -464 3 11
+P minecraft:shs 1364 -27 -427 1370 -23 -423 1 18
+P minecraft:shlt 1374 -27 -435 1378 -23 -431 2 18
+P minecraft:shrt 1374 -27 -419 1378 -23 -415 0 18
+P minecraft:shs 1466 -41 -469 1472 -37 -465 3 12
+P minecraft:shlt 1461 -37 -478 1465 -33 -474 2 12
+P minecraft:shs 1455 -39 -463 1459 -35 -457 0 12
+P minecraft:shlt 1473 -41 -469 1477 -37 -465 3 13
+P minecraft:shrt 1467 -41 -464 1471 -37 -460 0 13
+P minecraft:shlt 1369 -27 -435 1373 -23 -431 1 19
+P minecraft:shs 1383 -27 -432 1389 -23 -428 1 17
+P minecraft:shfc 1387 -27 -422 1389 -23 -418 1 17
+P minecraft:shrt 1461 -33 -449 1465 -29 -445 0 13
+P minecraft:shs 1466 -33 -455 1472 -29 -451 3 13
+P minecraft:shrt 1359 -27 -427 1363 -23 -423 1 19
+P minecraft:shfc 1365 -27 -430 1369 -23 -428 2 19
+P minecraft:shlt 1365 -27 -422 1369 -23 -418 0 19
+P minecraft:shfc 1465 -41 -464 1466 -37 -460 1 14
+P minecraft:shrt 1429 -27 -472 1433 -23 -468 0 14
+P minecraft:shs 1422 -27 -472 1428 -23 -468 1 15
+P minecraft:shrt 1456 -37 -478 1460 -33 -474 1 13
+P minecraft:shs 1436 -39 -470 1442 -35 -466 1 12
+P minecraft:shrt 1444 -39 -475 1448 -35 -471 2 12
+P minecraft:shs 1444 -39 -465 1448 -35 -459 0 12
+P minecraft:shrt 1455 -39 -456 1459 -35 -452 0 13
+P minecraft:shfc 1370 -27 -422 1371 -23 -418 3 20
+P minecraft:shs 1454 -33 -449 1460 -29 -445 1 14
+P minecraft:sh5c 1391 -35 -488 1401 -27 -479 1 14
+P minecraft:shs 1446 -17 -418 1450 -13 -412 0 9
+P minecraft:shlt 1434 -27 -464 1438 -23 -460 0 14
+P minecraft:shs 1434 -39 -510 1438 -35 -504 2 13
+P minecraft:shlt 1473 -41 -474 1477 -37 -470 2 14
+P minecraft:shrt 1431 -39 -470 1435 -35 -466 1 13
+P minecraft:shfc 1449 -39 -475 1450 -35 -471 3 13
+P minecraft:shfc 1381 -27 -432 1382 -23 -428 1 18
+P minecraft:shs 1384 -27 -439 1388 -23 -433 2 18
+P minecraft:shrt 1449 -33 -449 1453 -29 -445 1 15
+P minecraft:shfc 1455 -33 -452 1459 -29 -450 2 15
+P minecraft:shlt 1455 -33 -444 1459 -29 -440 0 15
+P minecraft:shrt 1400 -27 -434 1404 -23 -430 0 10
+P minecraft:shlt 1386 -35 -484 1390 -31 -480 1 15
+P minecraft:shs 1391 -31 -495 1395 -27 -489 2 15
+P minecraft:shlt 1391 -31 -478 1395 -27 -474 0 15
+P minecraft:shs 1397 -33 -478 1401 -29 -472 0 15
+P minecraft:shrt 1386 -35 -479 1390 -31 -475 0 16
+P minecraft:shs 1460 -33 -444 1466 -29 -440 3 16
+P minecraft:shfc 1371 -27 -419 1373 -23 -415 1 19
+P minecraft:shlt 1467 -33 -444 1471 -29 -440 3 17
+P minecraft:shfc 1449 -33 -452 1453 -29 -450 2 16
+P minecraft:shs 1456 -37 -485 1460 -33 -479 2 14
+P minecraft:shrt 1450 -39 -456 1454 -35 -452 1 14
+P minecraft:shs 1466 -41 -474 1472 -37 -470 1 15
+P minecraft:shrc 1380 -27 -415 1390 -21 -405 0 18
+P minecraft:shfc 1381 -27 -421 1382 -23 -417 1 18
+P minecraft:shlt 1467 -33 -449 1471 -29 -445 2 18
+P minecraft:shph 1384 -27 -450 1392 -23 -440 2 19
+P minecraft:shlt 1389 -27 -438 1393 -23 -434 3 19
+P minecraft:shs 1431 -39 -477 1435 -35 -471 2 14
+P minecraft:shlt 1395 -27 -434 1399 -23 -430 1 11
+P minecraft:shs 1392 -21 -416 1398 -17 -412 1 14
+P minecraft:sh5c 1397 -23 -411 1406 -15 -401 0 14
+P minecraft:shrt 1431 -39 -482 1435 -35 -478 2 15
+P minecraft:shs 1424 -39 -476 1430 -35 -472 1 15
+P minecraft:shlt 1436 -39 -476 1440 -35 -472 3 15
+P minecraft:shs 1397 -33 -471 1401 -29 -465 0 16
+P minecraft:shlt 1456 -37 -490 1460 -33 -486 2 15
+P minecraft:shs 1434 -39 -517 1438 -35 -511 2 14
+P minecraft:shph 1413 -39 -476 1423 -35 -468 1 16
+P minecraft:shrt 1425 -39 -471 1429 -35 -467 0 16
+P minecraft:shlt 1439 -27 -464 1443 -23 -460 3 15
+P minecraft:shs 1436 -39 -483 1440 -35 -477 2 16
+P minecraft:shrt 1439 -27 -469 1443 -23 -465 2 16
+P minecraft:shs 1415 -27 -472 1421 -23 -468 1 16
+P minecraft:shrt 1423 -27 -477 1427 -23 -473 2 16
+P minecraft:shs 1423 -27 -467 1427 -23 -461 0 16
+P minecraft:shrt 1401 -23 -400 1405 -19 -396 0 15
+P minecraft:shlt 1410 -27 -472 1414 -23 -468 1 17
+P minecraft:shs 1416 -27 -479 1420 -23 -473 2 17
+P minecraft:shlt 1408 -39 -476 1412 -35 -472 1 17
+P minecraft:shs 1444 -39 -458 1448 -35 -452 0 13
+P minecraft:shlt 1444 -27 -469 1448 -23 -465 3 17
+P minecraft:shrt 1396 -23 -400 1400 -19 -396 1 16
+P minecraft:shs 1384 -27 -457 1388 -23 -451 2 20
+P minecraft:shfc 1395 -27 -429 1399 -23 -427 0 12
+P minecraft:shlt 1423 -27 -460 1427 -23 -456 0 17
+P minecraft:shs 1434 -39 -524 1438 -35 -518 2 15
+P minecraft:shlt 1429 -39 -516 1433 -35 -512 1 15
+P minecraft:shrt 1451 -37 -490 1455 -33 -486 1 16
+P minecraft:shlt 1416 -27 -484 1420 -23 -480 2 18
+P minecraft:shrt 1411 -27 -478 1415 -23 -474 1 18
+P minecraft:shfc 1421 -27 -478 1423 -23 -474 3 18
+P minecraft:shs 1359 -27 -434 1363 -23 -428 2 20
+P minecraft:shlt 1410 -27 -467 1414 -23 -463 0 18
+P minecraft:shrt 1391 -31 -500 1395 -27 -496 2 16
+P minecraft:shs 1429 -39 -511 1433 -35 -505 0 16
+P minecraft:shfc 1423 -39 -471 1424 -35 -467 1 17
+P minecraft:shrt 1381 -35 -479 1385 -31 -475 1 17
+P minecraft:shlt 1436 -39 -488 1440 -35 -484 2 17
+P minecraft:sh5c 1356 -29 -445 1365 -21 -435 2 21
+P minecraft:shs 1352 -27 -433 1358 -23 -429 1 21
+P minecraft:shrt 1381 -35 -484 1385 -31 -480 2 18
+P minecraft:shlt 1415 -27 -467 1419 -23 -463 3 19
+P minecraft:shrt 1408 -39 -471 1412 -35 -467 0 18
+P minecraft:shph 1444 -39 -451 1452 -35 -441 0 14
+C 1345 49 -504 minecraft:brushable_block minecraft:archaeology/ocean_ruin_warm 8584948877313829469
+C 1396 -13 -419 minecraft:chest minecraft:chests/stronghold_library 1339509128145738510
+C 1392 -18 -428 minecraft:chest minecraft:chests/stronghold_library 8570550214444131262
+C 1410 -31 -487 minecraft:chest minecraft:chests/stronghold_corridor 3841161037883949136
+C 1428 -19 -474 minecraft:chest minecraft:chests/stronghold_corridor 4363490120968884773
+C 1444 55 -528 minecraft:chest minecraft:chests/ruined_portal 2328483897011765910
+C 1443 -15 -425 minecraft:chest minecraft:chests/stronghold_corridor -1541626526090053761
+C 1455 -14 -419 minecraft:chest minecraft:chests/stronghold_library 1540963863938773867
+C 1442 -15 -420 minecraft:chest minecraft:chests/stronghold_corridor -3046021976967887461
+C 1464 -9 -423 minecraft:chest minecraft:chests/stronghold_library -416256297929494911
+W -7777
+S stronghold 28 81 392 -26 1239 495 -2 1382
+P minecraft:shstart 450 -16 1298 454 -6 1302 1 0
+P minecraft:sh5c 439 -18 1295 449 -10 1304 1 1
+P minecraft:shlt 434 -18 1299 438 -14 1303 1 2
+P minecraft:shs 439 -14 1288 443 -10 1294 2 2
+P minecraft:shlt 445 -16 1290 449 -12 1294 2 2
+P minecraft:shs 439 -14 1305 443 -10 1311 0 2
+P minecraft:shrt 445 -16 1305 449 -12 1309 0 2
+P minecraft:shcc 434 -18 1304 438 -14 1310 0 3
+P minecraft:shlt 439 -14 1283 443 -10 1287 2 3
+P minecraft:shrt 434 -14 1289 438 -10 1293 1 3
+P minecraft:shs 432 -14 1283 438 -10 1287 1 4
+P minecraft:shrt 427 -14 1283 431 -10 1287 1 5
+P minecraft:shlt 433 -14 1278 437 -10 1282 2 5
+P minecraft:shfc 434 -14 1287 438 -10 1288 2 4
+P minecraft:shs 426 -14 1278 432 -10 1282 1 6
+P minecraft:sh5c 436 -16 1312 445 -8 1322 0 3
+P minecraft:shs 440 -16 1323 444 -12 1329 0 4
+P minecraft:shrc 425 -12 1315 435 -6 1325 1 4
+P minecraft:shlt 446 -14 1312 450 -10 1316 3 4
+P minecraft:shcc 446 -12 1318 452 -8 1322 3 4
+P minecraft:sh5c 415 -16 1275 425 -8 1284 1 7
+P minecraft:shrt 427 -14 1273 431 -10 1277 2 7
+P minecraft:shs 453 -12 1318 459 -8 1322 3 5
+P minecraft:shrt 410 -16 1279 414 -12 1283 1 8
+P minecraft:shli 412 -12 1260 425 -2 1274 2 8
+P minecraft:shcc 415 -12 1285 419 -8 1291 0 8
+P minecraft:shlt 421 -14 1285 425 -10 1289 0 8
+P minecraft:shs 440 -16 1330 444 -12 1336 0 5
+P minecraft:shrc 460 -12 1315 470 -6 1325 3 6
+P minecraft:shlt 471 -12 1318 475 -8 1322 3 7
+P minecraft:shrc 460 -12 1304 470 -6 1314 2 7
+P minecraft:shs 463 -12 1326 467 -8 1332 0 7
+P minecraft:shcc 432 -14 1273 438 -10 1277 3 8
+P minecraft:shfc 426 -14 1285 427 -10 1289 3 9
+P minecraft:shph 463 -12 1293 471 -8 1303 2 8
+P minecraft:shsd 455 -18 1307 459 -8 1311 1 8
+P minecraft:shli 471 -12 1304 485 -2 1317 3 8
+P minecraft:shlt 415 -12 1292 419 -8 1296 0 9
+P minecraft:shs 439 -14 1273 445 -10 1277 3 9
+P minecraft:shlt 463 -12 1288 467 -8 1292 2 9
+P minecraft:shpr 460 -12 1333 470 -5 1348 0 8
+P minecraft:shlt 458 -12 1327 462 -8 1331 1 8
+P minecraft:shs 468 -12 1327 474 -8 1331 3 8
+P minecraft:shfc 458 -12 1332 462 -8 1333 0 9
+P minecraft:shsd 420 -18 1292 424 -8 1296 3 10
+P minecraft:shs 418 -12 1318 424 -8 1322 1 5
+P minecraft:shlt 428 -12 1310 432 -8 1314 2 5
+P minecraft:shs 428 -12 1326 432 -8 1332 0 5
+P minecraft:shrt 413 -12 1318 417 -8 1322 1 6
+P minecraft:shs 419 -12 1323 423 -8 1329 0 6
+P minecraft:shsd 423 -18 1310 427 -8 1314 1 6
+P minecraft:shssd 446 -20 1273 453 -10 1277 3 10
+P minecraft:shrt 440 -14 1268 444 -10 1272 2 10
+P minecraft:shlt 440 -14 1278 444 -10 1282 0 10
+P minecraft:shs 445 -14 1278 451 -10 1282 3 11
+P minecraft:shlt 428 -12 1333 432 -8 1337 0 6
+P minecraft:shs 433 -12 1333 439 -8 1337 3 7
+P minecraft:shrt 413 -12 1313 417 -8 1317 2 7
+P minecraft:shlt 418 -12 1313 422 -8 1317 3 8
+P minecraft:shs 419 -12 1330 423 -8 1336 0 7
+P minecraft:shfc 424 -12 1324 425 -8 1328 3 7
+P minecraft:shph 475 -12 1327 485 -8 1335 3 9
+P minecraft:shfc 469 -12 1332 473 -8 1333 0 9
+P minecraft:shs 434 -12 1326 438 -8 1332 2 8
+P minecraft:shrt 434 -12 1338 438 -8 1342 0 8
+P minecraft:shlt 445 -14 1268 449 -10 1272 3 11
+P minecraft:shsd 452 -20 1278 456 -10 1282 3 12
+P minecraft:shs 440 -16 1337 444 -12 1343 0 6
+P minecraft:shlt 440 -16 1344 444 -12 1348 0 7
+P minecraft:shfc 432 -12 1327 433 -8 1331 1 9
+P minecraft:shs 454 -20 1273 460 -16 1277 3 11
+P minecraft:shlt 429 -12 1338 433 -8 1342 1 9
+P minecraft:shs 418 -12 1306 422 -8 1312 2 9
+P minecraft:shlt 486 -12 1327 490 -8 1331 3 10
+P minecraft:shs 416 -18 1310 422 -14 1314 1 7
+P minecraft:shrt 411 -18 1310 415 -14 1314 1 8
+P minecraft:shlt 417 -18 1315 421 -14 1319 0 8
+P minecraft:shssd 425 -24 1292 432 -14 1296 3 11
+P minecraft:shs 411 -18 1303 415 -14 1309 2 9
+P minecraft:shlt 445 -14 1263 449 -10 1267 2 12
+P minecraft:shssd 461 -26 1273 468 -16 1277 3 12
+P minecraft:shs 455 -20 1266 459 -16 1272 2 12
+P minecraft:shlt 418 -12 1301 422 -8 1305 2 10
+P minecraft:shs 411 -12 1307 417 -8 1311 1 10
+P minecraft:shlt 458 -12 1288 462 -8 1292 1 10
+P minecraft:shs 458 -12 1293 462 -8 1299 0 11
+P minecraft:shrt 422 -18 1315 426 -14 1319 3 9
+P minecraft:shssd 437 -20 1263 444 -10 1267 1 13
+P minecraft:shs 433 -24 1292 439 -20 1296 3 12
+P minecraft:shrc 452 -20 1255 462 -14 1265 2 13
+P minecraft:shs 460 -20 1267 466 -16 1271 3 13
+P minecraft:shrt 467 -20 1267 471 -16 1271 3 14
+P minecraft:shs 419 -12 1337 423 -8 1343 0 8
+P minecraft:shsd 486 -18 1322 490 -8 1326 2 11
+P minecraft:shlt 469 -26 1273 473 -22 1277 3 13
+P minecraft:shs 457 -20 1278 463 -16 1282 3 13
+P minecraft:shrt 469 -26 1268 473 -22 1272 2 14
+P minecraft:shlt 450 -18 1307 454 -14 1311 1 9
+P minecraft:shrt 413 -12 1301 417 -8 1305 1 11
+P minecraft:shssd 464 -26 1278 471 -16 1282 3 14
+P minecraft:shs 422 -18 1320 426 -14 1326 0 10
+P minecraft:shlt 472 -26 1278 476 -22 1282 3 15
+P minecraft:shs 419 -12 1344 423 -8 1350 0 9
+P minecraft:shlt 474 -26 1268 478 -22 1272 3 15
+P minecraft:shs 474 -26 1261 478 -22 1267 2 16
+P minecraft:sh5c 400 -14 1304 410 -6 1313 1 11
+P minecraft:shfc 412 -12 1312 416 -8 1313 0 11
+P minecraft:shs 429 -12 1343 433 -8 1349 0 10
+P minecraft:shlt 395 -14 1308 399 -10 1312 1 12
+P minecraft:shrt 400 -10 1299 404 -6 1303 2 12
+P minecraft:shlt 406 -12 1299 410 -8 1303 2 12
+P minecraft:shrt 406 -12 1314 410 -8 1318 0 12
+P minecraft:shs 411 -18 1296 415 -14 1302 2 10
+P minecraft:shlt 429 -12 1350 433 -8 1354 0 11
+P minecraft:shrt 424 -12 1344 428 -8 1348 1 11
+P minecraft:shph 422 -18 1327 430 -14 1337 0 11
+P minecraft:shs 415 -18 1321 421 -14 1325 1 11
+P minecraft:shlt 427 -18 1321 431 -14 1325 3 11
+P minecraft:shph 411 -18 1285 419 -14 1295 2 11
+P minecraft:shs 404 -18 1297 410 -14 1301 1 11
+P minecraft:shrt 416 -18 1297 420 -14 1301 3 11
+P minecraft:shs 397 -18 1297 403 -14 1301 1 12
+P minecraft:shrt 405 -18 1292 409 -14 1296 2 12
+P minecraft:shs 419 -12 1351 423 -8 1357 0 10
+P minecraft:shlt 414 -12 1345 418 -8 1349 1 10
+P minecraft:shrc 416 -12 1358 426 -6 1368 0 11
+P minecraft:shlt 414 -12 1352 418 -8 1356 1 11
+P minecraft:shs 419 -12 1369 423 -8 1375 0 12
+P minecraft:shlt 411 -12 1361 415 -8 1365 1 12
+P minecraft:shs 427 -12 1361 433 -8 1365 3 12
+P minecraft:shrt 440 -24 1292 444 -20 1296 3 13
+P minecraft:shs 434 -24 1297 438 -20 1303 0 13
+P minecraft:shfc 414 -12 1350 418 -8 1352 0 11
+P minecraft:shlt 445 -16 1344 449 -12 1348 3 8
+P minecraft:shs 419 -12 1376 423 -8 1382 0 13
+P minecraft:shrt 401 -12 1314 405 -8 1318 1 13
+P minecraft:shs 486 -18 1315 490 -14 1321 2 12
+P minecraft:shfc 410 -18 1292 411 -14 1296 3 13
+P minecraft:shph 486 -18 1304 494 -14 1314 2 13
+P minecraft:shrt 481 -18 1316 485 -14 1320 1 13
+P minecraft:shlt 491 -18 1316 495 -14 1320 3 13
+P minecraft:shs 481 -18 1309 485 -14 1315 2 14
+P minecraft:shlt 416 -18 1302 420 -14 1306 0 12
+P minecraft:shs 421 -18 1302 427 -14 1306 3 13
+P minecraft:shfc 491 -18 1314 495 -14 1315 2 14
+P minecraft:shfc 414 -12 1357 418 -8 1358 0 12
+P minecraft:sh5c 452 -22 1244 461 -14 1254 2 14
+P minecraft:shs 445 -20 1258 451 -16 1262 1 14
+P minecraft:shlt 463 -20 1258 467 -16 1262 3 14
+P minecraft:shs 445 -16 1337 449 -12 1343 2 9
+P minecraft:shlt 422 -18 1338 426 -14 1342 0 12
+P minecraft:shs 445 -16 1330 449 -12 1336 2 10
+P minecraft:shlt 456 -22 1239 460 -18 1243 2 15
+P minecraft:shs 462 -18 1244 468 -14 1248 3 15
+P minecraft:shrt 462 -20 1250 466 -16 1254 3 15
+P minecraft:shlt 427 -18 1338 431 -14 1342 3 13
+P minecraft:shs 395 -14 1313 399 -10 1319 0 13
+P minecraft:shrt 432 -20 1263 436 -16 1267 1 14
+P minecraft:shs 438 -20 1258 444 -16 1262 1 15
+P minecraft:shrt 433 -20 1258 437 -16 1262 1 16
+P minecraft:shlt 424 -12 1339 428 -8 1343 2 12
+P minecraft:shrt 427 -18 1316 431 -14 1320 2 12
+P minecraft:shs 486 -18 1297 490 -14 1303 2 14
+P minecraft:shrt 411 -12 1366 415 -8 1370 0 13
+P minecraft:shrc 392 -14 1320 402 -8 1330 0 14
+C 415 -9 1269 minecraft:chest minecraft:chests/stronghold_library 6820801143306003852
+C 424 -4 1273 minecraft:chest minecraft:chests/stronghold_library -1893072964472399861
+C 418 -10 1288 minecraft:chest minecraft:chests/stronghold_corridor -3442361530342742004
+C 435 -12 1276 minecraft:chest minecraft:chests/stronghold_corridor -2857252171952221275
+C 437 -16 1307 minecraft:chest minecraft:chests/stronghold_corridor -6523273771874755395
+C 455 -16 1257 minecraft:chest minecraft:chests/stronghold_crossing 5242771000328413280
+C 449 -10 1321 minecraft:chest minecraft:chests/stronghold_corridor 8820064251262340210
+C 476 -9 1307 minecraft:chest minecraft:chests/stronghold_library 4141620575472973015
+C 472 -4 1316 minecraft:chest minecraft:chests/stronghold_library -2940520820178386972
+C 472 -7 1338 minecraft:chest minecraft:chests/simple_dungeon -9135968405004008689
+S stronghold 321 36 5105 -28 578 5232 22 697
+P minecraft:shstart 5138 12 578 5142 22 582 0 0
+P minecraft:sh5c 5135 10 583 5144 18 593 0 1
+P minecraft:shs 5139 10 594 5143 14 600 0 2
+P minecraft:shlt 5130 12 583 5134 16 587 1 2
+P minecraft:shssd 5145 8 589 5152 18 593 3 2
+P minecraft:shs 5139 10 601 5143 14 607 0 3
+P minecraft:shrt 5144 10 595 5148 14 599 3 3
+P minecraft:shsd 5139 4 608 5143 14 612 0 4
+P minecraft:shcc 5130 12 588 5134 16 594 0 3
+P minecraft:shlt 5139 4 613 5143 8 617 0 5
+P minecraft:shs 5144 10 600 5148 14 606 0 4
+P minecraft:shrt 5144 10 607 5148 14 611 0 5
+P minecraft:shrc 5149 10 598 5159 16 608 3 5
+P minecraft:shrt 5130 12 595 5134 16 599 0 4
+P minecraft:shpr 5160 10 598 5175 17 608 3 6
+P minecraft:shlt 5152 10 609 5156 14 613 0 6
+P minecraft:shph 5157 10 609 5167 14 617 3 7
+P minecraft:shsd 5144 -2 613 5148 8 617 3 6
+P minecraft:shph 5168 10 609 5178 14 617 3 8
+P minecraft:shrt 5153 8 589 5157 12 593 3 3
+P minecraft:sh5c 5149 -4 610 5159 4 619 3 7
+P minecraft:shssd 5160 -10 614 5167 0 618 3 8
+P minecraft:shrt 5149 -2 620 5153 2 624 0 8
+P minecraft:shlt 5155 0 620 5159 4 624 0 8
+P minecraft:shli 5115 12 592 5129 22 605 1 5
+P minecraft:shs 5160 0 620 5166 4 624 3 9
+P minecraft:shli 5179 10 606 5193 20 619 3 9
+P minecraft:shs 5142 -2 620 5148 2 624 1 9
+P minecraft:shrt 5168 -10 614 5172 -6 618 3 9
+P minecraft:shph 5168 -10 619 5176 -6 629 0 10
+P minecraft:shlt 5168 -10 630 5172 -6 634 0 11
+P minecraft:shcc 5173 -10 630 5179 -6 634 3 12
+P minecraft:shrt 5137 -2 620 5141 2 624 1 10
+P minecraft:shlt 5143 -2 625 5147 2 629 0 10
+P minecraft:shs 5148 -2 625 5154 2 629 3 11
+P minecraft:shlt 5155 -2 625 5159 2 629 3 12
+P minecraft:shs 5167 0 620 5173 4 624 3 10
+P minecraft:shlt 5137 -2 615 5141 2 619 2 11
+P minecraft:shs 5130 -2 615 5136 2 619 1 12
+P minecraft:shsd 5180 -16 630 5184 -6 634 3 13
+P minecraft:shrt 5125 -2 615 5129 2 619 1 13
+P minecraft:shs 5185 -16 630 5191 -12 634 3 14
+P minecraft:shlt 5125 -2 610 5129 2 614 2 14
+P minecraft:shrt 5120 -2 610 5124 2 614 1 15
+P minecraft:shs 5192 -16 630 5198 -12 634 3 15
+P minecraft:shrt 5186 -16 625 5190 -12 629 2 15
+P minecraft:shssd 5191 -22 625 5198 -12 629 3 16
+P minecraft:shs 5174 0 620 5180 4 624 3 11
+P minecraft:shlt 5168 0 615 5172 4 619 2 11
+P minecraft:sh5c 5165 -2 625 5174 6 635 0 11
+P minecraft:shrt 5181 0 620 5185 4 624 3 12
+P minecraft:shs 5169 -2 636 5173 2 642 0 12
+P minecraft:shrt 5175 0 625 5179 4 629 3 12
+P minecraft:shph 5175 2 631 5185 6 639 3 12
+P minecraft:shlt 5169 -2 643 5173 2 647 0 13
+P minecraft:shrc 5174 -2 640 5184 4 650 3 14
+P minecraft:sh5c 5117 -4 599 5126 4 609 2 16
+P minecraft:shrt 5199 -16 630 5203 -12 634 3 16
+P minecraft:shs 5185 -2 643 5191 2 647 3 15
+P minecraft:shssd 5177 -8 651 5181 2 658 0 15
+P minecraft:shph 5177 -8 659 5185 -4 669 0 16
+P minecraft:shrt 5199 -22 625 5203 -18 629 3 17
+P minecraft:shs 5192 -2 643 5198 2 647 3 16
+P minecraft:shsd 5186 -8 638 5190 2 642 2 16
+P minecraft:shcc 5199 -22 630 5203 -18 636 0 18
+P minecraft:shs 5199 -22 637 5203 -18 643 0 19
+P minecraft:shrt 5121 -4 594 5125 0 598 2 17
+P minecraft:shs 5110 -2 605 5116 2 609 1 17
+P minecraft:shlt 5105 -2 605 5109 2 609 1 18
+P minecraft:shrt 5111 -2 610 5115 2 614 0 18
+P minecraft:shs 5199 -22 644 5203 -18 650 0 20
+P minecraft:shlt 5194 -22 638 5198 -18 642 1 20
+P minecraft:shrt 5177 -8 670 5181 -4 674 0 17
+P minecraft:sh5c 5196 -24 651 5205 -16 661 0 21
+P minecraft:shssd 5191 -28 645 5198 -18 649 1 21
+P minecraft:shs 5200 -24 662 5204 -20 668 0 22
+P minecraft:shsd 5206 -28 651 5210 -18 655 3 22
+P minecraft:shcc 5206 -20 657 5212 -16 661 3 22
+P minecraft:shrt 5106 -2 610 5110 2 614 1 19
+P minecraft:shs 5213 -20 657 5219 -16 661 3 23
+P minecraft:shlt 5186 2 631 5190 6 635 3 13
+P minecraft:shrt 5200 -24 669 5204 -20 673 0 23
+P minecraft:shs 5205 -24 663 5211 -20 667 3 23
+P minecraft:shrt 5195 -24 669 5199 -20 673 1 24
+P minecraft:shs 5220 -20 657 5226 -16 661 3 24
+P minecraft:shrt 5214 -20 662 5218 -16 666 0 24
+P minecraft:shlt 5186 -8 633 5190 -4 637 2 17
+P minecraft:shrt 5195 -24 664 5199 -20 668 2 25
+P minecraft:shs 5199 -16 635 5203 -12 641 0 17
+P minecraft:shrt 5211 -28 651 5215 -24 655 3 23
+P minecraft:shs 5184 -28 645 5190 -24 649 1 22
+P minecraft:shlt 5179 -28 645 5183 -24 649 1 23
+P minecraft:shs 5126 -4 594 5132 0 598 3 18
+P minecraft:shlt 5172 -8 670 5176 -4 674 1 18
+P minecraft:shs 5186 2 624 5190 6 630 2 14
+P minecraft:shrt 5199 -16 642 5203 -12 646 0 18
+P minecraft:shlt 5194 -16 636 5198 -12 640 1 18
+P minecraft:shrc 5204 -16 633 5214 -10 643 3 18
+P minecraft:shs 5172 -8 675 5176 -4 681 0 19
+P minecraft:shrt 5179 -28 650 5183 -24 654 0 24
+P minecraft:shs 5194 -16 641 5198 -12 647 0 19
+P minecraft:shrt 5227 -20 657 5231 -16 661 3 25
+P minecraft:shs 5221 -20 662 5225 -16 668 0 25
+P minecraft:shrt 5186 2 619 5190 6 623 2 15
+P minecraft:shs 5191 2 625 5197 6 629 3 15
+P minecraft:shrt 5215 -16 636 5219 -12 640 3 19
+P minecraft:shs 5207 -16 626 5211 -12 632 2 19
+P minecraft:shrt 5207 -16 644 5211 -12 648 0 19
+P minecraft:shs 5215 -16 641 5219 -12 647 0 20
+P minecraft:shrt 5172 -8 682 5176 -4 686 0 20
+P minecraft:shs 5215 -16 648 5219 -12 654 0 21
+P minecraft:shrt 5191 2 619 5195 6 623 3 16
+P minecraft:shs 5211 -28 656 5215 -24 662 0 24
+P minecraft:shlt 5133 -4 594 5137 0 598 3 19
+P minecraft:shrt 5127 -4 589 5131 0 593 2 19
+P minecraft:shlt 5127 -4 599 5131 0 603 0 19
+P minecraft:shs 5221 -20 669 5225 -16 675 0 26
+P minecraft:shfc 5218 -20 663 5220 -16 667 1 26
+P minecraft:shlt 5226 -20 663 5230 -16 667 3 26
+P minecraft:shs 5165 -8 682 5171 -4 686 1 21
+P minecraft:shlt 5132 -4 589 5136 0 593 3 20
+P minecraft:shfc 5226 -20 661 5230 -16 662 2 27
+P minecraft:shrc 5129 -4 578 5139 2 588 2 21
+P minecraft:shfc 5204 -16 644 5206 -12 648 1 20
+P minecraft:shlt 5206 -28 657 5210 -24 661 1 25
+P minecraft:shfc 5191 2 624 5195 6 625 0 17
+P minecraft:shfc 5227 -20 662 5231 -16 663 0 26
+P minecraft:shrt 5160 -8 682 5164 -4 686 1 22
+P minecraft:shrc 5163 -8 687 5173 -2 697 0 22
+P minecraft:shlt 5174 -28 650 5178 -24 654 1 25
+P minecraft:shs 5221 -20 676 5225 -16 682 0 27
+P minecraft:shrt 5216 -20 670 5220 -16 674 1 27
+P minecraft:shs 5226 -20 670 5232 -16 674 3 27
+P minecraft:shlt 5132 -4 599 5136 0 603 3 20
+P minecraft:shs 5160 -8 675 5164 -4 681 2 23
+P minecraft:shlt 5174 -28 655 5178 -24 659 0 26
+P minecraft:shs 5179 -28 655 5185 -24 659 3 27
+P minecraft:shrt 5199 -2 643 5203 2 647 3 17
+P minecraft:shs 5193 -2 636 5197 2 642 2 17
+P minecraft:shlt 5207 -16 621 5211 -12 625 2 20
+P minecraft:shs 5198 2 625 5204 6 629 3 16
+P minecraft:shlt 5160 -8 670 5164 -4 674 2 24
+P minecraft:shrc 5149 -8 673 5159 -2 683 1 24
+C 5133 14 591 minecraft:chest minecraft:chests/stronghold_corridor -7930457018076095392
+C 5124 15 595 minecraft:chest minecraft:chests/stronghold_library 8615024605364440363
+C 5128 20 604 minecraft:chest minecraft:chests/stronghold_library 7729613185709111631
+C 5144 -12 580 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -7280955085462578256
+C 5141 -17 577 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber 2535040880600766384
+C 5164 -12 580 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -848379707761066594
+C 5164 -17 580 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -3814113379991760777
+C 5157 14 601 minecraft:chest minecraft:chests/stronghold_crossing 7249132011084947448
+C 5166 -4 695 minecraft:chest minecraft:chests/stronghold_crossing -2948587625102030784
+C 5176 -27 582 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 5312262804533814021
+C 5176 -27 583 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -540730544942245970
+C 5176 -27 587 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -231463755097128275
+C 5176 -27 591 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 6050536081698029446
+C 5176 -22 581 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 3639489671981423606
+C 5181 -29 586 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 6241112980190530326
+C 5176 -27 597 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -8360603945672290162
+C 5179 -27 599 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -7021770658368894640
+C 5181 -29 598 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -8010718663568865287
+C 5176 -22 597 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 5141014240849398855
+C 5176 -22 598 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -825594874681602033
+C 5176 -27 596 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 782661284184119625
+C 5180 18 618 minecraft:chest minecraft:chests/stronghold_library 3674406354585772321
+C 5176 -8 633 minecraft:chest minecraft:chests/stronghold_corridor 7449676685608115501
+C 5178 -17 625 minecraft:chest minecraft:chests/trial_chambers/entrance -243757012452190108
+C 5178 -22 625 minecraft:chest minecraft:chests/trial_chambers/entrance 6001428041817426250
+C 5190 -22 588 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -5422781646829826779
+C 5190 -27 583 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -3551003773905220599
+C 5185 -29 586 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -8013853652635416088
+C 5185 -29 587 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -6960675476533281122
+C 5193 -22 587 minecraft:chest minecraft:chests/trial_chambers/reward 6921635538824146261
+C 5190 -27 588 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 514341883659540340
+C 5190 -27 591 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -3339077143119891974
+C 5190 -22 581 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -6242272163676763843
+C 5192 -37 582 minecraft:chest minecraft:chests/trial_chambers/reward -3488715871947594381
+C 5186 -22 588 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 3269179072338986581
+C 5187 -27 584 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -85384202214908150
+C 5186 -22 591 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 8608357530034916364
+C 5186 -22 593 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -6696863458711239912
+C 5186 -22 596 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -330632591163288510
+C 5186 -22 598 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -8828546980924475675
+C 5185 -29 593 minecraft:barrel minecraft:chests/trial_chambers/corridor 1311232370397124623
+C 5187 -27 594 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor -7114243431965675171
+C 5185 -29 596 minecraft:barrel minecraft:chests/trial_chambers/corridor -8154994077826804423
+C 5190 -27 596 minecraft:decorated_pot minecraft:pots/trial_chambers/corridor 5236608490909781706
+C 5193 -7 619 minecraft:chest minecraft:chests/simple_dungeon 685784121139877337
+C 5192 -7 622 minecraft:chest minecraft:chests/simple_dungeon -4294554445550010027
+C 5184 13 609 minecraft:chest minecraft:chests/stronghold_library -8630382806278056264
+C 5188 -22 625 minecraft:chest minecraft:chests/trial_chambers/entrance 2490751442342760438
+C 5197 48 673 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 4132385473231302641
+C 5196 48 674 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 1531681061906993260
+C 5199 48 674 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold -4695568224874572156
+C 5198 48 676 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold -4427437020433662285
+C 5199 48 676 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 3396137757308545392
+C 5196 48 676 minecraft:chest minecraft:chests/underwater_ruin_small -1171928171930045455
+C 5196 48 677 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 9200044912486172260
+C 5199 48 677 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold 8462532004685359347
+C 5197 30 699 minecraft:chest minecraft:chests/simple_dungeon -8013686033052588355
+C 5194 30 695 minecraft:chest minecraft:chests/simple_dungeon -7571606635500279128
+C 5203 -10 576 minecraft:chest minecraft:chests/trial_chambers/reward 4044721728309050410
+C 5212 -12 598 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -3668291074901119341
+C 5212 -12 624 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -1429549882698983659
+C 5202 -20 633 minecraft:chest minecraft:chests/stronghold_corridor 9018517196419301326
+C 5209 -18 660 minecraft:chest minecraft:chests/stronghold_corridor 8884011022347483038
+C 5200 48 675 minecraft:brushable_block minecraft:archaeology/ocean_ruin_cold -5765845443684604739
+C 5222 -12 598 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -335176063853620618
+C 5217 -13 623 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -8164661664640748098
+C 5217 -13 615 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -6654264805766618205
+C 5239 -24 580 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber 8703366491837970725

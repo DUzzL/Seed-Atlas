@@ -294,6 +294,9 @@ struct Config
     bool advancedSearch; // show the expert seed finding options
     int autosaveCycle;
     int uistyle;
+    QString themeLight;  // theme ids of the Appearance page (appearance.h)
+    QString themeDark;
+    int uiContrast;      // percent, 100 = the theme as designed
     int maxMatching;
     int gridSpacing;
     int gridMultiplier;
@@ -356,6 +359,20 @@ struct SearchConfig
     bool stoponres;
     uint64_t smin;
     uint64_t smax;
+    // Where the run over the search space began ("#Search:   <type> origin
+    // <seed>", only when hasOrigin): the search goes from there to the end of
+    // the space, then from its beginning back to the origin, so that no seed
+    // is left out.
+    // Without it the run began at the start of the space (sessions of older
+    // versions, a fixed start).
+    bool hasOrigin;
+    uint64_t origin;
+    // (in) a new run starts at a random position of the search space and
+    // sets the origin (not stored: a session holds the origin it got)
+    bool randomStart;
+    // The conditions at the world origin measure from the world spawn
+    // instead ("#Search:   <type> ... center spawn", only when set).
+    bool spawnCenter;
     // World generation settings the results depend on. reset() takes the
     // current g_extgen; a session file overrides them only with lines it
     // actually contains, which are written only for values that differ from

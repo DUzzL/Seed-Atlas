@@ -14,6 +14,8 @@
 #include <QFrame>
 #include <QPointer>
 
+#include <functional>
+
 class QParallelAnimationGroup;
 class QToolButton;
 class QFrame;
@@ -286,15 +288,27 @@ public:
     void showPopup() override;
     void hidePopup() override;
 
+    // the text shown when nothing is checked (default: "Select biomes...")
+    void setPlaceholder(const QString& text);
+    // the text of the closed box from the names of the checked items and the
+    // number of checkable items (default: the names, comma separated)
+    void setSummary(std::function<QString(const QStringList& checked, int all)> summary);
+    // an item without a check box that emits actionTriggered(id) when
+    // clicked, e.g. "All" or "None"
+    void addActionItem(const QString& text, int id);
+    void updateSummary();
+
 signals:
     void selectionChanged();
+    void actionTriggered(int id);
 
 protected:
     bool eventFilter(QObject *object, QEvent *event) override;
 
 private:
-    void updateSummary();
     bool ignoreNextPopupHide = false;
+    QString placeholder;
+    std::function<QString(const QStringList&, int)> summary;
 };
 
 #endif // WIDGETS_H

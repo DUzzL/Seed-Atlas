@@ -398,6 +398,58 @@ static void testBiomeCentersPrefilter(void)
     }
 }
 
+/* 26.4: the biome of every climate lies within getBiomeParaLimits() (random
+ * climates, half of them at cave depths, a quarter next to the 500 grid of the
+ * parameter boxes). One unit of tolerance: where two boxes meet, the tables of
+ * every version put the edge on one side, the lookup sometimes on the other. */
+static void testBiomeParaLimits264(void)
+{
+    uint64_t st = 88172645463325252ULL;
+    long n = 0, missing = 0, outside = 0;
+    for (long i = 0; i < 2000000; i++)
+    {
+        int64_t v[6];
+        for (int k = 0; k < 6; k++)
+        {
+            st ^= st << 13; st ^= st >> 7; st ^= st << 17;
+            v[k] = (int64_t)(st % 24001) - 12000;
+        }
+        st ^= st << 13; st ^= st >> 7; st ^= st << 17;
+        if (st & 1)
+            v[4] = (int64_t)((st >> 8) % 12001) - 1000;
+        if (((st >> 1) & 3) == 0)
+            for (int k = 0; k < 6; k++)
+                v[k] = (v[k] / 500) * 500 + (int64_t)((st >> (8 + 2*k)) % 3) - 1;
+        uint64_t np[6];
+        for (int k = 0; k < 6; k++)
+            np[k] = (uint64_t)v[k];
+        int id = climateToBiome(MC_26_4, np, NULL);
+        if (id < 0)
+            continue;
+        n++;
+        const int *lim = getBiomeParaLimits(MC_26_4, id);
+        if (!lim)
+        {
+            if (missing++ < 4)
+                printf("26.4 limits: no limits for %s\n", biome2str(MC_26_4, id));
+            continue;
+        }
+        for (int k = 0; k < 6; k++)
+        {
+            if (v[k] < (int64_t)lim[2*k] - 1 || v[k] > (int64_t)lim[2*k+1] + 1)
+            {
+                if (outside++ < 4)
+                    printf("26.4 limits: %s at parameter %d = %lld, limits %d..%d\n",
+                        biome2str(MC_26_4, id), k, (long long)v[k], lim[2*k], lim[2*k+1]);
+                break;
+            }
+        }
+    }
+    printf("26.4 biome parameter limits: %ld climates, %ld without limits, %ld outside\n",
+        n, missing, outside);
+    assert(missing == 0 && outside == 0);
+}
+
 int main(void)
 {
     static const char *versions[] = {
@@ -770,6 +822,7 @@ int main(void)
     testBiomeFilterClimateBounds();
     testVoronoi1x1Vanilla();
     testBiomeCentersPrefilter();
+    testBiomeParaLimits264();
 
     puts("version, biome, and structure tests passed");
     return 0;

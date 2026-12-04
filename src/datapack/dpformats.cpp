@@ -463,14 +463,69 @@ int DensityGraph::compile26(const QString& type, const QJsonObject& o, const Con
             else if (t == QLatin1String("mirrored_repeat")) tiling = 2;
             else fail(QStringLiteral("gradient needs the tiling \"clamp_to_edge\", \"repeat\" or \"mirrored_repeat\"."));
         }
-        const int from = integer("from_coordinate");
-        const int to = integer("to_coordinate");
+        // 26.4: a coordinate is a whole number or (along y) a vertical
+        // anchor, resolved against the dimension (GradientFunction.Coordinate)
+        int from = 0, to = 0;
+        int fromKind = -1, toKind = -1;     // -1 a number, else the anchor type
+        if (mc >= MC_26_4)
+        {
+            auto coordinate = [&](const char *key, int *kind) -> int {
+                const QJsonValue v = o.value(QLatin1String(key));
+                *kind = -1;
+                if (v.isDouble() && v.toDouble() == std::floor(v.toDouble()) && std::fabs(v.toDouble()) <= 2147483647.0)
+                    return v.toInt();
+                static const char *const types[4] = { "absolute", "above_bottom", "below_top", "relative_to_sea_level" };
+                const QJsonObject a = v.toObject();
+                if (v.isObject() && a.size() == 1)
+                {
+                    for (int t = 0; t < 4; t++)
+                    {
+                        const QJsonValue ov = a.value(QLatin1String(types[t]));
+                        if (ov.isDouble() && ov.toDouble() == std::floor(ov.toDouble()) &&
+                            ov.toDouble() >= -2032 && ov.toDouble() <= 2031)
+                        {
+                            *kind = t;
+                            return ov.toInt();
+                        }
+                    }
+                }
+                fail(QStringLiteral("gradient needs \"%1\" as a whole number or a vertical anchor.")
+                    .arg(QLatin1String(key)));
+                return 0;
+            };
+            from = coordinate("from_coordinate", &fromKind);
+            to = coordinate("to_coordinate", &toKind);
+        }
+        else
+        {
+            from = integer("from_coordinate");
+            to = integer("to_coordinate");
+        }
         const float fv = (float) num("from_value");
         const float tv = (float) num("to_value");
-        if (ok && from == to)
+        if (ok && from == to && fromKind == toKind)
             fail(QStringLiteral("gradient: from_coordinate cannot be equal to to_coordinate."));
+        if (ok && axis != 1 && (fromKind >= 0 || toKind >= 0))
+            fail(QStringLiteral("gradient: a vertical anchor is only allowed along the y axis."));
         if (!ok)
             return -1;
+        if (mc >= MC_26_4)
+        {
+            // VerticalAnchor.resolveY()
+            auto resolve = [&](int v, int kind) {
+                switch (kind)
+                {
+                case 1: return anchorMinY + v;
+                case 2: return anchorMinY + anchorHeight - 1 - v;
+                case 3: return anchorSeaLevel + v;
+                default: return v;
+                }
+            };
+            from = resolve(from, fromKind);
+            to = resolve(to, toKind);
+            if (from == to)
+                to = (int) ((unsigned) from + 1u);
+        }
         DensityNode n = node(OP_GRADIENT);
         n.p[0] = from;
         n.p[1] = to;
@@ -580,7 +635,7 @@ int DensityGraph::compile26(const QString& type, const QJsonObject& o, const Con
         n.p[1] = c;
         return addNode(n);
     }
-    if (type == QLatin1String("interpolated"))
+    if (type == QLatin1String("interpolated") && mc < MC_26_4)
     {
         int a = arg("input");
         const int cxz = integer("cell_size_xz");
@@ -594,6 +649,83 @@ int DensityGraph::compile26(const QString& type, const QJsonObject& o, const Con
         DensityNode n = node(OP_INTERPOLATE, a);
         n.p[0] = cxz;
         n.p[1] = cy;
+        return addNode(n);
+    }
+    if (type == QLatin1String("upscale") && mc >= MC_26_4)
+    {
+        // UpscaleFunction of 26.4: per axis a mode and a cell size (1 to 64)
+        static const char *const modes[5] = {
+            "nearest_neighbor", "interpolate_linear", "interpolate_cosine", "interpolate_cubic", "b_spline_cubic"
+        };
+        static const char *const axes[3] = { "x", "y", "z" };
+        int a = arg("input");
+        int cell[3] = { 1, 1, 1 }, mode[3] = { 0, 0, 0 };
+        for (int k = 0; k < 3 && ok; k++)
+        {
+            const QJsonValue av = o.value(QLatin1String(axes[k]));
+            const QJsonObject ao = av.toObject();
+            const QJsonValue cv = ao.value(QLatin1String("cell_size"));
+            const QString mv = ao.value(QLatin1String("mode")).toString();
+            mode[k] = -1;
+            for (int m = 0; m < 5; m++)
+                if (mv == QLatin1String(modes[m]))
+                    mode[k] = m;
+            if (!av.isObject() || !cv.isDouble() || cv.toDouble() != std::floor(cv.toDouble()) ||
+                cv.toDouble() < 1 || cv.toDouble() > 64 || mode[k] < 0)
+            {
+                fail(QStringLiteral("upscale needs for \"%1\" a mode (nearest_neighbor, interpolate_linear, "
+                    "interpolate_cosine, interpolate_cubic or b_spline_cubic) and a cell_size from 1 to 64.")
+                    .arg(QLatin1String(axes[k])));
+                break;
+            }
+            cell[k] = cv.toInt();
+        }
+        if (!ok)
+            return -1;
+        // cells of one block in modes that keep the value on the vertex: the
+        // input itself (the game's plan samples it there exactly)
+        if (cell[0] == 1 && cell[1] == 1 && cell[2] == 1 && mode[0] != UPSCALE_BSPLINE &&
+            mode[1] != UPSCALE_BSPLINE && mode[2] != UPSCALE_BSPLINE)
+            return a;
+        DensityNode n = node(OP_UPSCALE, a);
+        n.p[0] = cell[0];
+        n.p[1] = cell[1];
+        n.p[2] = cell[2];
+        n.p[3] = mode[0] + 5 * mode[1] + 25 * mode[2];
+        return addNode(n);
+    }
+    if (type == QLatin1String("domain_warp") && mc >= MC_26_4)
+    {
+        // DomainWarpFunction of 26.4: the input at the position moved by the
+        // offsets (truncated to whole blocks); a missing offset is 0
+        static const char *const keys[3] = { "offset_x", "offset_y", "offset_z" };
+        int a = arg("input");
+        int off[3];
+        bool allConstant = true, allZero = true;
+        for (int k = 0; k < 3; k++)
+        {
+            if (!has(keys[k]))
+            {
+                off[k] = constant(0.0);
+                continue;
+            }
+            const QJsonValue ov = o.value(QLatin1String(keys[k]));
+            off[k] = arg(keys[k]);
+            allConstant &= isConstant26(ov);
+            // (the game compares the offset with DensityFunctions.zero(): a
+            // literal constant +0)
+            const bool literal = ov.isDouble() || (ov.isObject() && typeName26(ov.toObject()) == QLatin1String("constant"));
+            if (!(literal && off[k] >= 0 && nodes[(size_t) off[k]].op == OP_CONSTANT &&
+                  nodes[(size_t) off[k]].p[0] == 0.0 && !std::signbit(nodes[(size_t) off[k]].p[0])))
+                allZero = false;
+        }
+        if (ok && allZero)
+            fail(QStringLiteral("domain_warp needs at least one of offset_x, offset_y, or offset_z."));
+        if (!ok)
+            return -1;
+        DensityNode n = node(OP_DOMAIN_WARP, a, off[0], off[1]);
+        n.d = off[2];
+        n.p[0] = allConstant ? 1.0 : 0.0;
         return addNode(n);
     }
 
@@ -1061,6 +1193,327 @@ float endOuterHeight(const EndNoise& en, int x, int z)
 
 } // namespace
 
+// 26.4 ------------------------------------------------------------------------
+
+namespace
+{
+
+// Mth.SIN, Mth.cos() and Ease.inOutSine() of 26.4
+struct SinTable
+{
+    float v[65536];
+    SinTable()
+    {
+        for (int i = 0; i < 65536; i++)
+            v[i] = (float) std::sin((double) i / 10430.378350470453);
+    }
+};
+
+float mthCos(double i)
+{
+    static const SinTable table;
+    const double a = i >= 0.0 ? i : -i;
+    return table.v[(int) ((int64_t) (a * 10430.378350470453 + 16384.0 + 0.5) & 65535)];
+}
+
+// UpscaleFunction.Mode: samples before and after the cell, value kept on the vertex
+const int g_upBefore[5] = { 0, 0, 0, 1, 1 };
+const int g_upAfter[5] = { 0, 1, 1, 2, 2 };
+const int g_upCount[5] = { 1, 2, 2, 4, 4 };
+const bool g_upExact[5] = { true, true, true, true, false };
+
+// Upscaler.Coefficients.compute(mode, (float) j / n): the weights of the
+// samples of one axis
+void upscaleCoefficients(int mode, int j, int n, float c[4])
+{
+    const float alpha = (float) j / (float) n;
+    switch (mode)
+    {
+    case UPSCALE_NEAREST:
+        c[0] = 1.0F;
+        break;
+    case UPSCALE_LINEAR:
+        c[0] = 1.0F - alpha;
+        c[1] = alpha;
+        break;
+    case UPSCALE_COSINE:
+    {
+        // ((float) Math.PI)
+        const float e = -(mthCos((double) (3.1415927F * alpha)) - 1.0F) / 2.0F;
+        c[0] = 1.0F - e;
+        c[1] = e;
+        break;
+    }
+    case UPSCALE_CUBIC:
+    {
+        const float sq = alpha * alpha, cu = alpha * alpha * alpha;
+        c[0] = -0.5F * cu + sq - 0.5F * alpha;
+        c[1] = 1.5F * cu - 2.5F * sq + 1.0F;
+        c[2] = -1.5F * cu + 2.0F * sq + 0.5F * alpha;
+        c[3] = 0.5F * cu - 0.5F * sq;
+        break;
+    }
+    default:
+    {
+        const float sq = alpha * alpha, cu = alpha * alpha * alpha;
+        const float m = 1.0F - alpha;
+        c[0] = m * m * m / 6.0F;
+        c[1] = (3.0F * cu - 6.0F * sq + 4.0F) / 6.0F;
+        c[2] = (-3.0F * cu + 3.0F * sq + 3.0F * alpha + 1.0F) / 6.0F;
+        c[3] = cu / 6.0F;
+        break;
+    }
+    }
+}
+
+// Coefficients.multiply(samples, start, stride): the weighted sum in the
+// game's order (Nearest takes the sample as it is)
+inline float upscaleMultiply(int mode, const float c[4], const float *s, int start, int stride)
+{
+    switch (g_upCount[mode])
+    {
+    case 1: return s[start];
+    case 2: return c[0] * s[start] + c[1] * s[start + stride];
+    default:
+        return c[0] * s[start] + c[1] * s[start + stride] + c[2] * s[start + 2 * stride]
+            + c[3] * s[start + 3 * stride];
+    }
+}
+
+// One axis of UpscaleFunction.Axis.planUpsample() for the volume @v: false if
+// the game has no plan (it then samples the whole volume block by block).
+struct AxisPlan
+{
+    bool exact;     // exactly aligned: the volume's own positions
+    int mode;       // the plan's mode (exact: nearest)
+    int n;          // the cell size in samples of the volume
+    int j;          // the position in its cell, in samples of the volume
+    int cell;       // the cell of the position, in cell sizes
+    int cellSize;   // in blocks (the step of the cell volume)
+    int minSample, maxSample;   // the cells the volume of cells has
+    DensityState::VolumeAxis inner;     // the volume of the samples
+};
+
+bool planAxis(const DensityState::VolumeAxis& v, int cellSize, int mode, int pos, AxisPlan *p)
+{
+    int step = v.step;
+    if (v.size == 1)
+        step = cellSize;
+    const int maxBlock = (int) ((unsigned) v.min + (unsigned) (v.size - 1) * (unsigned) step);
+    const bool minAligned = floorMod(v.min, cellSize) == 0;
+    const bool maxAligned = floorMod(maxBlock, cellSize) == 0;
+    const bool cellDividesOutput = floorMod(step, cellSize) == 0;
+    if (cellDividesOutput && minAligned && g_upExact[mode])
+    {
+        // AxisPlan.exactlyAligned(): the volume itself, nearest, cells of 1
+        p->exact = true;
+        p->mode = UPSCALE_NEAREST;
+        p->n = 1;
+        p->j = 0;
+        p->cell = pos;
+        p->cellSize = 1;
+        p->minSample = p->maxSample = pos;
+        p->inner = { v.min, v.size, step };
+        return true;
+    }
+    if (floorMod(cellSize, step) != 0)
+        return false;
+    const int minCell = floorDiv(v.min, cellSize);
+    const int maxCell = floorDiv(maxBlock, cellSize);
+    const int minSampleCell = minCell - g_upBefore[mode];
+    const int maxSampleCell = maxCell + std::max(g_upAfter[mode] - (g_upExact[mode] && maxAligned ? 1 : 0), 0);
+    const int minCellBlockRelative = (int) ((unsigned) minCell * (unsigned) cellSize - (unsigned) v.min);
+    int unit = 1;
+    if (step != 1 && v.size != 1)
+    {
+        if (floorMod(minCellBlockRelative, step) != 0)
+            return false;
+        unit = step;
+    }
+    p->exact = false;
+    p->mode = mode;
+    p->n = cellSize / unit;
+    p->cell = floorDiv(pos, cellSize);
+    p->j = (int) ((unsigned) pos - (unsigned) p->cell * (unsigned) cellSize) / unit;
+    p->cellSize = cellSize;
+    p->minSample = minSampleCell;
+    p->maxSample = maxSampleCell;
+    p->inner = { (int) ((unsigned) minSampleCell * (unsigned) cellSize), maxSampleCell - minSampleCell + 1, cellSize };
+    return true;
+}
+
+// Java's (int) of a float: NaN gives 0, the rest saturates
+inline int javaF2I(float f)
+{
+    if (f != f)
+        return 0;
+    if (f >= 2147483647.0F)
+        return INT_MAX;
+    if (f <= -2147483648.0F)
+        return INT_MIN;
+    return (int) f;
+}
+
+} // namespace
+
+const DensityProgram::Scan *DensityState::scanOf(int32_t idx) const
+{
+    for (const DensityProgram::Scan& sc : program.relocs)
+        if (sc.node == idx)
+            return &sc;
+    return nullptr;
+}
+
+// UpscaleFunction of 26.4 as the game samples a chunk's climate: the volume of
+// biomes of the chunk (or, inside another upscale, its volume of cells),
+// planned per axis (exact on the vertex, a cell in samples of the volume, or
+// block by block for all axes when one axis has no plan), the samples of the
+// cell taken from the input on the grid of cells, combined as
+// PolymorphicUpscaler does: along x by the weights, then z (linear z with
+// nearest y as a step), then y (nearest, linear as a step, else the weights).
+float DensityState::upscale26(int32_t idx, const DensityNode& n, int x, int y, int z)
+{
+    const DensityProgram::Scan *s = scanOf(idx);
+    if (!s)
+        return (float) reg[n.a];
+    const int modes = (int) n.p[3];
+    const int cellSize[3] = { (int) n.p[0], (int) n.p[1], (int) n.p[2] };
+    const int mode[3] = { modes % 5, modes / 5 % 5, modes / 25 % 5 };
+    int pos[3] = { x, y, z };
+    VolumeAxis v[3];
+    if (inVolume)
+    {
+        v[0] = vol[0];
+        v[1] = vol[1];
+        v[2] = vol[2];
+    }
+    else
+    {
+        // ChunkGenerator.doCreateNoiseBiomes(): a chunk's quart cells
+        v[0] = { x & ~15, 4, 4 };
+        v[1] = { volMinY, volHeight / 4, 4 };
+        v[2] = { z & ~15, 4, 4 };
+    }
+    // axes the input does not depend on: the game samples the function as a
+    // slice at 0 (DfRewriteRule.SLICE_UNIFORM_AXES)
+    const int dom = graph.domains[(size_t) n.a];
+    for (int k = 0; k < 3; k++)
+    {
+        if (!(dom & (1 << k)))
+        {
+            pos[k] = 0;
+            v[k] = { 0, 1, 1 };
+        }
+    }
+    AxisPlan pl[3];
+    bool planned = true;
+    for (int k = 0; k < 3; k++)
+        planned &= planAxis(v[k], cellSize[k], mode[k], pos[k], &pl[k]);
+    if (!planned)
+    {
+        // sampleAndUpscaleFallback(): the volume block by block
+        for (int k = 0; k < 3; k++)
+        {
+            const VolumeAxis b = { v[k].min, (v[k].size - 1) * (v[k].size == 1 ? 1 : v[k].step) + 1, 1 };
+            planAxis(b, cellSize[k], mode[k], pos[k], &pl[k]);
+        }
+    }
+    // the samples (x, then z, then y: the game's array has y fastest within z
+    // within x), clamped to the volume of cells as the game reads it
+    const int cx = g_upCount[pl[0].mode], cy = g_upCount[pl[1].mode], cz = g_upCount[pl[2].mode];
+    const int strideY = 1, strideZ = cy, strideX = cz * cy;
+    float samples[64];
+    const bool saved = inVolume;
+    VolumeAxis savedVol[3] = { vol[0], vol[1], vol[2] };
+    inVolume = true;
+    vol[0] = pl[0].inner;
+    vol[1] = pl[1].inner;
+    vol[2] = pl[2].inner;
+    auto sampleBlock = [&](int k, int o) {
+        const AxisPlan& p = pl[k];
+        if (p.exact)
+            return p.cell;      // exactly aligned: the position itself
+        const int c = std::min(p.cell - g_upBefore[p.mode] + o, p.maxSample);
+        return (int) ((unsigned) c * (unsigned) p.cellSize);
+    };
+    for (int ox = 0; ox < cx; ox++)
+        for (int oz = 0; oz < cz; oz++)
+            for (int oy = 0; oy < cy; oy++)
+                samples[ox * strideX + oy * strideY + oz * strideZ] =
+                    evalAt(*s, n.a, sampleBlock(0, ox), sampleBlock(1, oy), sampleBlock(2, oz));
+    inVolume = saved;
+    vol[0] = savedVol[0];
+    vol[1] = savedVol[1];
+    vol[2] = savedVol[2];
+
+    // PolymorphicUpscaler.fillCell(): x, then z and y
+    float c[3][4];
+    for (int k = 0; k < 3; k++)
+        upscaleCoefficients(pl[k].mode, pl[k].j, pl[k].n, c[k]);
+    float sx[16];
+    for (int i = 0; i < strideX; i++)
+        sx[i] = upscaleMultiply(pl[0].mode, c[0], samples, i, strideX);
+    float sz[4];
+    if (pl[2].mode == UPSCALE_LINEAR && pl[1].mode == UPSCALE_NEAREST)
+    {
+        // fillCellZy(): linear z with nearest y steps through the cell
+        const float step = (sx[1] - sx[0]) * (1.0F / (float) pl[2].n);
+        sz[0] = sx[0] + step * (float) pl[2].j;
+    }
+    else
+    {
+        for (int i = 0; i < strideZ; i++)
+            sz[i] = upscaleMultiply(pl[2].mode, c[2], sx, i, strideZ);
+    }
+    // fillCellY()
+    if (pl[1].mode == UPSCALE_NEAREST)
+        return sz[0];
+    if (pl[1].mode == UPSCALE_LINEAR)
+    {
+        const float step = (sz[1] - sz[0]) * (1.0F / (float) pl[1].n);
+        return sz[0] + step * (float) pl[1].j;
+    }
+    return upscaleMultiply(pl[1].mode, c[1], sz, 0, strideY);
+}
+
+// DomainWarpFunction of 26.4: the input at the position moved by the offsets
+// (truncated; the input at y 0 if it does not depend on y and an offset
+// varies, as FlatXzSampler). Constant offsets move the whole volume
+// (ConstOffsetSampler), which an upscale inside sees.
+float DensityState::domainWarp26(int32_t idx, const DensityNode& n, int x, int y, int z)
+{
+    const DensityProgram::Scan *s = scanOf(idx);
+    if (!s)
+        return (float) reg[n.a];
+    const int ox = javaF2I((float) reg[n.b]);
+    const int oy = javaF2I((float) reg[n.c]);
+    const int oz = javaF2I((float) reg[n.d]);
+    const bool constant = n.p[0] != 0.0;
+    const int wx = (int) ((unsigned) x + (unsigned) ox);
+    const int wz = (int) ((unsigned) z + (unsigned) oz);
+    const int wy = constant || (graph.domains[(size_t) n.a] & 2) ? (int) ((unsigned) y + (unsigned) oy) : 0;
+    if (!constant)
+        return evalAt(*s, n.a, wx, wy, wz);
+    const bool saved = inVolume;
+    VolumeAxis savedVol[3] = { vol[0], vol[1], vol[2] };
+    if (!inVolume)
+    {
+        vol[0] = { x & ~15, 4, 4 };
+        vol[1] = { volMinY, volHeight / 4, 4 };
+        vol[2] = { z & ~15, 4, 4 };
+    }
+    vol[0].min = (int) ((unsigned) vol[0].min + (unsigned) ox);
+    vol[1].min = (int) ((unsigned) vol[1].min + (unsigned) oy);
+    vol[2].min = (int) ((unsigned) vol[2].min + (unsigned) oz);
+    inVolume = true;
+    const float v = evalAt(*s, n.a, wx, wy, wz);
+    inVolume = saved;
+    vol[0] = savedVol[0];
+    vol[1] = savedVol[1];
+    vol[2] = savedVol[2];
+    return v;
+}
+
 float DensityState::evalAt(const DensityProgram::Scan& s, int32_t node, int x, int y, int z)
 {
     const int ox = cx, oz = cz;
@@ -1204,7 +1657,28 @@ void DensityState::run26(const int32_t *list, size_t count, int y)
             if (n.op == OP_RELOCATE)
             {
                 const int mask = (int) n.p[0], c = (int) n.p[1];
+                // 26.4: the slice samples its input as a volume of one block
+                // at the coordinate (SliceFunction), which an upscale inside sees
+                const bool saved = inVolume;
+                const VolumeAxis savedVol[3] = { vol[0], vol[1], vol[2] };
+                if (graph.hasUpscale[(size_t) n.a])
+                {
+                    if (!inVolume)
+                    {
+                        vol[0] = { x & ~15, 4, 4 };
+                        vol[1] = { volMinY, volHeight / 4, 4 };
+                        vol[2] = { z & ~15, 4, 4 };
+                    }
+                    for (int k = 0; k < 3; k++)
+                        if (mask & (1 << k))
+                            vol[k] = { c, 1, 1 };
+                    inVolume = true;
+                }
                 v = evalAt(*s, n.a, mask & 1 ? c : x, mask & 2 ? c : y, mask & 4 ? c : z);
+                inVolume = saved;
+                vol[0] = savedVol[0];
+                vol[1] = savedVol[1];
+                vol[2] = savedVol[2];
             }
             else
             {
@@ -1234,6 +1708,15 @@ void DensityState::run26(const int32_t *list, size_t count, int y)
             // (not in 26.3 graphs: compile26() makes OP_INTERPOLATE)
             v = a;
             break;
+        case OP_UPSCALE:
+        case OP_DOMAIN_WARP:
+        {
+            v = n.op == OP_UPSCALE ? upscale26(idx, n, x, y, z) : domainWarp26(idx, n, x, y, z);
+            // nodes shared with the rest of the program: back to this position
+            if (const DensityProgram::Scan *s = scanOf(idx))
+                run26(s->nodes.data(), s->nodes.size(), y);
+            break;
+        }
         case OP_END_OUTER:
             v = (endOuterHeight(endNoise, x / 8, z / 8) - 8.0F) / 128.0F;
             break;

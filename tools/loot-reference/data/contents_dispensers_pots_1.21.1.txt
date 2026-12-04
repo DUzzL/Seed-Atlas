@@ -1,0 +1,494 @@
+# loot table contents from the official 1.21.1 server jar (sha1 59353fb40c36d304f2035d51e7d6e6baa98dc05c)
+# T <table> <seed> <filled slots>; I <slot> <item> <count> <components>
+T minecraft:dispensers/trial_chambers/chamber 1 2
+I 1 minecraft:splash_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+I 3 minecraft:splash_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+T minecraft:dispensers/trial_chambers/chamber -1 2
+I 0 minecraft:arrow 2 {}
+I 4 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/chamber 470243928805 3
+I 0 minecraft:fire_charge 1 {}
+I 2 minecraft:fire_charge 1 {}
+I 5 minecraft:fire_charge 2 {}
+T minecraft:dispensers/trial_chambers/chamber 140737488355328 5
+I 0 minecraft:snowball 1 {}
+I 2 minecraft:snowball 1 {}
+I 3 minecraft:snowball 1 {}
+I 5 minecraft:snowball 3 {}
+I 6 minecraft:snowball 2 {}
+T minecraft:dispensers/trial_chambers/chamber -9223372036854775808 2
+I 4 minecraft:snowball 4 {}
+I 8 minecraft:snowball 3 {}
+T minecraft:dispensers/trial_chambers/chamber 1316689687156347670 4
+I 0 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 4 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 6 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 8 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+T minecraft:dispensers/trial_chambers/chamber 3632993162351692192 3
+I 2 minecraft:fire_charge 1 {}
+I 3 minecraft:fire_charge 1 {}
+I 4 minecraft:fire_charge 5 {}
+T minecraft:dispensers/trial_chambers/chamber -2145726235962201347 1
+I 8 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/chamber 7565306599177026336 5
+I 2 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 4 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 5 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 6 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 8 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+T minecraft:dispensers/trial_chambers/chamber 4010950747793550813 2
+I 4 minecraft:fire_charge 2 {}
+I 6 minecraft:fire_charge 4 {}
+T minecraft:dispensers/trial_chambers/chamber -8488368447707249663 3
+I 0 minecraft:snowball 1 {}
+I 6 minecraft:snowball 1 {}
+I 8 minecraft:snowball 3 {}
+T minecraft:dispensers/trial_chambers/chamber 4960554190571804114 1
+I 6 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/chamber -7846264226769051354 2
+I 6 minecraft:snowball 6 {}
+I 7 minecraft:snowball 1 {}
+T minecraft:dispensers/trial_chambers/chamber -96084962338831087 2
+I 2 minecraft:fire_charge 5 {}
+I 4 minecraft:fire_charge 3 {}
+T minecraft:dispensers/trial_chambers/chamber -2183510257409516856 4
+I 0 minecraft:egg 1 {}
+I 1 minecraft:egg 2 {}
+I 3 minecraft:egg 1 {}
+I 8 minecraft:egg 1 {}
+T minecraft:dispensers/trial_chambers/chamber -1342470380211527793 4
+I 0 minecraft:snowball 2 {}
+I 2 minecraft:snowball 1 {}
+I 4 minecraft:snowball 1 {}
+I 5 minecraft:snowball 1 {}
+T minecraft:dispensers/trial_chambers/chamber 4242993883956478494 5
+I 0 minecraft:arrow 1 {}
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 2 {}
+I 5 minecraft:arrow 2 {}
+I 8 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/chamber -8104163118467011327 3
+I 2 minecraft:arrow 2 {}
+I 6 minecraft:arrow 1 {}
+I 7 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/chamber -8385457760470591152 2
+I 3 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:healing"}}
+I 5 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:healing"}}
+T minecraft:dispensers/trial_chambers/chamber 8737350312676231723 5
+I 1 minecraft:fire_charge 1 {}
+I 2 minecraft:fire_charge 1 {}
+I 4 minecraft:fire_charge 1 {}
+I 5 minecraft:fire_charge 1 {}
+I 7 minecraft:fire_charge 4 {}
+T minecraft:dispensers/trial_chambers/chamber 1524170388198956142 1
+I 0 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/chamber 3543364901197454652 2
+I 5 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 8 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+T minecraft:dispensers/trial_chambers/chamber -6207422045446021587 1
+I 4 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/chamber 5375115297785396199 5
+I 2 minecraft:egg 1 {}
+I 5 minecraft:egg 1 {}
+I 6 minecraft:egg 2 {}
+I 7 minecraft:egg 1 {}
+I 8 minecraft:egg 1 {}
+T minecraft:dispensers/trial_chambers/chamber 8188150800692005900 2
+I 1 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+I 8 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:weakness"}}
+T minecraft:dispensers/trial_chambers/chamber -8866040731747992064 2
+I 4 minecraft:fire_charge 2 {}
+I 8 minecraft:fire_charge 2 {}
+T minecraft:dispensers/trial_chambers/chamber 2831821074840838657 2
+I 4 minecraft:snowball 2 {}
+I 6 minecraft:snowball 4 {}
+T minecraft:dispensers/trial_chambers/chamber -6850273859585816167 3
+I 1 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+I 7 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+I 8 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+T minecraft:dispensers/trial_chambers/chamber -1269703849499552444 2
+I 4 minecraft:egg 6 {}
+I 7 minecraft:egg 1 {}
+T minecraft:dispensers/trial_chambers/chamber -4523882778620294863 3
+I 4 minecraft:fire_charge 2 {}
+I 5 minecraft:fire_charge 1 {}
+I 6 minecraft:fire_charge 1 {}
+T minecraft:dispensers/trial_chambers/chamber 5780172328415105604 2
+I 0 minecraft:snowball 5 {}
+I 6 minecraft:snowball 1 {}
+T minecraft:dispensers/trial_chambers/chamber 6852903283455710090 4
+I 0 minecraft:snowball 1 {}
+I 3 minecraft:snowball 1 {}
+I 6 minecraft:snowball 1 {}
+I 8 minecraft:snowball 2 {}
+T minecraft:dispensers/trial_chambers/chamber -6393048660768874564 4
+I 0 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+I 4 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+I 5 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+I 7 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:poison"}}
+T minecraft:dispensers/trial_chambers/chamber -834632124303718712 2
+I 1 minecraft:splash_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 8 minecraft:splash_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+T minecraft:dispensers/trial_chambers/chamber -6138078463677327441 2
+I 1 minecraft:fire_charge 2 {}
+I 2 minecraft:fire_charge 3 {}
+T minecraft:dispensers/trial_chambers/chamber -921039238559605668 3
+I 3 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 7 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 8 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+T minecraft:dispensers/trial_chambers/chamber 6934966608501730811 5
+I 0 minecraft:arrow 1 {}
+I 2 minecraft:arrow 1 {}
+I 3 minecraft:arrow 2 {}
+I 6 minecraft:arrow 2 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/chamber -8317984246032576300 2
+I 0 minecraft:splash_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 1 minecraft:splash_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+T minecraft:dispensers/trial_chambers/chamber 5231760211690970836 5
+I 1 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 2 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 4 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 5 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+I 6 minecraft:lingering_potion 1 {"minecraft:potion_contents":{"potion":"minecraft:slowness"}}
+T minecraft:dispensers/trial_chambers/chamber 267161480599921659 1
+I 8 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/corridor 1 2
+I 1 minecraft:arrow 2 {}
+I 3 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -1 3
+I 0 minecraft:arrow 1 {}
+I 5 minecraft:arrow 2 {}
+I 6 minecraft:arrow 4 {}
+T minecraft:dispensers/trial_chambers/corridor 470243928805 2
+I 6 minecraft:arrow 7 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor 140737488355328 4
+I 1 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 1 {}
+I 8 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -9223372036854775808 2
+I 1 minecraft:arrow 2 {}
+I 7 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -1849993540664568261 5
+I 0 minecraft:arrow 3 {}
+I 1 minecraft:arrow 2 {}
+I 4 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor 8175761471421344681 5
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 4 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -8013108078660075928 3
+I 3 minecraft:arrow 5 {}
+I 4 minecraft:arrow 1 {}
+I 6 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -8927229522632726374 5
+I 2 minecraft:arrow 1 {}
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -3712434472376754984 4
+I 1 minecraft:arrow 1 {}
+I 2 minecraft:arrow 1 {}
+I 5 minecraft:arrow 3 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor 5295812658032196644 2
+I 1 minecraft:arrow 1 {}
+I 3 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/corridor -9030015532350381865 2
+I 5 minecraft:arrow 6 {}
+I 6 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -7446918132785463433 5
+I 1 minecraft:arrow 1 {}
+I 2 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 1 {}
+I 8 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/corridor -4838575575619605216 5
+I 2 minecraft:arrow 1 {}
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor 3702646291900888343 2
+I 0 minecraft:arrow 1 {}
+I 1 minecraft:arrow 7 {}
+T minecraft:dispensers/trial_chambers/corridor -7281681418146895085 4
+I 0 minecraft:arrow 1 {}
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 2 {}
+I 8 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor 8700377982365977213 2
+I 5 minecraft:arrow 2 {}
+I 7 minecraft:arrow 4 {}
+T minecraft:dispensers/trial_chambers/corridor 4637693012127507696 4
+I 4 minecraft:arrow 1 {}
+I 5 minecraft:arrow 2 {}
+I 7 minecraft:arrow 1 {}
+I 8 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -7583419095416350560 7
+I 0 minecraft:arrow 1 {}
+I 2 minecraft:arrow 1 {}
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 2 {}
+I 8 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -3229671649100578162 4
+I 0 minecraft:arrow 1 {}
+I 1 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 7 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor 1875716902091440405 3
+I 1 minecraft:arrow 2 {}
+I 2 minecraft:arrow 2 {}
+I 8 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/corridor -2165169762490701385 5
+I 0 minecraft:arrow 1 {}
+I 4 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 4 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -2806864464094810695 2
+I 3 minecraft:arrow 1 {}
+I 6 minecraft:arrow 4 {}
+T minecraft:dispensers/trial_chambers/corridor -7009183893394485385 4
+I 1 minecraft:arrow 1 {}
+I 4 minecraft:arrow 2 {}
+I 5 minecraft:arrow 2 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -496540375792218645 2
+I 2 minecraft:arrow 3 {}
+I 4 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -2072928315846524809 4
+I 0 minecraft:arrow 1 {}
+I 1 minecraft:arrow 1 {}
+I 7 minecraft:arrow 1 {}
+I 8 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -6547509808092993492 2
+I 1 minecraft:arrow 1 {}
+I 8 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/corridor 2975040680800206544 3
+I 3 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 8 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/corridor -7815002383060366818 2
+I 2 minecraft:arrow 6 {}
+I 4 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -3643252591369338040 3
+I 6 minecraft:arrow 3 {}
+I 7 minecraft:arrow 2 {}
+I 8 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -3313710472113781851 4
+I 0 minecraft:arrow 1 {}
+I 1 minecraft:arrow 2 {}
+I 3 minecraft:arrow 2 {}
+I 5 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/corridor -1805287053930242112 2
+I 2 minecraft:arrow 4 {}
+I 4 minecraft:arrow 3 {}
+T minecraft:dispensers/trial_chambers/corridor 785383187736965084 6
+I 0 minecraft:arrow 1 {}
+I 1 minecraft:arrow 1 {}
+I 3 minecraft:arrow 1 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 1 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -7304172493719403920 6
+I 1 minecraft:arrow 1 {}
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 3 {}
+I 5 minecraft:arrow 1 {}
+I 7 minecraft:arrow 1 {}
+I 8 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor -6924430157638938317 6
+I 0 minecraft:arrow 2 {}
+I 1 minecraft:arrow 2 {}
+I 5 minecraft:arrow 1 {}
+I 6 minecraft:arrow 1 {}
+I 7 minecraft:arrow 1 {}
+I 8 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor 3272714997343145686 3
+I 3 minecraft:arrow 1 {}
+I 4 minecraft:arrow 1 {}
+I 8 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor 4081863412570295228 2
+I 7 minecraft:arrow 3 {}
+I 8 minecraft:arrow 5 {}
+T minecraft:dispensers/trial_chambers/corridor -8676469543210838769 2
+I 0 minecraft:arrow 2 {}
+I 6 minecraft:arrow 2 {}
+T minecraft:dispensers/trial_chambers/corridor -8577859637215842289 3
+I 0 minecraft:arrow 1 {}
+I 4 minecraft:arrow 2 {}
+I 6 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/corridor 6293191764558773380 3
+I 0 minecraft:arrow 2 {}
+I 6 minecraft:arrow 2 {}
+I 7 minecraft:arrow 1 {}
+T minecraft:dispensers/trial_chambers/water 1 1
+I 6 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -1 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 470243928805 1
+I 3 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 140737488355328 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -9223372036854775808 1
+I 6 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -2482918064832307738 1
+I 1 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 5246914878334087836 1
+I 3 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 1767497067786832619 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -2381396735754804490 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -5537955978289410371 1
+I 2 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 7256731582800732613 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 1166744782683262115 1
+I 4 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -8301544924344338269 1
+I 6 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -1806790556953110114 1
+I 0 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 3748849081746271679 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 3232173729369785118 1
+I 8 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 2038213596966811529 1
+I 7 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 7932472956887140038 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 5322317769453941321 1
+I 6 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 8904541162513253661 1
+I 8 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 8777836794516579533 1
+I 2 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 2260905198715606082 1
+I 3 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -1878774487604963491 1
+I 7 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -632338062202178275 1
+I 4 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -7718442670807348196 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 3254025152120698900 1
+I 2 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -5356821525569814275 1
+I 0 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -4603597750237236394 1
+I 0 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 6855040023670125151 1
+I 4 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 9208051538041817432 1
+I 2 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -2233711466900235291 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -5348659342628239336 1
+I 0 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -3883480458162074502 1
+I 3 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 7533106350330620807 1
+I 8 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 8869825808360651225 1
+I 2 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -7409113673921395108 1
+I 7 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 4712488658716485727 1
+I 5 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water -6753873207544610828 1
+I 1 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 2241351839895900598 1
+I 1 minecraft:water_bucket 1 {}
+T minecraft:dispensers/trial_chambers/water 1371299765965184260 1
+I 4 minecraft:water_bucket 1 {}
+T minecraft:pots/trial_chambers/corridor 1 1
+I 0 minecraft:arrow 6 {}
+T minecraft:pots/trial_chambers/corridor -1 1
+I 0 minecraft:emerald 3 {}
+T minecraft:pots/trial_chambers/corridor 470243928805 1
+I 0 minecraft:arrow 6 {}
+T minecraft:pots/trial_chambers/corridor 140737488355328 1
+I 0 minecraft:emerald 1 {}
+T minecraft:pots/trial_chambers/corridor -9223372036854775808 1
+I 0 minecraft:arrow 4 {}
+T minecraft:pots/trial_chambers/corridor 4631962419031580885 1
+I 0 minecraft:trial_key 1 {}
+T minecraft:pots/trial_chambers/corridor 1994386155527513608 1
+I 0 minecraft:iron_ingot 2 {}
+T minecraft:pots/trial_chambers/corridor 7058133257512625420 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor 8279478175539110968 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor 3009647851997163720 1
+I 0 minecraft:emerald 2 {}
+T minecraft:pots/trial_chambers/corridor -5683201123524942324 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor 5626850944885829395 1
+I 0 minecraft:emerald 1 {}
+T minecraft:pots/trial_chambers/corridor 1056104847517111140 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor -2149272355438318784 1
+I 0 minecraft:iron_ingot 2 {}
+T minecraft:pots/trial_chambers/corridor 2717949380646799646 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor -2498317951149789261 1
+I 0 minecraft:music_disc_creator_music_box 1 {}
+T minecraft:pots/trial_chambers/corridor -7659704730006505569 1
+I 0 minecraft:iron_ingot 2 {}
+T minecraft:pots/trial_chambers/corridor 397743362015814401 1
+I 0 minecraft:iron_ingot 2 {}
+T minecraft:pots/trial_chambers/corridor 4775652551492137638 1
+I 0 minecraft:emerald 2 {}
+T minecraft:pots/trial_chambers/corridor -9025210801729219 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor 7705261115286972594 1
+I 0 minecraft:arrow 7 {}
+T minecraft:pots/trial_chambers/corridor 7001276929179537550 1
+I 0 minecraft:arrow 6 {}
+T minecraft:pots/trial_chambers/corridor 9056874651285985546 1
+I 0 minecraft:emerald 2 {}
+T minecraft:pots/trial_chambers/corridor 3767119318730574211 1
+I 0 minecraft:emerald 2 {}
+T minecraft:pots/trial_chambers/corridor -5723242836813107299 1
+I 0 minecraft:emerald 3 {}
+T minecraft:pots/trial_chambers/corridor 2414460467413772682 1
+I 0 minecraft:trial_key 1 {}
+T minecraft:pots/trial_chambers/corridor -4970990503189948436 1
+I 0 minecraft:emerald 3 {}
+T minecraft:pots/trial_chambers/corridor 6674122320564895367 1
+I 0 minecraft:iron_ingot 2 {}
+T minecraft:pots/trial_chambers/corridor 3314450605339691372 1
+I 0 minecraft:emerald 3 {}
+T minecraft:pots/trial_chambers/corridor -503431149254703636 1
+I 0 minecraft:arrow 8 {}
+T minecraft:pots/trial_chambers/corridor 6643085402171082355 1
+I 0 minecraft:emerald 3 {}
+T minecraft:pots/trial_chambers/corridor -3233042900139551898 1
+I 0 minecraft:arrow 4 {}
+T minecraft:pots/trial_chambers/corridor -6427995570192664338 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor 8635965724401857171 1
+I 0 minecraft:arrow 6 {}
+T minecraft:pots/trial_chambers/corridor 3176714080792646882 1
+I 0 minecraft:arrow 7 {}
+T minecraft:pots/trial_chambers/corridor -6272681920991959064 1
+I 0 minecraft:arrow 2 {}
+T minecraft:pots/trial_chambers/corridor -2821925474050310091 1
+I 0 minecraft:iron_ingot 1 {}
+T minecraft:pots/trial_chambers/corridor -7702542146250511355 1
+I 0 minecraft:emerald 3 {}
+T minecraft:pots/trial_chambers/corridor 3903324738891474532 1
+I 0 minecraft:emerald 1 {}
+T minecraft:pots/trial_chambers/corridor -4899057466621893167 1
+I 0 minecraft:emerald 3 {}

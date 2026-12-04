@@ -464,6 +464,12 @@ enum
  * more than that. The number of generated pieces is given by the return value.
  */
 int getFortressPieces(Piece *list, int n, int mc, uint64_t seed, int chunkX, int chunkZ);
+/* The same, and @chest[i] (n entries) says whether piece i is a corridor turn
+ * that gets a chest (its chest is at piece coordinates (1, 2, 3) for a right
+ * and (3, 2, 3) for a left turn).
+ */
+int getFortressPiecesWithChests(Piece *list, uint8_t *chest, int n, int mc, uint64_t seed,
+    int chunkX, int chunkZ);
 enum
 {   // Fortress piece types
     FORTRESS_START,

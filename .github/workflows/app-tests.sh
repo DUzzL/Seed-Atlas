@@ -13,11 +13,33 @@
 # 4. World type: sessions from before Amplified existed ("#Large:" only) keep
 #    their header, "#Amplified: 1" survives a round trip and is dropped for a
 #    version without Amplified, and an Amplified search uses Amplified terrain.
+# 4c. The Seed Finder's search (seed-atlas --search-self-test): every search
+#    type from a random or given origin to the end of its space and round to
+#    the origin, without a gap and without a seed twice, also stopped and
+#    resumed; the center at the spawn against the same search built by hand (a
+#    spawn condition with the conditions at the origin relative to it), through
+#    the headless mode and a session; a session that resumes a run from its
+#    origin; with SEED_ATLAS_TEST_GUI (or SEED_ATLAS_TEST_VANILLA) the result
+#    columns and the start in the window.
 # 4a. The MCP server (seed-atlas --mcp): protocol, every tool against known
-#    values, searches, rights; datapack worlds with SEED_ATLAS_TEST_VANILLA.
+#    values, searches, rights; datapack worlds with SEED_ATLAS_TEST_VANILLA,
+#    those of 26.4 (testpack264) with SEED_ATLAS_TEST_VANILLA_264 (the vanilla
+#    data of 26.4, a jar; mcp-test.py reads it).
 # 4b. The download of the game data asks before anything is requested from
-#    Mojang (GUI, off screen; the question is answered with Cancel). Only with
-#    SEED_ATLAS_TEST_VANILLA (see 5) or SEED_ATLAS_TEST_GUI=1.
+#    Mojang (GUI, off screen; the question is answered with Cancel), and stops
+#    when a local stand-in server (vanilla-limits-server.py) sends more than
+#    announced, announces too much or sends lists without end. Only with
+#    SEED_ATLAS_TEST_VANILLA (see 5) or SEED_ATLAS_TEST_GUI=1. The build must
+#    not name the folders of Minecraft launchers (the app no longer looks for
+#    game files there). The settings window keeps the fonts when another
+#    setting changes, also a font its list cannot show (same condition).
+#
+# 6. The Loot tool (GUI, off screen), also only with SEED_ATLAS_TEST_VANILLA:
+#    analyses a 1.21.1 seed (End cities and strongholds, their chests drawn as
+#    inventories), opens the "Show loot" window of a structure and from there
+#    the same structure in the tool, checks the mineshaft warning (cancel,
+#    continue with "Do not show again", then no warning), and runs the loot
+#    search for three seconds.
 #
 # 5. Datapack worlds (GUI, off screen): only with SEED_ATLAS_TEST_VANILLA set
 #    to the vanilla data of Minecraft 1.21.1 (the game's own 1.21.1.jar, the
@@ -47,6 +69,20 @@ export SEED_ATLAS_TEST_SETTINGS_DIR="$work/settings"
 export SEED_ATLAS_TEST_SETTINGS_ID="${SEED_ATLAS_TEST_SETTINGS_ID:-seed-atlas-ci}"
 export QT_QPA_PLATFORM=offscreen
 python="$(command -v python3 || command -v python)"
+
+# The test settings live where the system keeps settings (on macOS in the
+# preferences, on Linux under ~/.config), not in the work folder: a run that
+# stopped half way would leave its state to the next one. Each run starts
+# without them (on CI runners there are none anyway).
+for id in "$SEED_ATLAS_TEST_SETTINGS_ID" "$SEED_ATLAS_TEST_SETTINGS_ID-search" \
+    "$SEED_ATLAS_TEST_SETTINGS_ID-mcp" "$SEED_ATLAS_TEST_SETTINGS_ID-loot" \
+    "$SEED_ATLAS_TEST_SETTINGS_ID-settings"; do
+  if [[ "$(uname)" == Darwin ]]; then
+    defaults delete "com.$id.$id" > /dev/null 2>&1 || true
+  elif [[ -n "${HOME:-}" && -d "$HOME/.config/$id" ]]; then
+    rm -rf "${HOME:?}/.config/$id"
+  fi
+done
 failures=0
 
 fail() {
@@ -243,6 +279,136 @@ else
 fi
 [[ "$failures" != "$before" ]] || echo "ok: world type"
 
+echo "== appearance: the colour themes"
+if run_app 60 appearance-self-test.log --appearance-self-test; then
+  echo "ok: appearance self-test"
+else
+  fail "appearance self-test"
+  grep -E '^FAIL' appearance-self-test.log >&2 || true
+fi
+
+echo "== search: the run over the search space"
+rc=0
+run_app 900 search-self-test.log --search-self-test search-self-test.txt || rc=$?
+if [[ "$rc" != 0 ]]; then
+  fail "search self-test: exit code $rc"
+  grep -E '^FAIL' search-self-test.txt >&2 || tail -c 2000 search-self-test.log >&2 || true
+else
+  echo "ok: search self-test ($(grep -c '^ok' search-self-test.txt) checks)"
+fi
+# stops before the first item of a run was done (slow runners wait longer)
+grep -E 'without progress' search-self-test.txt | grep -v '(0 without progress' || true
+
+echo "== search around the spawn"
+before="$failures"
+# center_session NAME EXAMPLE SMAX spawn|hand: a session over 0..SMAX
+center_session() {
+  "$python" - "$root/rc/examples/$2.txt" "$3" "$4" > "$1.session" <<'PY'
+import struct, sys
+src, smax, mode = sys.argv[1], sys.argv[2], sys.argv[3]
+# (the center: a word after the search type, which older versions ignore)
+print("#Version:  4.3.-1\n#MC:       26.3\n#Search:   0" + (" center spawn" if mode == "spawn" else "")
+      + "\n#ResStop:  0\n#SMax:     " + smax)
+conds = [l.split()[1] for l in open(src) if l.startswith("#Cond:")]
+if mode == "spawn":
+    for c in conds:
+        print("#Cond: " + c)
+else:
+    # by hand: a spawn condition (id 90, an area beyond the world) at the
+    # origin, the conditions at the origin relative to it
+    b = bytearray(320)
+    struct.pack_into("<hH4iii", b, 0, 15, 0, -30000000, -30000000, 30000000, 30000000, 90, 0)
+    struct.pack_into("<H", b, 126, 4)
+    struct.pack_into("<i", b, 180, 1)
+    print("#Cond: " + b.hex())
+    for c in conds:
+        b = bytearray(bytes.fromhex(c))
+        if struct.unpack_from("<i", b, 24)[0] == 0:
+            struct.pack_into("<i", b, 24, 90)
+        print("#Cond: " + b.hex())
+PY
+}
+for spec in "mushroom_icespike 60000" "two_zombie_villages 120000"; do
+  set -- $spec
+  for mode in spawn hand; do
+    center_session "center-$1-$mode" "$1" "$2" "$mode"
+    rc=0
+    run_app 600 "center-$1-$mode.log" --nogui "--session=center-$1-$mode.session" \
+      "--out=center-$1-$mode.out" || rc=$?
+    [[ "$rc" == 0 ]] || fail "center $1 ($mode): exit code $rc"
+    [[ -f "center-$1-$mode.out" ]] || : > "center-$1-$mode.out"
+  done
+  has_line "center-$1-spawn.out" "#Search:   0 center spawn" || fail "center $1: the session lost the center"
+  if ! diff <(seeds_of "center-$1-hand.out") <(seeds_of "center-$1-spawn.out") > "center-$1.diff"; then
+    fail "center $1: the switch finds other seeds than the search built by hand (< by hand, > switch)"
+    cat "center-$1.diff" >&2
+  fi
+done
+[[ "$failures" != "$before" ]] || echo "ok: search around the spawn (the seeds of the search built by hand)"
+
+echo "== search from an origin (session)"
+before="$failures"
+# A run of 0..39999 from the origin 30000 finds the seeds of a run from the
+# start, once each; the same run stopped at 35000 and resumed finds those
+# that are not between 30000 and 34999 (tested before the stop).
+{
+  echo "#Version:  4.3.-1"
+  echo "#MC:       26.3"
+  echo "#Search:   0"
+  echo "#ResStop:  0"
+  echo "#SMax:     39999"
+  # (a village in the square of 1024 blocks around the origin: many seeds)
+  grep '^#Cond:' two_zombie_villages.session | head -n 1
+} > origin-ref.session
+{   # (the line of the builds before the origin moved to "#Search:")
+  cat origin-ref.session
+  echo "#Progress: 30000"
+  echo "#Origin:   30000"
+} > origin-run.session
+{
+  cat origin-ref.session
+  echo "#Progress: 35000"
+  echo "#Search:   0 origin 30000"
+} > origin-resume.session
+for name in origin-ref origin-run origin-resume; do
+  rc=0
+  run_app 600 "$name.log" --nogui "--session=$name.session" "--out=$name.out" || rc=$?
+  [[ "$rc" == 0 ]] || fail "$name: exit code $rc"
+  [[ -f "$name.out" ]] || : > "$name.out"
+done
+has_line origin-resume.out "#Search:   0 origin 30000" || fail "origin: the session lost its origin"
+has_line origin-run.out "#Search:   0 origin 30000" || fail "origin: the \"#Origin\" line of a session was not read"
+! grep -q -e '^#Origin' -e '^#Search:.*origin' origin-ref.out || fail "origin: a session without an origin got one"
+if ! diff <(seeds_of origin-ref.out) <(seeds_of origin-run.out); then
+  fail "origin: the run from the origin found other seeds than the run from the start"
+fi
+if ! diff <(seeds_of origin-ref.out | awk '$1 < 30000 || $1 >= 35000') <(seeds_of origin-resume.out); then
+  fail "origin: the resumed run found other seeds than those outside of 30000..34999"
+fi
+for name in origin-run origin-resume; do
+  grep -v '^#' "$name.out" | tr -d '\r' | sed '/^$/d' | LC_ALL=C sort | uniq -d > "$name.dups"
+  [[ ! -s "$name.dups" ]] || fail "origin: duplicate seeds in $name.out"
+done
+[[ "$failures" != "$before" ]] || echo "ok: search from an origin ($(seeds_of origin-ref.out | wc -l | tr -d ' ') seeds)"
+
+echo "== search: result columns and start in the window"
+if [[ -z "${SEED_ATLAS_TEST_VANILLA:-}" && -z "${SEED_ATLAS_TEST_GUI:-}" ]]; then
+  echo "skipped: result columns in the window (GUI test; set SEED_ATLAS_TEST_GUI=1)"
+else
+  rc=0
+  mkdir -p "$work/search-settings"
+  SEED_ATLAS_TEST_SETTINGS_ID="${SEED_ATLAS_TEST_SETTINGS_ID}-search" \
+    SEED_ATLAS_TEST_SETTINGS_DIR="$work/search-settings" \
+    SEED_ATLAS_UI_SNAPSHOT="$work/search.png" SEED_ATLAS_UI_TEST_SEARCH=1 \
+    run_app 600 search-ui.log || rc=$?
+  if [[ "$rc" != 0 ]]; then
+    fail "result columns in the window: exit code $rc"
+    grep 'search test: FAIL' search-ui.log >&2 || tail -c 2000 search-ui.log >&2 || true
+  else
+    echo "ok: result columns in the window ($(grep -c 'search test: ok' search-ui.log) checks)"
+  fi
+fi
+
 echo "== MCP server"
 # The server (seed-atlas --mcp) as an MCP client sees it: see mcp-test.py. It
 # runs with settings of its own, which must stay unwritten.
@@ -258,6 +424,26 @@ if [[ -n "$(ls -A "$work/mcp-settings")" || -e "$HOME/Library/Preferences/com.$m
   fail "MCP server: it wrote settings"
 fi
 [[ "$failures" != "$before" ]] || echo "ok: MCP server"
+
+echo "== settings window: a change keeps the fonts"
+# GUI test like the ones below. The hook gives the application font a family
+# the font list cannot show (as the hidden system font of macOS), opens the
+# settings, turns a switch on and off (each change is saved at once) and
+# checks that both fonts were saved unchanged.
+if [[ -z "${SEED_ATLAS_TEST_VANILLA:-}" && -z "${SEED_ATLAS_TEST_GUI:-}" ]]; then
+  echo "skipped: settings window (GUI test; set SEED_ATLAS_TEST_GUI=1)"
+else
+  rc=0
+  SEED_ATLAS_TEST_SETTINGS_ID="${SEED_ATLAS_TEST_SETTINGS_ID}-settings" \
+    SEED_ATLAS_TEST_SETTINGS_DIR="$work/settings-window" SEED_ATLAS_UI_SNAPSHOT="$work/settings-window.png" \
+    SEED_ATLAS_UI_DIALOG="settings:appearance:font" run_app 120 settings-window.log || rc=$?
+  if [[ "$rc" != 0 ]] || ! grep -q "settings: fonts kept after a change: 1" settings-window.log; then
+    fail "settings window: the fonts changed with another setting (exit code $rc)"
+    grep "settings:" settings-window.log >&2 || tail -c 2000 settings-window.log >&2 || true
+  else
+    echo "ok: settings window keeps the fonts"
+  fi
+fi
 
 echo "== game data download: the user is asked before Mojang is contacted"
 # A GUI test (off screen), like the datapack test below: it runs where that one
@@ -277,6 +463,78 @@ else
   else
     echo "ok: game data download asks first"
   fi
+fi
+
+echo "== game data download: limits on what the server sends"
+# A stand-in for Mojang's servers (vanilla-limits-server.py, all its data made
+# up) sends a game file larger than announced, announces a game file of
+# 600 MB, and sends lists without end. The download must stop while the data
+# arrives, leave nothing in the cache, and never ask for a file that is too
+# large. GUI test like the one above.
+if [[ -z "${SEED_ATLAS_TEST_VANILLA:-}" && -z "${SEED_ATLAS_TEST_GUI:-}" ]]; then
+  echo "skipped: game data download limits (GUI test; set SEED_ATLAS_TEST_GUI=1)"
+else
+  before="$failures"
+  rm -f limits.port limits-server.log
+  "$python" "$root/.github/workflows/vanilla-limits-server.py" limits.port limits-server.log &
+  limits_pid=$!
+  for _ in $(seq 100); do [[ -s limits.port ]] && break; sleep 0.1; done
+  limits_port="$(cat limits.port 2> /dev/null || true)"
+  if [[ -z "$limits_port" ]]; then
+    fail "game data download limits: the test server did not start"
+  else
+    for limit_case in overflow huge-size endless-manifest endless-version; do
+      dir="$work/limits-$limit_case"
+      rm -rf "$dir"
+      rc=0
+      SEED_ATLAS_TEST_SETTINGS_DIR="$dir" SEED_ATLAS_UI_SNAPSHOT="$work/limits-$limit_case.png" \
+        SEED_ATLAS_TEST_VANILLA_DOWNLOAD=fail \
+        SEED_ATLAS_TEST_VANILLA_MANIFEST="http://127.0.0.1:$limits_port/manifest-$limit_case.json" \
+        run_app 120 "limits-$limit_case.log" || rc=$?
+      case "$limit_case" in
+        overflow) want="more data than the game file has" ;;
+        huge-size) want="names a game file of 600 MB" ;;
+        *) want="a list that is far larger than expected" ;;
+      esac
+      # (a client that stops reading has the bytes sent so far in the
+      # buffers of both sides: a few MB at most, the cut-off is at 256 MB)
+      sent="$(grep -E "^SENT /[a-z]+-$limit_case\.(json|jar) " limits-server.log \
+        | awk '{ s += $3 } END { print s + 0 }')"
+      left="$(find "$dir" \( -name '*.jar' -o -name '*.part' \) 2> /dev/null | wc -l | tr -d ' ')"
+      if [[ "$rc" != 0 ]] || ! grep -q "vanilla download (fail): finished 1 ok 0" "limits-$limit_case.log" \
+          || ! grep -q "$want" "limits-$limit_case.log"; then
+        fail "game data download limits ($limit_case): no stop with \"$want\" (exit code $rc)"
+        tail -c 2000 "limits-$limit_case.log" >&2 || true
+      elif (( sent > 64 * 1024 * 1024 )); then
+        fail "game data download limits ($limit_case): the app took $sent bytes before it stopped"
+      elif [[ "$left" != 0 ]]; then
+        fail "game data download limits ($limit_case): $left files left in the cache"
+      elif [[ "$limit_case" == huge-size ]] && grep -q "^GET /client-huge-size" limits-server.log; then
+        fail "game data download limits (huge-size): the file was requested"
+      else
+        echo "ok: game data download limits ($limit_case: $sent bytes sent)"
+      fi
+    done
+  fi
+  kill "$limits_pid" 2> /dev/null || true
+  wait "$limits_pid" 2> /dev/null || true
+  [[ "$failures" != "$before" ]] || echo "ok: game data download limits"
+fi
+
+echo "== game data: no search in the folders of other programs"
+# The app takes the game data only from a file the user chose and from its own
+# download cache. A run of the app cannot show that it does not look into a
+# launcher folder (test runs never did), so the build is checked for the
+# folder names of the launchers it used to read.
+# (grep: 0 found, 1 not found, 2 the file could not be read)
+rc=0
+LC_ALL=C grep -a -q -e "PrismLauncher" -e "ModrinthApp" -e "com.mojang.Minecraft" "$app" || rc=$?
+if [[ "$rc" == 0 ]]; then
+  fail "game data: the build still names launcher folders"
+elif [[ "$rc" != 1 ]]; then
+  fail "game data: the build could not be read ($app, grep exit code $rc)"
+else
+  echo "ok: game data: no launcher folders in the build"
 fi
 
 echo "== datapack worlds"
@@ -340,6 +598,37 @@ PY
     fi
   fi
   [[ "$failures" != "$before" ]] || echo "ok: datapack worlds"
+fi
+
+if [[ -n "${SEED_ATLAS_TEST_VANILLA:-}" && -e "$SEED_ATLAS_TEST_VANILLA" ]]; then
+  before="$failures"
+  rc=0
+  mkdir -p "$work/loot-settings"
+  # settings of its own: the datapack test leaves a session saved with packs,
+  # whose notice would wait for a click
+  SEED_ATLAS_TEST_SETTINGS_ID="${SEED_ATLAS_TEST_SETTINGS_ID}-loot" \
+    SEED_ATLAS_TEST_SETTINGS_DIR="$work/loot-settings" \
+    SEED_ATLAS_UI_SNAPSHOT="$work/loot.png" SEED_ATLAS_UI_LOOT_FILES="$SEED_ATLAS_TEST_VANILLA" \
+    SEED_ATLAS_UI_VERSION=1.21.1 SEED_ATLAS_UI_TEST_LOOT="1.21.1:12345:window+rough+search" \
+    run_app 600 loot.log || rc=$?
+  if [[ "$rc" != 0 ]]; then
+    fail "loot tool: exit code $rc"
+    grep '^loot' loot.log >&2 || tail -c 2000 loot.log >&2 || true
+  fi
+  # the search by families of seeds (ancient cities: loot::StructureKind 17)
+  rc=0
+  SEED_ATLAS_TEST_SETTINGS_ID="${SEED_ATLAS_TEST_SETTINGS_ID}-loot" \
+    SEED_ATLAS_TEST_SETTINGS_DIR="$work/loot-settings" \
+    SEED_ATLAS_UI_SNAPSHOT="$work/loot2.png" SEED_ATLAS_UI_LOOT_FILES="$SEED_ATLAS_TEST_VANILLA" \
+    SEED_ATLAS_UI_VERSION=1.21.1 SEED_ATLAS_UI_TEST_LOOT="1.21.1:12345:search:17" \
+    run_app 600 loot2.log || rc=$?
+  if [[ "$rc" != 0 ]]; then
+    fail "loot tool, ancient city search: exit code $rc"
+    grep '^loot' loot2.log >&2 || tail -c 2000 loot2.log >&2 || true
+  fi
+  [[ "$failures" != "$before" ]] || echo "ok: loot tool"
+else
+  echo "skipped: loot tool (needs SEED_ATLAS_TEST_VANILLA, see 5)"
 fi
 
 if [[ "$failures" != 0 ]]; then

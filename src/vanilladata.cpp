@@ -25,41 +25,43 @@
 
 namespace {
 
-// The game versions whose vanilla data belongs to an engine version. The
+// The game version whose vanilla data belongs to an engine version. The
 // names of the engine versions are not the game's ("1.19" is 1.19.4, "1.20"
 // is 1.20.6), so this is a table of its own. Only versions whose data the
 // datapack generator was checked with are listed (see dp::versionSupported).
 struct VersionData
 {
     int mc;
-    const char *versions[3]; // the preferred one first
+    const char *version;
     // The game's jars hold the data (from 1.19; 1.18.2 has its worldgen data
     // in code, only its data generator writes it out).
     bool inJar = true;
 };
 
 const VersionData kVersionData[] = {
-    { MC_1_18_2,  { "1.18.2", nullptr, nullptr }, false },
-    { MC_1_19_2,  { "1.19.2", nullptr, nullptr } },
-    { MC_1_19_4,  { "1.19.4", nullptr, nullptr } },
-    { MC_1_20_6,  { "1.20.6", "1.20.1", nullptr } },
-    { MC_1_21_1,  { "1.21.1", nullptr, nullptr } },
-    { MC_1_21_2,  { "1.21.2", nullptr, nullptr } },
-    { MC_1_21_3,  { "1.21.3", nullptr, nullptr } },
-    { MC_1_21_4,  { "1.21.4", nullptr, nullptr } },
-    { MC_1_21_5,  { "1.21.5", nullptr, nullptr } },
-    { MC_1_21_6,  { "1.21.6", nullptr, nullptr } },
-    { MC_1_21_7,  { "1.21.7", nullptr, nullptr } },
-    { MC_1_21_8,  { "1.21.8", nullptr, nullptr } },
-    { MC_1_21_9,  { "1.21.9", nullptr, nullptr } },
-    { MC_1_21_10, { "1.21.10", nullptr, nullptr } },
-    { MC_1_21_11, { "1.21.11", nullptr, nullptr } },
+    { MC_1_18_2,  "1.18.2", false },
+    { MC_1_19_2,  "1.19.2" },
+    { MC_1_19_4,  "1.19.4" },
+    { MC_1_20_6,  "1.20.6" },
+    { MC_1_21_1,  "1.21.1" },
+    { MC_1_21_2,  "1.21.2" },
+    { MC_1_21_3,  "1.21.3" },
+    { MC_1_21_4,  "1.21.4" },
+    { MC_1_21_5,  "1.21.5" },
+    { MC_1_21_6,  "1.21.6" },
+    { MC_1_21_7,  "1.21.7" },
+    { MC_1_21_8,  "1.21.8" },
+    { MC_1_21_9,  "1.21.9" },
+    { MC_1_21_10, "1.21.10" },
+    { MC_1_21_11, "1.21.11" },
     // 26.1 - 26.1.2 have the same worldgen data
-    { MC_26_1,    { "26.1", "26.1.1", "26.1.2" } },
-    { MC_26_1_1,  { "26.1.1", "26.1", "26.1.2" } },
-    { MC_26_1_2,  { "26.1.2", "26.1", "26.1.1" } },
-    { MC_26_2,    { "26.2", nullptr, nullptr } },
-    { MC_26_3,    { "26.3", nullptr, nullptr } },
+    { MC_26_1,    "26.1" },
+    { MC_26_1_1,  "26.1.1" },
+    { MC_26_1_2,  "26.1.2" },
+    { MC_26_2,    "26.2" },
+    { MC_26_3,    "26.3" },
+    // 26.4 is the release candidate the app was checked with (see str2mc())
+    { MC_26_4,    "26.4-rc-1" },
 };
 
 const char *const kManifestUrl =
@@ -79,69 +81,6 @@ QString testManifest()
     return QString();
 }
 
-struct LauncherRoot
-{
-    QString path;
-    QString name;
-};
-
-// The data folders of the launchers that keep the game's jar per version.
-QList<LauncherRoot> launcherRoots()
-{
-    QList<LauncherRoot> roots;
-    // Test runs name their own folders (or none), so that they neither depend
-    // on nor read the Minecraft installation of the machine.
-    if (qEnvironmentVariableIsSet("SEED_ATLAS_TEST_VANILLA_ROOTS") || testSettings())
-    {
-        const QString list = QString::fromLocal8Bit(qgetenv("SEED_ATLAS_TEST_VANILLA_ROOTS"));
-        for (const QString& path : list.split(QDir::listSeparator(), Qt::SkipEmptyParts))
-            roots.append({QDir::fromNativeSeparators(path), QStringLiteral("Minecraft")});
-        return roots;
-    }
-    const QString home = QDir::homePath();
-#if defined(Q_OS_MACOS)
-    const QString support = home + "/Library/Application Support";
-    roots.append({support + "/minecraft", QStringLiteral("Minecraft Launcher")});
-    roots.append({support + "/PrismLauncher", QStringLiteral("Prism Launcher")});
-    roots.append({support + "/ModrinthApp", QStringLiteral("Modrinth App")});
-#elif defined(Q_OS_WIN)
-    QString appdata = QDir::fromNativeSeparators(QString::fromLocal8Bit(qgetenv("APPDATA")));
-    if (appdata.isEmpty())
-        appdata = home + "/AppData/Roaming";
-    roots.append({appdata + "/.minecraft", QStringLiteral("Minecraft Launcher")});
-    roots.append({appdata + "/PrismLauncher", QStringLiteral("Prism Launcher")});
-    roots.append({appdata + "/ModrinthApp", QStringLiteral("Modrinth App")});
-#else
-    roots.append({home + "/.minecraft", QStringLiteral("Minecraft Launcher")});
-    roots.append({home + "/.var/app/com.mojang.Minecraft/.minecraft",
-        QStringLiteral("Minecraft Launcher")});
-    roots.append({home + "/.local/share/PrismLauncher", QStringLiteral("Prism Launcher")});
-    roots.append({home + "/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher",
-        QStringLiteral("Prism Launcher")});
-    roots.append({home + "/.local/share/ModrinthApp", QStringLiteral("Modrinth App")});
-#endif
-    return roots;
-}
-
-// The game's jar of a version below a launcher folder, or an empty string.
-QString jarInRoot(const QString& root, const QString& version)
-{
-    const QString candidates[] = {
-        // the official launcher
-        root + "/versions/" + version + "/" + version + ".jar",
-        // Prism Launcher and other MultiMC descendants
-        root + "/libraries/com/mojang/minecraft/" + version + "/minecraft-" + version + "-client.jar",
-        // Modrinth App
-        root + "/meta/versions/" + version + "/" + version + ".jar",
-    };
-    for (const QString& path : candidates)
-    {
-        if (QFileInfo(path).isFile())
-            return path;
-    }
-    return QString();
-}
-
 QString settingsKey(int mc)
 {
     return QStringLiteral("datapacks/vanilla/") + VanillaData::gameVersion(mc);
@@ -157,20 +96,6 @@ VanillaData::VanillaData(QObject *parent)
 VanillaData::~VanillaData()
 {
     cancel();
-}
-
-QStringList VanillaData::gameVersions(int mc)
-{
-    QStringList versions;
-    for (const VersionData& data : kVersionData)
-    {
-        if (data.mc != mc)
-            continue;
-        for (const char *version : data.versions)
-            if (version)
-                versions.append(QLatin1String(version));
-    }
-    return versions;
 }
 
 bool VanillaData::dataInGameFiles(int mc)
@@ -205,8 +130,10 @@ bool VanillaData::allowedUrl(const QUrl& url)
 
 QString VanillaData::gameVersion(int mc)
 {
-    const QStringList versions = gameVersions(mc);
-    return versions.isEmpty() ? QString() : versions.first();
+    for (const VersionData& data : kVersionData)
+        if (data.mc == mc)
+            return QLatin1String(data.version);
+    return QString();
 }
 
 QString VanillaData::cacheDir()
@@ -228,9 +155,11 @@ QString VanillaData::cachedFile(int mc)
 
 VanillaSource VanillaData::find(int mc) const
 {
+    // Only what the user chose and what was downloaded with their consent:
+    // the app does not look into the folders of other programs (such as a
+    // Minecraft launcher) for game files.
     VanillaSource source;
-    const QStringList versions = gameVersions(mc);
-    if (versions.isEmpty())
+    if (gameVersion(mc).isEmpty())
         return source;
 
     QSettings settings(appSettingsId(), appSettingsId());
@@ -245,20 +174,6 @@ VanillaSource VanillaData::find(int mc) const
     // Without data in the game's jars only the user's choice can give it.
     if (!dataInGameFiles(mc))
         return source;
-
-    for (const QString& version : versions)
-    {
-        for (const LauncherRoot& root : launcherRoots())
-        {
-            const QString jar = jarInRoot(root.path, version);
-            if (jar.isEmpty())
-                continue;
-            source.kind = VanillaSource::Installation;
-            source.path = jar;
-            source.detail = root.name;
-            return source;
-        }
-    }
 
     const QString cached = cachedFile(mc);
     if (QFileInfo(cached).isFile())
@@ -352,6 +267,21 @@ const char *const kPartSuffix = ".part";
 const int kListTimeoutMs = 30000;
 const int kFileTimeoutMs = 60000;
 
+// Upper bounds of what Mojang's servers send, far above the real sizes, so
+// that a wrong or hostile answer cannot fill the memory or the disk. On
+// 27.11.2026 the manifest had 280 KB, a version file 34 to 53 KB, the game
+// files of the versions in kVersionData 22 to 43 MB.
+const qint64 kMaxManifestBytes = 8 * 1024 * 1024;
+const qint64 kMaxVersionJsonBytes = 2 * 1024 * 1024;
+const qint64 kMaxClientBytes = 512 * 1024 * 1024;
+const qint64 kReadBufferBytes = 1024 * 1024;
+
+QString tooLarge()
+{
+    return VanillaData::tr("Mojang's server sent more data than the game file has. The download "
+        "was stopped and nothing was kept. Try again, or choose the game file yourself.");
+}
+
 QString networkProblem(QNetworkReply *reply)
 {
     if (reply->error() == QNetworkReply::TimeoutError)
@@ -372,6 +302,10 @@ QNetworkReply *VanillaData::get(const QString& url, int timeoutMs)
         QNetworkRequest::UserVerifiedRedirectPolicy);
     request.setTransferTimeout(timeoutMs);
     QNetworkReply *r = network->get(request);
+    // Qt reads ahead of the slots without a bound; with one it stops reading
+    // from the socket while the slots are behind, so that a limit below
+    // also bounds what is held in memory
+    r->setReadBufferSize(kReadBufferBytes);
     connect(r, &QNetworkReply::redirected, this, [this, r](const QUrl& to) {
         if (allowedUrl(to))
             emit r->redirectAllowed();
@@ -434,27 +368,53 @@ void VanillaData::fetchInfo(int mc)
     if (!network)
         network = new QNetworkAccessManager(this);
     activeMc = mc;
+    wantedVersion = version;
     stage = STAGE_MANIFEST;
     QString manifest = QLatin1String(kManifestUrl);
     if (!testManifest().isEmpty())
         manifest = testManifest();
-    reply = get(manifest, kListTimeoutMs);
-    connect(reply, &QNetworkReply::finished, this, [this, version]() {
-        QNetworkReply *done = reply;
-        reply = nullptr;
-        done->deleteLater();
-        if (done->error() != QNetworkReply::NoError)
-            return fail(networkProblem(done));
-        const QJsonArray versions = QJsonDocument::fromJson(done->readAll())
-            .object().value(QLatin1String("versions")).toArray();
-        for (const QJsonValue& entry : versions)
-        {
-            const QJsonObject object = entry.toObject();
-            if (object.value(QLatin1String("id")).toString() == version)
-                return requestVersionJson(object.value(QLatin1String("url")).toString());
-        }
-        fail(tr("Mojang's version list does not name Minecraft %1.").arg(version));
+    getList(manifest, kMaxManifestBytes, &VanillaData::manifestArrived);
+}
+
+void VanillaData::getList(const QString& url, qint64 limit, void (VanillaData::*done)(const QByteArray&))
+{
+    listData.clear();
+    reply = get(url, kListTimeoutMs);
+    // collected while it arrives, so that an answer without end is cut off
+    // instead of filling the memory
+    connect(reply, &QNetworkReply::readyRead, this, [this, limit]() {
+        listData += reply->readAll();
+        if (listData.size() > limit)
+            fail(tr("Mojang's server sent a list that is far larger than expected. Nothing was "
+                "downloaded."));
     });
+    connect(reply, &QNetworkReply::finished, this, [this, limit, done]() {
+        QNetworkReply *r = reply;
+        reply = nullptr;
+        r->deleteLater();
+        if (r->error() != QNetworkReply::NoError)
+            return fail(networkProblem(r));
+        listData += r->readAll();
+        if (listData.size() > limit)
+            return fail(tr("Mojang's server sent a list that is far larger than expected. Nothing "
+                "was downloaded."));
+        const QByteArray data = listData;
+        listData.clear();
+        (this->*done)(data);
+    });
+}
+
+void VanillaData::manifestArrived(const QByteArray& data)
+{
+    const QJsonArray versions = QJsonDocument::fromJson(data)
+        .object().value(QLatin1String("versions")).toArray();
+    for (const QJsonValue& entry : versions)
+    {
+        const QJsonObject object = entry.toObject();
+        if (object.value(QLatin1String("id")).toString() == wantedVersion)
+            return requestVersionJson(object.value(QLatin1String("url")).toString());
+    }
+    fail(tr("Mojang's version list does not name Minecraft %1.").arg(wantedVersion));
 }
 
 void VanillaData::requestVersionJson(const QString& url)
@@ -462,24 +422,29 @@ void VanillaData::requestVersionJson(const QString& url)
     if (!allowedUrl(QUrl(url)))
         return fail(tr("Mojang's version list gave an unexpected address."));
     stage = STAGE_VERSION;
-    reply = get(url, kListTimeoutMs);
-    connect(reply, &QNetworkReply::finished, this, [this]() {
-        QNetworkReply *done = reply;
-        reply = nullptr;
-        done->deleteLater();
-        if (done->error() != QNetworkReply::NoError)
-            return fail(networkProblem(done));
-        const QJsonObject client = QJsonDocument::fromJson(done->readAll()).object()
-            .value(QLatin1String("downloads")).toObject()
-            .value(QLatin1String("client")).toObject();
-        clientUrl = client.value(QLatin1String("url")).toString();
-        clientSha1 = client.value(QLatin1String("sha1")).toString().toLower();
-        clientSize = qint64(client.value(QLatin1String("size")).toDouble());
-        if (!allowedUrl(QUrl(clientUrl)) || clientSha1.size() != 40 || clientSize <= 0)
-            return fail(tr("Mojang's version data does not describe the game file."));
-        stage = STAGE_READY;
-        emit infoReady(activeMc, clientSize, QUrl(clientUrl).host());
-    });
+    getList(url, kMaxVersionJsonBytes, &VanillaData::versionJsonArrived);
+}
+
+void VanillaData::versionJsonArrived(const QByteArray& data)
+{
+    const QJsonObject client = QJsonDocument::fromJson(data).object()
+        .value(QLatin1String("downloads")).toObject()
+        .value(QLatin1String("client")).toObject();
+    clientUrl = client.value(QLatin1String("url")).toString();
+    clientSha1 = client.value(QLatin1String("sha1")).toString().toLower();
+    const double size = client.value(QLatin1String("size")).toDouble();
+    clientSize = size > 0 && size <= double(kMaxClientBytes) ? qint64(size) : 0;
+    if (size > double(kMaxClientBytes))
+        return fail(tr("Mojang's version data names a game file of %1 MB, far more than a game "
+            "file has. Nothing was downloaded.")
+            .arg(size < 1e12 ? qRound64(size / (1024 * 1024)) : qint64(1e6)));
+    if (!allowedUrl(QUrl(clientUrl)) || clientSha1.size() != 40 || clientSize <= 0)
+        return fail(tr("Mojang's version data does not describe the game file."));
+    stage = STAGE_READY;
+    emit infoReady(activeMc, clientSize, QUrl(clientUrl).host());
+    // the user agreed before fetchInfo(); whichever tool asked (Datapacks,
+    // Loot), the download goes on here and does not wait for another tool
+    startDownload();
 }
 
 void VanillaData::startDownload()
@@ -509,10 +474,16 @@ void VanillaData::startDownload()
         return fail(tr("The file could not be written: %1").arg(error));
     }
     hash = new QCryptographicHash(QCryptographicHash::Sha1);
+    fileReceived = 0;
     stage = STAGE_FILE;
     reply = get(clientUrl, kFileTimeoutMs);
     connect(reply, &QNetworkReply::readyRead, this, [this]() {
         const QByteArray chunk = reply->readAll();
+        // more than the version data announced: the file cannot be the
+        // right one, so the transfer ends before it can fill the disk
+        fileReceived += chunk.size();
+        if (fileReceived > clientSize)
+            return fail(tooLarge());
         hash->addData(chunk);
         if (partFile->write(chunk) != chunk.size())
             fail(tr("The file could not be written: %1").arg(partFile->errorString()));
@@ -531,6 +502,9 @@ void VanillaData::finishDownload()
     if (done->error() != QNetworkReply::NoError)
         return fail(networkProblem(done));
     const QByteArray rest = done->readAll();
+    fileReceived += rest.size();
+    if (fileReceived > clientSize)
+        return fail(tooLarge());
     hash->addData(rest);
     partFile->write(rest);
     const bool written = partFile->flush() && partFile->error() == QFileDevice::NoError;
@@ -579,6 +553,8 @@ void VanillaData::finishDownload()
 
 void VanillaData::fail(const QString&) {}
 void VanillaData::requestVersionJson(const QString&) {}
+void VanillaData::manifestArrived(const QByteArray&) {}
+void VanillaData::versionJsonArrived(const QByteArray&) {}
 void VanillaData::finishDownload() {}
 void VanillaData::cancel() {}
 void VanillaData::startDownload() {}

@@ -8,6 +8,7 @@
 
 #include <QThread>
 #include <QMutex>
+#include <QSet>
 #include <QVector>
 #include <QElapsedTimer>
 #include <QTimer>
@@ -46,6 +47,11 @@ struct Session
 
 struct SearchWorker;
 
+// The condition tree a search tests: the conditions, around the spawn when
+// @spawnCenter (see spawnCenteredConditions()). An error text if it fails.
+QString searchConditionTree(const std::vector<Condition>& cv, int mc, bool spawnCenter,
+                            ConditionTree& tree);
+
 struct SearchMaster : QObject
 {
     Q_OBJECT
@@ -79,12 +85,14 @@ public:
     bool requestItem(SearchWorker *item);
 
 public slots:
-    void onWorkerResults(QVector<uint64_t> seeds);
+    void onWorkerResults(QVector<uint64_t> seeds, QVector<double> values);
     void onWorkerFinished();
 
 signals:
-    // a batch of matching seeds, in the order of one worker
-    void searchResults(QVector<uint64_t> seeds);
+    // A batch of matching seeds, in the order of one worker, with the values
+    // of the result columns: valuecols.size() for each seed, one seed after
+    // the other (NaN where a condition gives none for the seed).
+    void searchResults(QVector<uint64_t> seeds, QVector<double> values);
     void searchFinish(bool done);
 
 public:
@@ -112,6 +120,7 @@ public:
     int                         mc;
     uint32_t                    genflags;       // world type, see WorldInfo::genFlags()
     ConditionTree               condtree;
+    std::vector<ValueColumn>    valuecols;  // the result columns of the search
     int                         itemsize;   // number of seeds per search item
     int                         threadcnt;  // numbr of worker threads
     Gen48Config                 gen48;      // 48-bit generator settings
@@ -125,10 +134,40 @@ public:
     uint64_t                    seed;       // current seed (next to be processed)
     uint64_t                    smin;
     uint64_t                    smax;
+
+    // The run over the search space. Every search type but the 48-bit block
+    // scan without a list goes through its space as a sequence of positions
+    // [pmin, pmax) of pcnt entries (0: 2^64, pmax then wraps to pmin). The run
+    // starts at porigin, goes to the end, then from pmin back to porigin;
+    // ppos is the next position to hand out and prog counts the positions
+    // handed out since the origin. Items never reach over the end of the
+    // space, so the workers see runs of consecutive seeds as before.
+    bool                        randomStart;    // (in) pick a random origin
+    bool                        hasOrigin;      // (in/out) see SearchConfig
+    uint64_t                    origin;         // (in/out) the seed of porigin
+    uint64_t                    startSeed;      // (out) the first seed of this start
+    bool                        linear;
+    uint64_t                    pmin, pmax, pcnt, ppos, porigin;
+    // the seed at a position (and the list index the workers start from)
+    uint64_t seedAtPos(uint64_t p, uint64_t *idx) const;
+    enum { POS_IN, POS_BEFORE, POS_AFTER };
+    // the position of a seed in the space: POS_IN, or where the seed lies
+    // outside of it (before its start or after its end)
+    int posOfSeed(uint64_t s, uint64_t *p) const;
+    // The seed to resume from once the run is complete: the last seed of the
+    // run, so that a resumed session tests it again and is done (the origin
+    // itself would start the run over).
+    uint64_t lastSeedOfRun() const;
     bool                        isdone;
     bool                        stopping;
     bool                        finishQueued;
     bool                        stoponres;
+    // With stoponres: the seeds already in the result list. A run resumes at
+    // the start of the item that held its last result, so it meets that
+    // result again; it must not stop there but go on to a new one (else a
+    // resumed search stops at once, again and again). Set before
+    // startSearch(), only read by the workers.
+    QSet<uint64_t>              knownResults;
 
     // 48-bit family block search without a seed list: the workers scan
     // ranges of lower 48-bit seeds in parallel and hand their candidates
@@ -145,6 +184,10 @@ public:
     // passed the 48-bit pass?
     bool                        fast48pure;
 
+    // The block scan goes through the lower 48 bits rotated by blow0 (the low
+    // of the origin): bcand, bscan and bfirst hold rotated lows, the low of a
+    // seed is (rotated + blow0) & MASK48.
+    uint64_t                    blow0;
     std::map<uint64_t, uint32_t> bcand;     // candidate low -> next high
     uint64_t                    bscan;      // next low to scan
     uint64_t                    bfirst;     // low that starts at bhigh0
@@ -167,8 +210,9 @@ public:
     ~SearchWorker();
 
     bool getNextItem();
-    // Collects a matching seed; the results go to the master in batches
-    // (immediately when the search stops on the first result).
+    // Collects a matching seed (and works out its values); the results go to
+    // the master in batches (immediately when the search stops on the first
+    // result).
     void report(uint64_t seed);
     // Hands the collected results to the master, at the end of each item
     // (before the next item moves the progress on). False if the search
@@ -178,7 +222,7 @@ public:
     virtual void run() override;
 
 signals:
-    void results(QVector<uint64_t> seeds);
+    void results(QVector<uint64_t> seeds, QVector<double> values);
 
 public:
     SearchMaster      * master;
@@ -208,6 +252,7 @@ public:
 private:
     SearchThreadEnv     env;
     QVector<uint64_t>   resbuf;     // results not reported yet
+    QVector<double>     valbuf;     // ... and their values
     void runIncGpu(GpuClimateFilter *gpu);
     void runDatapack();
     int testSeed(uint64_t s);

@@ -632,7 +632,7 @@ struct /*__attribute__((packed))*/ Condition
     char        text[28];
     uint8_t     pad1[12]; // legacy
     uint64_t    hash;
-    int8_t      deps[16]; // currently unused
+    int8_t      deps[16]; // [0]: the value column (valueChoice()), saved in sessions; rest unused
     uint64_t    biomeToFind, biomeToFindM; // inclusion biomes
     int32_t     biomeId; // legacy oceanToFind(8)
     uint32_t    biomeSize;
@@ -677,6 +677,12 @@ struct /*__attribute__((packed))*/ Condition
     bool readHex(const QString& hex);
 
     QString summary(bool aligntab) const;
+
+    // The value this condition adds as a column to the search results (one
+    // of VALUE_*), stored in deps[0], which earlier versions left at zero:
+    // VALUE_AUTO there, and for any value this version does not know.
+    int valueChoice() const;
+    void setValueChoice(int choice);
 };
 
 static_assert(
@@ -686,6 +692,34 @@ static_assert(
 
 
 #define MAX_INSTANCES 4096 // should be at least 128
+
+// The values of conditions for the result columns of the Seed Finder.
+enum
+{
+    VALUE_AUTO,         // the default of the condition type (see conditionValueKind())
+    VALUE_NONE,         // no column
+    VALUE_COUNT,        // the number of instances in the area (up to MAX_INSTANCES)
+    VALUE_DISTANCE,     // the distance of the nearest instance from the condition's center
+    VALUE_COVERAGE,     // the share of the area in the included biomes, in percent
+    VALUE_MAX,
+};
+
+// the values a condition can give, as a mask of (1 << VALUE_*)
+int conditionValueKinds(const Condition& c);
+// the value a condition gives: its choice, or for VALUE_AUTO the count of
+// conditions that ask for two or more instances; VALUE_NONE if it gives none
+int conditionValueKind(const Condition& c);
+
+struct ValueColumn
+{
+    int id;     // condition id
+    int kind;   // VALUE_COUNT, VALUE_DISTANCE or VALUE_COVERAGE
+};
+// the columns of a list of conditions, in their order (enabled ones only)
+std::vector<ValueColumn> conditionValueColumns(const std::vector<Condition>& cv);
+// the short title of a column ("[03] count")
+QString valueColumnTitle(const ValueColumn& col);
+QString valueKindName(int kind);
 
 enum
 {
@@ -788,6 +822,10 @@ struct SearchThreadEnv
         std::vector<std::vector<AreaBound>> biomes;
     };
     std::vector<AreaCheck> areachecks;
+    // The value pass (testTreeValues()): with a path, each condition records
+    // the position it was last tested at and each OR the branch that was met.
+    Pos *traceAt = nullptr;
+    int *traceOr = nullptr;
     void initRootOrder();
     void initAreaChecks();
     // false if a required biome of condition id cannot occur in the 1:4 area
@@ -845,6 +883,28 @@ int testTreeAt64Only(
     SearchThreadEnv           * env,
     Pos                       * path
 );
+
+/* The conditions of a search around the world spawn: a spawn condition with
+ * an unbounded area becomes the only condition at the origin, and the
+ * conditions that were at the origin refer to it. This is the search a user
+ * builds by hand for it, so every pass (and the choice of the GPU prefilter)
+ * follows from the existing code. Returns false with @err when there is no
+ * free condition id or the version has no spawn. @spawnId (optional) gets the
+ * id of the added condition.
+ */
+bool spawnCenteredConditions(const std::vector<Condition>& cv, int mc,
+                             std::vector<Condition> *out, QString *err, int *spawnId = nullptr);
+
+/* The values of the result columns @cols for the seed of @env, which meets
+ * the conditions (the full 64-bit pass is run again, with a path). A condition
+ * counts from the position it was tested at when the tree was met: under
+ * another condition, that of the instance that met the tree. Conditions off
+ * that path (the other branches of an OR, the conditions under a NOT) get NaN.
+ * Returns false (all NaN) if the seed does not meet the conditions or the
+ * search stops.
+ */
+bool testTreeValues(Pos at, SearchThreadEnv *env, const std::vector<ValueColumn>& cols,
+                    double *out);
 
 /* Does the fast 48-bit pass of the tree depend on the lower 48 bits of the
  * seed alone? (Lua scripts get the whole seed.)

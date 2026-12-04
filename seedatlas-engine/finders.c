@@ -956,20 +956,23 @@ uint64_t calcFitness(const Generator *g, int x, int z)
         {-10000,10000},{-10000,10000},{-1100,10000},{-10000,10000},{0,0},
         {-10000,-1600},{1600,10000} // [6]: weirdness for the second noise point
     };
+    // 26.4 measures the ranges half-open (Climate.Parameter.distance(): a
+    // value at the upper bound is 1 outside), as for the biomes
+    const int64_t up = g->mc >= MC_26_4 ? 1 : 0;
     uint64_t ds = 0, ds1 = 0, ds2 = 0;
     uint64_t a, b, q, i;
     for (i = 0; i < 5; i++)
     {
-        a = +np[i] - (uint64_t)spawn_np[i][1];
+        a = +np[i] - (uint64_t)(spawn_np[i][1] - up);
         b = -np[i] + (uint64_t)spawn_np[i][0];
         q = (int64_t)a > 0 ? a : (int64_t)b > 0 ? b : 0;
         ds += q * q;
     }
-    a = +np[5] - (uint64_t)spawn_np[5][1];
+    a = +np[5] - (uint64_t)(spawn_np[5][1] - up);
     b = -np[5] + (uint64_t)spawn_np[5][0];
     q = (int64_t)a > 0 ? a : (int64_t)b > 0 ? b : 0;
     ds1 = ds + q*q;
-    a = +np[5] - (uint64_t)spawn_np[6][1];
+    a = +np[5] - (uint64_t)(spawn_np[6][1] - up);
     b = -np[5] + (uint64_t)spawn_np[6][0];
     q = (int64_t)a > 0 ? a : (int64_t)b > 0 ? b : 0;
     ds2 = ds + q*q;
@@ -2445,6 +2448,7 @@ STRUCT(PieceEnv)
     int typlast;
     int nmax;
     int ntyp[PIECE_COUNT];
+    uint8_t *chest;     // fortress: per piece, whether a corridor turn gets a chest
 };
 
 typedef int (piecefunc_t)(PieceEnv *env, Piece *current, int depth);
@@ -2937,7 +2941,8 @@ int genTower(PieceEnv *env, Piece *current, int depth)
             if (!next(env->rng, 1))
                 continue;
             int brot = (rot + binfo[i][0]) & 3;
-            Piece *bridge = addEndCityPiece(env, base, brot,
+            // the bridges start at the chosen floor, not at the top piece
+            Piece *bridge = addEndCityPiece(env, floor, brot,
                 binfo[i][1], binfo[i][2], binfo[i][3], BRIDGE_END);
             genPiecesRecusively(genBridge, env, bridge, depth+1);
         }
@@ -2977,7 +2982,8 @@ int genBridge(PieceEnv *env, Piece *current, int depth)
     {
         int x = -8 + nextInt(env->rng, 8);
         int z = -70 + nextInt(env->rng, 10);
-        base = addEndCityPiece(env, base, rot, x, y, z, END_SHIP);
+        // the bridge end below still attaches to the last bridge piece
+        addEndCityPiece(env, base, rot, x, y, z, END_SHIP);
         *env->ship = 1;
     }
     else
@@ -3061,7 +3067,8 @@ int getEndCityPieces(Piece *list, uint64_t seed, int chunkX, int chunkZ)
     env.rng = &rng;
     env.ship = &ship;
     Piece *base = NULL;
-    int x = chunkX * 16 + 8, z = chunkZ * 16 + 8;
+    // the start is the chunk's middle block (ChunkPos.getMiddleBlockX())
+    int x = chunkX * 16 + 7, z = chunkZ * 16 + 7;
     base = addEndCityPiece(&env, base, rot, x, 0, z, BASE_FLOOR);
     base = addEndCityPiece(&env, base, rot, -1, 0, -1, SECOND_FLOOR_1);
     base = addEndCityPiece(&env, base, rot, -1, 4, -1, THIRD_FLOOR_1);
@@ -3143,8 +3150,12 @@ Piece *addFortressPiece(PieceEnv *env, int typ, int x, int y, int z, int depth, 
             return NULL; // collision
         }
     }
-    // accept the piece and append it to the processing front
-    skipNextN(env->rng, fortress_info[typ].skip);
+    // accept the piece and append it to the processing front; the corridor
+    // turns draw whether they get a chest (CastleSmallCorridor*TurnPiece)
+    if (env->chest && (typ == CORRIDOR_TURN_RIGHT || typ == CORRIDOR_TURN_LEFT))
+        env->chest[*env->n] = nextInt(env->rng, 3) == 0;
+    else
+        skipNextN(env->rng, fortress_info[typ].skip);
     //int queue = 0;
     if (pending)
     {
@@ -3273,6 +3284,12 @@ void extendFortressPiece(PieceEnv *env, Piece *p)
 
 int getFortressPieces(Piece *list, int n, int mc, uint64_t seed, int chunkX, int chunkZ)
 {
+    return getFortressPiecesWithChests(list, NULL, n, mc, seed, chunkX, chunkZ);
+}
+
+int getFortressPiecesWithChests(Piece *list, uint8_t *chest, int n, int mc, uint64_t seed,
+    int chunkX, int chunkZ)
+{
     uint64_t rng = seed;
     if (mc <= MC_1_15)
     {
@@ -3295,6 +3312,9 @@ int getFortressPieces(Piece *list, int n, int mc, uint64_t seed, int chunkX, int
     env.ntyp[0] = 1;
     env.typlast = 0;
     env.nmax = n;
+    env.chest = chest;
+    if (chest)
+        memset(chest, 0, (size_t) n);
     Piece *p = list;
     Pos3 pos = {chunkX * 16 + 2, 64, chunkZ * 16 + 2};
     p->name = fortress_info[0].name;
@@ -6251,6 +6271,17 @@ static const int g_biome_para_range_26_3_diff[][13] = {
 {dappled_forest          , -4500,-1500,  IMIN,-3500, -1900, IMAX,  IMIN, IMAX,  IMIN, IMAX,  -500, IMAX},
 {-1,0,0,0,0,0,0,0,0,0,0,0,0}};
 
+/* 26.4 (half-open parameter ranges, the game's own climate tree): where these
+ * cave biomes win, measured with the engine's lookup (five searches that push
+ * each parameter outward from random winning climates). The edges the five
+ * agree on are exact (weirdness 0 and -3501); the others are widened by three
+ * to four times their spread, or open where the searches reached +-14000.
+ * Dripstone Caves keep their row (humidity up to 6999, depth up to 9499 now). */
+static const int g_biome_para_range_26_4_diff[][13] = {
+{sulfur_caves            ,  IMIN, IMAX,  IMIN, IMAX, -9500, IMAX, -3000, IMAX,  IMIN, IMAX,  IMIN,-3501},
+{ice_caves               ,  IMIN,-1000,  IMIN, IMAX,  IMIN, 5000,  IMIN, IMAX,  IMIN, IMAX,     0, IMAX},
+{-1,0,0,0,0,0,0,0,0,0,0,0,0}};
+
 
 /**
  * Gets the min/max parameter values within which a biome change can occur.
@@ -6289,6 +6320,14 @@ const int *getBiomeParaLimits(int mc, int id)
     if (mc <= MC_1_17)
         return NULL;
     int i;
+    if (mc >= MC_26_4)
+    {
+        for (i = 0; g_biome_para_range_26_4_diff[i][0] != -1; i++)
+        {
+            if (g_biome_para_range_26_4_diff[i][0] == id)
+                return &g_biome_para_range_26_4_diff[i][1];
+        }
+    }
     if (mc >= MC_26_3)
     {
         for (i = 0; g_biome_para_range_26_3_diff[i][0] != -1; i++)

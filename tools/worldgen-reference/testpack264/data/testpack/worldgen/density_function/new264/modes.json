@@ -1,0 +1,117 @@
+{
+  "left": {
+    "input": {
+      "noise": "testpack:plain",
+      "type": "minecraft:noise",
+      "xz_scale": 0.31,
+      "y_scale": 0.27
+    },
+    "type": "minecraft:upscale",
+    "x": {
+      "cell_size": 16,
+      "mode": "nearest_neighbor"
+    },
+    "y": {
+      "cell_size": 8,
+      "mode": "nearest_neighbor"
+    },
+    "z": {
+      "cell_size": 4,
+      "mode": "nearest_neighbor"
+    }
+  },
+  "right": {
+    "left": {
+      "input": {
+        "noise": "testpack:plain",
+        "type": "minecraft:noise",
+        "xz_scale": 0.31,
+        "y_scale": 0.27
+      },
+      "type": "minecraft:upscale",
+      "x": {
+        "cell_size": 8,
+        "mode": "interpolate_linear"
+      },
+      "y": {
+        "cell_size": 8,
+        "mode": "interpolate_linear"
+      },
+      "z": {
+        "cell_size": 16,
+        "mode": "interpolate_linear"
+      }
+    },
+    "right": {
+      "left": {
+        "input": {
+          "noise": "testpack:plain",
+          "type": "minecraft:noise",
+          "xz_scale": 0.31,
+          "y_scale": 0.27
+        },
+        "type": "minecraft:upscale",
+        "x": {
+          "cell_size": 6,
+          "mode": "interpolate_cosine"
+        },
+        "y": {
+          "cell_size": 4,
+          "mode": "interpolate_cosine"
+        },
+        "z": {
+          "cell_size": 12,
+          "mode": "interpolate_cosine"
+        }
+      },
+      "right": {
+        "left": {
+          "input": {
+            "noise": "testpack:plain",
+            "type": "minecraft:noise",
+            "xz_scale": 0.31,
+            "y_scale": 0.27
+          },
+          "type": "minecraft:upscale",
+          "x": {
+            "cell_size": 12,
+            "mode": "interpolate_cubic"
+          },
+          "y": {
+            "cell_size": 16,
+            "mode": "interpolate_cubic"
+          },
+          "z": {
+            "cell_size": 8,
+            "mode": "interpolate_cubic"
+          }
+        },
+        "right": {
+          "input": {
+            "noise": "testpack:plain",
+            "type": "minecraft:noise",
+            "xz_scale": 0.31,
+            "y_scale": 0.27
+          },
+          "type": "minecraft:upscale",
+          "x": {
+            "cell_size": 4,
+            "mode": "b_spline_cubic"
+          },
+          "y": {
+            "cell_size": 2,
+            "mode": "b_spline_cubic"
+          },
+          "z": {
+            "cell_size": 8,
+            "mode": "b_spline_cubic"
+          }
+        },
+        "type": "minecraft:add"
+      },
+      "type": "minecraft:add"
+    },
+    "type": "minecraft:add"
+  },
+  "type": "minecraft:add"
+}

@@ -18,6 +18,9 @@
 /* Oldest selectable version. Terrain heights, the Nether floor and ore veins
    follow the 1.18+ noise generation and are unsupported before SAX_TERRAIN_MC. */
 #define SAX_MIN_MC MC_1_1
+/* The newest version of this ABI. Not the engine's MC_NEWEST: a newer
+ * engine version (26.4 is a release candidate) only comes to the ABI by decision. */
+#define SAX_MAX_MC MC_26_3
 #define SAX_TERRAIN_MC MC_1_18
 
 struct sax_context {
@@ -195,7 +198,7 @@ SAX_API int32_t sax_engine_version(char *out, int32_t capacity)
 SAX_API int32_t sax_mc_version_supported(const char *mc_version)
 {
     int mc = mc_version ? str2mc(mc_version) : MC_UNDEF;
-    return mc >= SAX_MIN_MC && mc <= MC_NEWEST;
+    return mc >= SAX_MIN_MC && mc <= SAX_MAX_MC;
 }
 
 SAX_API sax_context *sax_create(int64_t seed, uint32_t world_flags)
@@ -208,7 +211,7 @@ SAX_API sax_context *sax_create_versioned(int64_t seed, uint32_t world_flags,
 {
     sax_context *context;
     unsigned char colors[256][3];
-    int mc = MC_NEWEST;
+    int mc = SAX_MAX_MC;
     int i;
     if (world_flags & ~SAX_WORLD_LARGE_BIOMES)
         return NULL;
@@ -1090,7 +1093,7 @@ SAX_API int32_t sax_biome_name(int32_t biome_id, char *out, int32_t capacity)
 {
     if (biome_id < 0 || biome_id >= 256)
         return 0;
-    return copy_string(biome2str(MC_NEWEST, biome_id), out, capacity);
+    return copy_string(biome2str(SAX_MAX_MC, biome_id), out, capacity);
 }
 
 SAX_API int32_t sax_context_biome_name(const sax_context *context, int32_t biome_id,
@@ -1116,7 +1119,7 @@ SAX_API uint32_t sax_biome_color(int32_t biome_id)
 {
     unsigned char colors[256][3];
     initBiomeColors(colors);
-    return color_from_table(colors, MC_NEWEST, biome_id);
+    return color_from_table(colors, SAX_MAX_MC, biome_id);
 }
 
 static Xoroshiro ore_random_at(Xoroshiro base, int x, int y, int z)
@@ -1407,7 +1410,7 @@ SAX_API int32_t sax_scan_structures(const sax_context *context,
     if (!getStructureConfig(engine_type, context->mc, &config)) {
         /* Known to the newest version but not generated in the selected one,
            e.g. Trial Chambers before 1.21: nothing to show. */
-        if (getStructureConfig(engine_type, MC_NEWEST, &config))
+        if (getStructureConfig(engine_type, SAX_MAX_MC, &config))
             return 0;
         return SAX_ERR_UNSUPPORTED;
     }

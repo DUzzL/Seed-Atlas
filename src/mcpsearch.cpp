@@ -50,7 +50,11 @@ public:
     QString state = "starting";     // running, finished, stopped, failed
     QString reason;                 // why it stopped
     std::vector<uint64_t> results;
+    std::vector<QVector<double>> values;    // of each result (see columns)
+    QStringList columns;                    // titles of the result columns
     std::unordered_set<uint64_t> seen;
+    bool hasOrigin = false;                 // the origin of the run
+    uint64_t origin = 0;
     uint64_t prog = 0, end = 0, current = 0, checked = 0;
     qreal speed = 0;
     QString status;
@@ -166,8 +170,14 @@ private:
                 *error = "The search cannot start with these conditions.";
             return false;
         }
+        {
+            QMutexLocker lock(&m);
+            for (const ValueColumn& col : master->valuecols)
+                columns.append(valueColumnTitle(col));
+        }
         QObject::connect(master, &SearchMaster::searchResults, this,
-            [this](QVector<uint64_t> seeds) { onResults(seeds); }, Qt::DirectConnection);
+            [this](QVector<uint64_t> seeds, QVector<double> vals) { onResults(seeds, vals); },
+            Qt::DirectConnection);
         QObject::connect(master, &SearchMaster::searchFinish, this,
             [this](bool done) { onFinish(done); }, Qt::DirectConnection);
         timer = new QTimer();
@@ -179,6 +189,12 @@ private:
             clock.start();
         }
         master->startSearch();
+        {
+            QMutexLocker lock(&m);
+            hasOrigin = master->hasOrigin;
+            origin = master->origin;
+            current = master->startSeed;
+        }
         timer->start();
         if (!capture.texts.isEmpty())
             qWarning("search %s: %s", qPrintable(id), qPrintable(capture.texts.join(" ")));
@@ -204,20 +220,28 @@ private:
         finishState(false);
     }
 
-    void onResults(const QVector<uint64_t>& seeds)
+    void onResults(const QVector<uint64_t>& seeds, const QVector<double>& vals)
     {
         bool full = false;
         {
             QMutexLocker lock(&m);
-            for (uint64_t s : seeds)
+            const qsizetype ncols = columns.size();
+            const bool withValues = ncols && vals.size() == ncols * seeds.size();
+            for (qsizetype i = 0; i < seeds.size(); i++)
             {
+                const uint64_t s = seeds[i];
                 if (int(results.size()) >= maxResults)
                 {
                     full = true;
                     break;
                 }
                 if (seen.insert(s).second)
+                {
                     results.push_back(s);
+                    if (ncols)
+                        values.push_back(withValues ? vals.mid(i * ncols, ncols)
+                            : QVector<double>(ncols, NAN));
+                }
             }
             if (int(results.size()) >= maxResults)
                 full = true;
@@ -384,7 +408,7 @@ Condition parseCondition(const QJsonObject& o, int mc, int defaultId)
     Condition c;
     if (type == "raw")
     {
-        checkKeys(o, { "type", "hex", "id", "relative_to" }, type);
+        checkKeys(o, { "type", "hex", "id", "relative_to", "value" }, type);
         QString hex = argString(o, "hex").trimmed();
         if (hex.startsWith("#Cond:"))
             hex = hex.mid(6).trimmed();
@@ -400,7 +424,7 @@ Condition parseCondition(const QJsonObject& o, int mc, int defaultId)
     else if (type == "structure")
     {
         checkKeys(o, { "type", "structure", "count", "radius", "x1", "z1", "x2", "z2", "id",
-            "relative_to" }, type);
+            "relative_to", "value" }, type);
         const QString name = argString(o, "structure");
         const int f = structFilter(name);
         if (f == F_SELECT)
@@ -411,14 +435,15 @@ Condition parseCondition(const QJsonObject& o, int mc, int defaultId)
     }
     else if (type == "stronghold")
     {
-        checkKeys(o, { "type", "count", "radius", "x1", "z1", "x2", "z2", "id", "relative_to" }, type);
+        checkKeys(o, { "type", "count", "radius", "x1", "z1", "x2", "z2", "id", "relative_to",
+            "value" }, type);
         c = emptyCondition(F_STRONGHOLD);
         c.count = int32_t(argInt(o, "count", 1, 0, 3));
         conditionArea(c, o, true, 1500);
     }
     else if (type == "spawn")
     {
-        checkKeys(o, { "type", "radius", "x1", "z1", "x2", "z2", "id", "relative_to" }, type);
+        checkKeys(o, { "type", "radius", "x1", "z1", "x2", "z2", "id", "relative_to", "value" }, type);
         c = emptyCondition(F_SPAWN);
         c.count = 1;
         conditionArea(c, o, true, 200);
@@ -426,7 +451,7 @@ Condition parseCondition(const QJsonObject& o, int mc, int defaultId)
     else if (type == "biome")
     {
         checkKeys(o, { "type", "biomes", "exclude", "match_any", "scale", "y", "radius", "x1",
-            "z1", "x2", "z2", "id", "relative_to" }, type);
+            "z1", "x2", "z2", "id", "relative_to", "value" }, type);
         QStringList include, exclude;
         for (const char *key : { "biomes", "exclude" })
         {
@@ -480,6 +505,17 @@ Condition parseCondition(const QJsonObject& o, int mc, int defaultId)
         throw McpToolError{QString("Unknown condition type \"%1\": use structure, biome, "
             "spawn, stronghold or raw.").arg(type)};
 
+    if (o.contains("value") && !o.value("value").isNull())
+    {   // the result column of the condition
+        const QString v = o.value("value").toString();
+        const QStringList names = { "auto", "none", "count", "distance", "coverage" };
+        const int choice = int(names.indexOf(v));
+        if (choice < 0)
+            throw McpToolError{"\"value\" is auto, none, count, distance or coverage."};
+        if (choice >= VALUE_COUNT && !(conditionValueKinds(c) & (1 << choice)))
+            throw McpToolError{QString("A %1 condition has no \"%2\" value.").arg(type, v)};
+        c.setValueChoice(choice);
+    }
     c.save = int32_t(argInt(o, "id", defaultId, 1, 99));
     c.relative = int32_t(argInt(o, "relative_to", c.relative, 0, 99));
     // whatever the source, the values must stay in range
@@ -569,7 +605,10 @@ void McpRegistry::addSearchTools()
             "{\"kind\":\"biome_in_area\",\"biomes\":[\"mypack:alpine\"],\"match\":\"any\","
             "\"area\":\"circle\",\"x\":0,\"z\":0,\"r\":500,\"scale\":4}; kinds biome_in_area, "
             "biome_at (x, z), biome_share (percent), structure_in_area (structures, count). "
-            "Without seeds, all 2^64 seeds are searched in order from start_seed.";
+            "Without seeds, all 2^64 seeds are searched in order from start_seed (or from a "
+            "random seed with random_start, wrapping around). Optional \"value\" on a condition "
+            "(auto, none, count, distance, coverage): a value of each matching seed that "
+            "search_results returns (auto: the count of conditions with count 2 or more).";
         QJsonObject p = worldSchemaProperties(false);
         QJsonObject conds = prop("array", "The conditions (see the description).");
         conds["items"] = QJsonObject{ { "type", "object" } };
@@ -584,6 +623,16 @@ void McpRegistry::addSearchTools()
         start["type"] = QJsonArray{ "string", "integer" };
         start["description"] = "The first seed of an ordered search (default 0).";
         p["start_seed"] = start;
+        p["random_start"] = prop("boolean", "Start at a random seed instead of seed 0 (default "
+            "false): the search goes on to the last seed and then from the first back to where "
+            "it began, so separate searches find different seeds first and none is left out. "
+            "Not with seeds or start_seed.");
+        QJsonObject center = prop("string", "Where the conditions without relative_to are "
+            "measured from: \"origin\" (0, 0, default) or \"spawn\" (the world spawn of each "
+            "seed, as if they were relative to a spawn condition; much slower). Not for "
+            "datapack worlds.");
+        center["enum"] = QJsonArray{ "origin", "spawn" };
+        p["center"] = center;
         p["max_results"] = prop("integer", QString("Stop after this many matching seeds "
             "(default 1000, at most %1).").arg(MAX_SEARCH_RESULTS));
         p["threads"] = prop("integer", "Threads for this search (default: half of the limit "
@@ -652,6 +701,18 @@ void McpRegistry::addSearchTools()
                     throw McpToolError{"start_seed is for searches without a seed list."};
                 s.sc.startseed = parseSeed(args.value("start_seed"), "start_seed");
             }
+            if (argBool(args, "random_start", false))
+            {
+                if (s.sc.searchtype == SEARCH_LIST || args.contains("start_seed"))
+                    throw McpToolError{"random_start is for searches without seeds and start_seed."};
+                s.sc.randomStart = true;
+            }
+            const QString centerArg = argString(args, "center", "origin");
+            if (centerArg != "origin" && centerArg != "spawn")
+                throw McpToolError{"center must be \"origin\" or \"spawn\"."};
+            s.sc.spawnCenter = centerArg == "spawn";
+            if (s.sc.spawnCenter && w.datapack())
+                throw McpToolError{"Datapack worlds have no spawn here: use center \"origin\"."};
             job->maxResults = int(argInt(args, "max_results", 1000, 1, MAX_SEARCH_RESULTS));
             const int minutes = int(argInt(args, "max_minutes", server->settings().searchMinutes,
                 1, server->settings().searchMinutes));
@@ -754,7 +815,8 @@ void McpRegistry::addSearchTools()
         t.name = "search_results";
         t.title = "Search results";
         t.description = "The matching seeds of a search so far (as decimal strings), in the "
-            "order they were found, a page at a time.";
+            "order they were found, a page at a time. With result columns (see the \"value\" of "
+            "the conditions), also \"columns\" and for each seed a row of \"values\".";
         QJsonObject p;
         p["search_id"] = prop("string", "The id from start_search.");
         p["offset"] = prop("integer", "Skip this many results (default 0).");
@@ -765,15 +827,25 @@ void McpRegistry::addSearchTools()
             std::shared_ptr<McpSearchJob> job = findJob(this, args);
             const int64_t offset = argInt(args, "offset", 0, 0, MAX_SEARCH_RESULTS);
             const int64_t limit = argInt(args, "limit", 1000, 1, MAX_RESULT_PAGE);
-            QJsonArray seeds;
+            QJsonArray seeds, values;
+            QStringList columns;
             int64_t total = 0;
             QString state;
             {
                 QMutexLocker lock(&job->m);
                 total = int64_t(job->results.size());
                 state = job->state;
+                columns = job->columns;
                 for (int64_t i = offset; i < total && i < offset + limit; i++)
+                {
                     seeds.append(seedText(job->results[size_t(i)]));
+                    if (columns.isEmpty() || size_t(i) >= job->values.size())
+                        continue;
+                    QJsonArray row;
+                    for (double v : job->values[size_t(i)])
+                        row.append(std::isnan(v) ? QJsonValue() : QJsonValue(v));
+                    values.append(row);
+                }
             }
             QJsonObject o;
             o["search_id"] = job->id;
@@ -781,6 +853,11 @@ void McpRegistry::addSearchTools()
             o["total"] = double(total);
             o["offset"] = double(offset);
             o["seeds"] = seeds;
+            if (!columns.isEmpty())
+            {   // one row of values for each seed (null: none for that seed)
+                o["columns"] = QJsonArray::fromStringList(columns);
+                o["values"] = values;
+            }
             o["more"] = offset + seeds.size() < total;
             return result(o);
         };
@@ -856,6 +933,9 @@ void McpRegistry::addSearchTools()
                 QMutexLocker lock(&job->m);
                 s.slist = job->results;
                 s.sc.startseed = job->current;
+                s.sc.randomStart = false;
+                s.sc.hasOrigin = job->hasOrigin;
+                s.sc.origin = job->origin;
             }
             // a session for the file: the seeds as results, not as a seed list
             s.sc.searchtype = s.sc.searchtype == SEARCH_LIST ? SEARCH_INC : s.sc.searchtype;

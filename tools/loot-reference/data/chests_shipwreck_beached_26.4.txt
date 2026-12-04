@@ -1,0 +1,61 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S shipwreck_beached -143 91 -2299 57 1467 -2284 65 1475
+P minecraft:shipwreck -2299 57 1467 -2284 65 1475 2 0
+C -2293 59 1470 minecraft:chest minecraft:chests/shipwreck_map 2690993949094573148
+C -2287 61 1469 minecraft:chest minecraft:chests/shipwreck_treasure -7500290690867279060
+S shipwreck_beached 114 -133 1824 51 -2125 1832 71 -2098
+P minecraft:shipwreck 1824 51 -2125 1832 71 -2098 2 0
+C 1826 55 -2122 minecraft:chest minecraft:chests/shipwreck_treasure 6752939804983728366
+C 1827 53 -2116 minecraft:chest minecraft:chests/shipwreck_map 269036182440067990
+C 1828 53 -2107 minecraft:chest minecraft:chests/shipwreck_supply 7325838610021107044
+W 1
+S shipwreck_beached 28 10 448 59 160 456 67 183
+P minecraft:shipwreck 448 59 160 456 67 183 2 0
+C 452 61 168 minecraft:chest minecraft:chests/shipwreck_supply -8217841301774245630
+S shipwreck_beached 132 41 2112 58 656 2120 66 679
+P minecraft:shipwreck 2112 58 656 2120 66 679 2 0
+C 2116 60 664 minecraft:chest minecraft:chests/shipwreck_supply -3785970356817277216
+S shipwreck_beached -281 -37 -4504 59 -581 -4477 67 -573
+P minecraft:shipwreck -4504 59 -581 -4477 67 -573 2 0
+C -4501 63 -575 minecraft:chest minecraft:chests/shipwreck_treasure -6457313449715113605
+C -4485 61 -577 minecraft:chest minecraft:chests/shipwreck_supply 2045653225631399106
+C -4495 61 -576 minecraft:chest minecraft:chests/shipwreck_map -229612193852096660
+W 42
+S shipwreck_beached 40 55 629 57 891 652 65 899
+P minecraft:shipwreck 629 57 891 652 65 899 2 0
+C 637 60 894 minecraft:chest minecraft:chests/shipwreck_supply 2647857612913638131
+E 637 -32 892 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 5499557389140379077
+S shipwreck_beached 283 3 4517 59 59 4544 67 67
+P minecraft:shipwreck 4517 59 59 4544 67 67 2 0
+C 4525 61 63 minecraft:chest minecraft:chests/shipwreck_supply -4716711420039128301
+C 4535 61 62 minecraft:chest minecraft:chests/shipwreck_map -3122914699982544247
+C 4541 63 61 minecraft:chest minecraft:chests/shipwreck_treasure 3058159046509823177
+S shipwreck_beached -127 6 -2040 58 107 -2013 66 115
+P minecraft:shipwreck -2040 58 107 -2013 66 115 2 0
+C -2037 60 110 minecraft:chest minecraft:chests/shipwreck_treasure -5816823460377104703
+C -2032 61 113 minecraft:chest minecraft:chests/shipwreck_map 1939366982422513622
+C -2021 61 112 minecraft:chest minecraft:chests/shipwreck_supply 5622541051504481436
+W 2024
+S shipwreck_beached -150 130 -2404 59 2091 -2381 67 2099
+P minecraft:shipwreck -2404 59 2091 -2381 67 2099 2 0
+C -2389 62 2096 minecraft:chest minecraft:chests/shipwreck_supply -8800122921161897913
+S shipwreck_beached 84 201 1333 59 3227 1348 67 3235
+P minecraft:shipwreck 1333 59 3227 1348 67 3235 2 0
+C 1339 61 3230 minecraft:chest minecraft:chests/shipwreck_map -4329062431088027307
+C 1345 63 3229 minecraft:chest minecraft:chests/shipwreck_treasure 1226454575163813867
+W -7777
+S shipwreck_beached -68 109 -1088 63 1744 -1080 71 1760
+P minecraft:shipwreck -1088 63 1744 -1080 71 1760 2 0
+C -1082 66 1752 minecraft:chest minecraft:chests/shipwreck_map -5349161795731195404
+C -1085 65 1757 minecraft:chest minecraft:chests/shipwreck_treasure -5267510061518669335
+C -1075 -11 1750 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber 3121032252918045628
+C -1075 -11 1755 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -3219721944037189871
+C -1075 -16 1750 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -9099267205136830554
+C -1073 -11 1757 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber 2812292101706356219
+S shipwreck_beached 178 -79 2848 58 -1261 2856 66 -1234
+P minecraft:shipwreck 2848 58 -1261 2856 66 -1234 2 0
+C 2850 62 -1258 minecraft:chest minecraft:chests/shipwreck_treasure -827451628943818867
+C 2851 60 -1252 minecraft:chest minecraft:chests/shipwreck_map 7961120243308236599
+C 2852 60 -1242 minecraft:chest minecraft:chests/shipwreck_supply 1739899118006403531

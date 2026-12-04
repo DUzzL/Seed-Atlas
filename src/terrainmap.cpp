@@ -189,6 +189,9 @@ struct Looks
         at(dappled_forest).foliage = 0xE68E30;
         at(dappled_forest).water = 0x375154;
         climate(lush_caves, 0.5f, 0.5f);
+        // Ice caves (26.4): temperature and downfall 0, its own water
+        climate(ice_caves, 0.0f, 0.0f);
+        at(ice_caves).water = 0x14559B;
         for (int id : { dark_forest, dark_forest_hills })
             at(id).darkGrass = true;
 

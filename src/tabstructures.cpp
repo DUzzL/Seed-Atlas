@@ -11,6 +11,9 @@
 #include "resultlist.h"
 #include "datapackworld.h"
 #include "dpmap.h"
+#include "lootview.h"
+
+#include <QMessageBox>
 
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -293,6 +296,21 @@ QVariant StructureResultModel::data(const QModelIndex& index, int role) const
         return t;
     }
     return {};
+}
+
+bool StructureResultModel::instance(const QModelIndex& index, uint64_t *seed, int *dim, Pos *pos,
+    int *sopt, int *stype) const
+{
+    if (level(index) != 2)
+        return false;
+    const int s = int((index.internalId() & ~INSTANCE_LEVEL) >> 16);
+    const int gi = int(index.internalId() & 0xffff);
+    const StructGroup& g = seeds[s].seed->groups[gi];
+    if (!position(index, seed, dim, pos))
+        return false;
+    *sopt = g.sopt;
+    *stype = g.stype;
+    return true;
 }
 
 bool StructureResultModel::position(const QModelIndex& index, uint64_t *seed, int *dim, Pos *pos) const
@@ -608,6 +626,23 @@ void StructureResultView::contextMenuEvent(QContextMenuEvent *event)
     QAction *copyAll = menu.addAction(TabStructures::tr("Copy all rows"), this, [this]() { copyRows(true); });
     copyAll->setEnabled(topLevelItemCount() > 0);
     menu.addSeparator();
+    {   // the containers of the structure under the cursor
+        const QModelIndex index = indexAt(viewport()->mapFromGlobal(event->globalPos()));
+        uint64_t seed;
+        int dim, sopt, stype;
+        Pos pos;
+        if (index.isValid() && model->instance(index, &seed, &dim, &pos, &sopt, &stype))
+        {
+            const int kind = lootKindOfMapOption(sopt, stype);
+            if (kind >= 0)
+            {
+                menu.addAction(TabStructures::tr("Show loot..."), this, [this, seed, kind, pos]() {
+                    emit lootRequested(seed, kind, pos);
+                });
+                menu.addSeparator();
+            }
+        }
+    }
     QAction *save = menu.addAction(QIcon::fromTheme("document-save"), TabStructures::tr("Export..."),
         this, &StructureResultView::exportRequested);
     save->setEnabled(topLevelItemCount() > 0);
@@ -830,12 +865,21 @@ void AnalysisStructures::runDatapack()
         emitStructs(r.r);
 }
 
+void AnalysisStructures::setWorkTotal(size_t perSeed)
+{
+    lastPerSeed = perSeed;
+    workTotal = workBase + perSeed * seedsLeft;
+}
+
 void AnalysisStructures::run()
 {
     BusyActivity busy; // not to be throttled while out of view
     workers.reset();
     workDone = 0;
     workTotal = 0;
+    workBase = 0;
+    seedsLeft = 1;
+    lastPerSeed = 0;
     resultCount = 0;
     workersUsed = 0;
 
@@ -933,13 +977,11 @@ void AnalysisStructures::run()
                 resultCount.fetch_add(
                     task.resultCount.load(std::memory_order_relaxed),
                     std::memory_order_relaxed);
-                if (fortress)
-                {
-                    workDone.fetch_add(task.workDone.load(std::memory_order_relaxed),
-                        std::memory_order_relaxed);
-                    workTotal.fetch_add(task.workTotal.load(std::memory_order_relaxed),
-                        std::memory_order_relaxed);
-                }
+                // (every kind: the details name the work units of all seeds)
+                workDone.fetch_add(task.workDone.load(std::memory_order_relaxed),
+                    std::memory_order_relaxed);
+                workTotal.fetch_add(task.workTotal.load(std::memory_order_relaxed),
+                    std::memory_order_relaxed);
                 idx.fetch_add(1);
             }
         };
@@ -983,6 +1025,11 @@ void AnalysisStructures::run()
     for (idx = 0; idx < (long)seeds.size(); idx++)
     {
         if (stop) break;
+        // the units of the seeds before this one, and this and the following
+        // ones (they cover the same area: as many units as this one)
+        workBase += lastPerSeed;
+        lastPerSeed = 0; // (a run that ends before its first unit adds none)
+        seedsLeft = seeds.size() - size_t(idx);
         wi.seed = seeds[idx];
         if (fortress)
             runFortresses(&g);
@@ -1109,7 +1156,7 @@ void AnalysisStructures::runStructs(Generator *g)
 
     const bool scanSpawn = mapshow[D_SPAWN] && (dim == DIM_UNDEF || dim == DIM_OVERWORLD);
     const bool scanStrongholds = mapshow[D_STRONGHOLD] && (dim == DIM_UNDEF || dim == DIM_OVERWORLD);
-    workTotal = tasks.size() + scanSpawn + scanStrongholds;
+    setWorkTotal(tasks.size() + scanSpawn + scanStrongholds);
     std::atomic_size_t nextTask(0);
     std::mutex mergeMutex;
     auto scanTasks = [&]() {
@@ -1293,7 +1340,7 @@ void AnalysisStructures::runQuads(Generator *g)
         }
     }
 
-    workTotal = tasks.size();
+    setWorkTotal(tasks.size());
     std::atomic_size_t nextTask(0);
     auto scanTasks = [&]() {
         Generator local;
@@ -1429,7 +1476,7 @@ void AnalysisStructures::runDensity(Generator *g)
     // The two final units represent grouping and constructing the result tree.
     // Keeping them in the progress total avoids showing 100% while the
     // analysis is still doing post-processing work.
-    workTotal = tasks.size() + 2;
+    setWorkTotal(tasks.size() + 2);
     const auto scan = [&]() {
         while (!shouldStop())
         {
@@ -1639,7 +1686,7 @@ void AnalysisStructures::runFortresses(Generator *g)
     // construction. Progress therefore cannot display 100% during either
     // post-processing phase.
     const uint64_t regionCount = uint64_t(width) * uint64_t(height);
-    workTotal = size_t(regionCount + 2);
+    setWorkTotal(size_t(regionCount + 2));
     std::atomic_size_t nextTask(0);
     const auto scan = [&]() {
         Generator local;
@@ -1858,6 +1905,8 @@ TabStructures::TabStructures(MainWindow *parent)
         this, &TabStructures::on_pushExport_clicked);
     connect(ui->treeStructs, &StructureResultView::positionClicked,
         this, &TabStructures::onPositionClicked);
+    connect(ui->treeStructs, &StructureResultView::lootRequested,
+        this, &TabStructures::onLootRequested);
     connect(ui->treeDensity, &QTreeWidget::itemClicked, this, &TabStructures::onTreeItemClicked);
     connect(ui->treeFortresses, &QTreeWidget::itemClicked,
         this, &TabStructures::onTreeItemClicked);
@@ -2097,6 +2146,20 @@ void TabStructures::onPositionClicked(uint64_t seed, int dim, Pos pos)
     parent->setSeed(wi, parent->datapackMode() ? DIM_UNDEF : dim);
     if (pos.x != INT_MIN)
         parent->getMapView()->setView(pos.x+0.5, pos.z+0.5);
+}
+
+void TabStructures::onLootRequested(uint64_t seed, int kind, Pos pos)
+{
+    // the version and world type of the analysis that listed the structure
+    WorldInfo wi = thread.wi;
+    wi.seed = seed;
+    QString reason;
+    if (!lootWorldSupported(wi, &reason))
+    {
+        QMessageBox::information(this, tr("Show loot"), reason);
+        return;
+    }
+    parent->showStructureLoot(wi, kind, pos.x, pos.z);
 }
 
 void TabStructures::on_pushStart_clicked()

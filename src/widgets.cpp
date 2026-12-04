@@ -124,6 +124,14 @@ void drawChromeGlyph(QPainter& p, const QString& kind, const QColor& color)
             }
         }
     }
+    else if (kind == "chest")
+    {   // The Loot tool: a chest seen from the front, lid, body and latch
+        p.drawRoundedRect(QRectF(2.8, 4.2, 14.4, 12.2), 1.6, 1.6);
+        p.drawLine(QPointF(2.8, 8.6), QPointF(17.2, 8.6));
+        p.setPen(Qt::NoPen);
+        p.setBrush(color);
+        p.drawRoundedRect(QRectF(8.6, 7.2, 2.8, 3.8), 0.6, 0.6);
+    }
     else if (kind == "menu")
     {
         for (qreal y : {5.0, 10.0, 15.0})
@@ -1498,6 +1506,9 @@ void StyledComboBox::paintEvent(QPaintEvent *e)
     painter.drawControl(QStyle::CE_ComboBoxLabel, opt);
 }
 
+// marks the items of addActionItem() (their id)
+static const int kActionRole = Qt::UserRole + 7;
+
 CheckableComboBox::CheckableComboBox(QWidget *parent)
     : StyledComboBox(parent)
 {
@@ -1523,8 +1534,13 @@ void CheckableComboBox::setCheckedData(const QVector<int>& values)
 {
     QSet<int> checked(values.begin(), values.end());
     for (int i = 0; i < count(); i++)
+    {
+        // separators and the items of addActionItem() have no check box
+        if (itemData(i, kActionRole).isValid() || !(model()->flags(model()->index(i, 0)) & Qt::ItemIsEnabled))
+            continue;
         setItemData(i, checked.contains(itemData(i).toInt()) ? Qt::Checked : Qt::Unchecked,
                     Qt::CheckStateRole);
+    }
     updateSummary();
 }
 
@@ -1543,6 +1559,14 @@ bool CheckableComboBox::eventFilter(QObject *object, QEvent *event)
     {
         QMouseEvent *mouse = static_cast<QMouseEvent *>(event);
         QModelIndex index = view()->indexAt(mouse->pos());
+        // separators and other items that cannot be picked
+        if (index.isValid() && !(index.flags() & Qt::ItemIsEnabled))
+            return true;
+        if (index.isValid() && itemData(index.row(), kActionRole).isValid())
+        {
+            emit actionTriggered(itemData(index.row(), kActionRole).toInt());
+            return true;
+        }
         if (index.isValid())
         {
             int row = index.row();
@@ -1574,15 +1598,42 @@ void CheckableComboBox::hidePopup()
     StyledComboBox::hidePopup();
 }
 
+void CheckableComboBox::setPlaceholder(const QString& text)
+{
+    placeholder = text;
+    updateSummary();
+}
+
+void CheckableComboBox::setSummary(std::function<QString(const QStringList&, int)> fn)
+{
+    summary = std::move(fn);
+    updateSummary();
+}
+
+void CheckableComboBox::addActionItem(const QString& text, int id)
+{
+    addItem(text);
+    setItemData(count() - 1, id, kActionRole);
+}
+
 void CheckableComboBox::updateSummary()
 {
     QStringList names;
+    int all = 0;
     for (int i = 0; i < count(); i++)
     {
+        if (itemData(i, kActionRole).isValid() || !(model()->flags(model()->index(i, 0)) & Qt::ItemIsEnabled))
+            continue;
+        all++;
         if (itemData(i, Qt::CheckStateRole).toInt() == Qt::Checked)
             names.append(itemText(i));
     }
-    QString summary = names.isEmpty() ? tr("Select biomes...") : names.join(", ");
-    lineEdit()->setText(summary + QString::fromUtf8("  ▾"));
+    QString text;
+    if (summary)
+        text = summary(names, all);
+    if (text.isEmpty())
+        text = names.isEmpty() ? (placeholder.isEmpty() ? tr("Select biomes...") : placeholder)
+                               : names.join(", ");
+    lineEdit()->setText(text + QString::fromUtf8("  ▾"));
     lineEdit()->setToolTip(names.join("\n"));
 }

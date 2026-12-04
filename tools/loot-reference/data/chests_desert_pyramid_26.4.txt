@@ -1,0 +1,167 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S desert_pyramid -320 -304 -5120 71 -4864 -5100 85 -4844
+P minecraft:tedp -5120 71 -4864 -5100 85 -4844 3 0
+C -5110 60 -4852 minecraft:chest minecraft:chests/desert_pyramid 1758291645538632780
+C -5108 60 -4854 minecraft:chest minecraft:chests/desert_pyramid 7344176366738532081
+C -5109 68 -4850 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1404076368535484
+C -5107 69 -4851 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1403526612725691
+C -5110 60 -4856 minecraft:chest minecraft:chests/desert_pyramid 8472825051428230735
+C -5107 69 -4850 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1403526612721595
+C -5112 60 -4854 minecraft:chest minecraft:chests/desert_pyramid -8746168352186210248
+C -5109 68 -4849 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1404076368531388
+C -5107 69 -4849 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1403526612717499
+C -5109 68 -4847 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1404076368523196
+C -5106 71 -4847 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1403251734802361
+C -5106 69 -4846 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1403251734798267
+S desert_pyramid -224 -313 -3584 61 -5008 -3564 75 -4988
+P minecraft:tedp -3584 61 -5008 -3564 75 -4988 0 0
+C -3574 50 -4996 minecraft:chest minecraft:chests/desert_pyramid -8166791781417378765
+C -3572 50 -4998 minecraft:chest minecraft:chests/desert_pyramid 5644229027526752229
+C -3570 59 -4993 minecraft:brushable_block minecraft:archaeology/desert_pyramid -981039270334405
+C -3569 58 -4994 minecraft:brushable_block minecraft:archaeology/desert_pyramid -980764392431558
+C -3571 58 -4995 minecraft:brushable_block minecraft:archaeology/desert_pyramid -981314148249542
+C -3574 50 -5000 minecraft:chest minecraft:chests/desert_pyramid 1372354462088428251
+C -3576 50 -4998 minecraft:chest minecraft:chests/desert_pyramid -4632422587496586595
+C -3569 61 -4993 minecraft:brushable_block minecraft:archaeology/desert_pyramid -980764392427459
+C -3566 59 -4995 minecraft:brushable_block minecraft:archaeology/desert_pyramid -979939758714821
+C -3566 60 -4994 minecraft:brushable_block minecraft:archaeology/desert_pyramid -979939758710724
+C -3567 60 -4997 minecraft:brushable_block minecraft:archaeology/desert_pyramid -980214636629956
+C -3567 59 -4997 minecraft:brushable_block minecraft:archaeology/desert_pyramid -980214636629957
+C -3555 -16 -4990 minecraft:chest minecraft:chests/simple_dungeon 3551454074854014515
+W 1
+S desert_pyramid 17 597 272 70 9552 292 84 9572
+P minecraft:tedp 272 70 9552 292 84 9572 0 0
+C 287 69 9566 minecraft:brushable_block minecraft:archaeology/desert_pyramid 78889998475333
+C 287 67 9566 minecraft:brushable_block minecraft:archaeology/desert_pyramid 78889998475331
+C 284 59 9562 minecraft:chest minecraft:chests/desert_pyramid -713013504735045775
+C 282 59 9564 minecraft:chest minecraft:chests/desert_pyramid -1361359780052154250
+C 286 68 9564 minecraft:brushable_block minecraft:archaeology/desert_pyramid 78615120560196
+C 282 59 9560 minecraft:chest minecraft:chests/desert_pyramid 5126863376653414034
+C 280 59 9562 minecraft:chest minecraft:chests/desert_pyramid -2023455758946103386
+C 289 67 9564 minecraft:brushable_block minecraft:archaeology/desert_pyramid 79439754281027
+C 288 70 9563 minecraft:brushable_block minecraft:archaeology/desert_pyramid 79164876369990
+C 289 69 9563 minecraft:brushable_block minecraft:archaeology/desert_pyramid 79439754276933
+S desert_pyramid -687 -211 -10992 56 -3376 -10972 70 -3356
+P minecraft:tedp -10992 56 -3376 -10972 70 -3356 1 0
+C -10987 53 -3361 minecraft:brushable_block minecraft:archaeology/desert_pyramid -3019808699453387
+C -10985 56 -3362 minecraft:brushable_block minecraft:archaeology/desert_pyramid -3019258943643592
+C -10982 45 -3364 minecraft:chest minecraft:chests/desert_pyramid -6599769417942135283
+C -10980 45 -3366 minecraft:chest minecraft:chests/desert_pyramid 5324880195839316052
+C -10984 45 -3366 minecraft:chest minecraft:chests/desert_pyramid 8832488710250670309
+C -10982 45 -3368 minecraft:chest minecraft:chests/desert_pyramid -223492072768317755
+C -10985 53 -3362 minecraft:brushable_block minecraft:archaeology/desert_pyramid -3019258943643595
+C -10985 53 -3357 minecraft:brushable_block minecraft:archaeology/desert_pyramid -3019258943623115
+C -10983 54 -3358 minecraft:brushable_block minecraft:archaeology/desert_pyramid -3018709187813322
+C -10985 53 -3360 minecraft:brushable_block minecraft:archaeology/desert_pyramid -3019258943635403
+C -10986 53 -3358 minecraft:brushable_block minecraft:archaeology/desert_pyramid -3019533821534155
+W 42
+S desert_pyramid -86 -110 -1376 72 -1760 -1356 86 -1740
+P minecraft:tedp -1376 72 -1760 -1356 86 -1740 3 0
+C -1361 70 -1746 minecraft:brushable_block minecraft:archaeology/desert_pyramid -373833960595386
+C -1366 61 -1752 minecraft:chest minecraft:chests/desert_pyramid 3112531429274875987
+C -1368 61 -1750 minecraft:chest minecraft:chests/desert_pyramid -6812834435225520834
+C -1361 69 -1745 minecraft:brushable_block minecraft:archaeology/desert_pyramid -373833960591291
+C -1364 61 -1750 minecraft:chest minecraft:chests/desert_pyramid 8477829888518993631
+C -1366 61 -1748 minecraft:chest minecraft:chests/desert_pyramid -7998302341382694282
+C -1364 71 -1743 minecraft:brushable_block minecraft:archaeology/desert_pyramid -374658594303929
+C -1362 72 -1743 minecraft:brushable_block minecraft:archaeology/desert_pyramid -374108838490040
+C -1365 71 -1744 minecraft:brushable_block minecraft:archaeology/desert_pyramid -374933472214969
+C -1364 69 -1743 minecraft:brushable_block minecraft:archaeology/desert_pyramid -374658594303931
+S desert_pyramid 196 148 3136 62 2368 3156 76 2388
+P minecraft:tedp 3136 62 2368 3156 76 2388 1 0
+C 3146 51 2380 minecraft:chest minecraft:chests/desert_pyramid 7701350419485735556
+C 3148 51 2378 minecraft:chest minecraft:chests/desert_pyramid -8498378198642145918
+C 3142 62 2382 minecraft:brushable_block minecraft:archaeology/desert_pyramid 863666393374782
+C 3142 60 2383 minecraft:brushable_block minecraft:archaeology/desert_pyramid 863666393378876
+C 3142 60 2382 minecraft:brushable_block minecraft:archaeology/desert_pyramid 863666393374780
+C 3146 51 2376 minecraft:chest minecraft:chests/desert_pyramid -4881008985651592914
+C 3144 51 2378 minecraft:chest minecraft:chests/desert_pyramid 6324232209420191354
+C 3145 59 2383 minecraft:brushable_block minecraft:archaeology/desert_pyramid 864491027099707
+E 3141 4 2373 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 4132271150283386094
+C 3141 60 2386 minecraft:brushable_block minecraft:archaeology/desert_pyramid 863391515484220
+C 3141 60 2385 minecraft:brushable_block minecraft:archaeology/desert_pyramid 863391515480124
+C 3146 60 2384 minecraft:brushable_block minecraft:archaeology/desert_pyramid 864765905010748
+C 3145 61 2385 minecraft:brushable_block minecraft:archaeology/desert_pyramid 864491027107901
+S desert_pyramid -306 -127 -4896 69 -2032 -4876 83 -2012
+P minecraft:tedp -4896 69 -2032 -4876 83 -2012 0 0
+C -4882 67 -2021 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1341679072071613
+C -4881 67 -2018 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1341404194152381
+C -4886 58 -2024 minecraft:chest minecraft:chests/desert_pyramid -5109476164847867927
+C -4888 58 -2022 minecraft:chest minecraft:chests/desert_pyramid 2598088906434255698
+C -4886 58 -2020 minecraft:chest minecraft:chests/desert_pyramid -3928990360794118516
+C -4884 58 -2022 minecraft:chest minecraft:chests/desert_pyramid 6282023257558694833
+C -4879 68 -2019 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1340854438342588
+C -4879 69 -2017 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1340854438334395
+C -4879 67 -2018 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1340854438338493
+C -4878 66 -2020 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1340579560439742
+C -4880 66 -2016 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1341129316237246
+W 2024
+S desert_pyramid -11 -20 -176 61 -320 -156 75 -300
+P minecraft:tedp -176 61 -320 -156 75 -300 2 0
+C -162 61 -311 minecraft:brushable_block minecraft:archaeology/desert_pyramid -44255344291779
+C -161 60 -313 minecraft:brushable_block minecraft:archaeology/desert_pyramid -43980466393028
+C -163 58 -313 minecraft:brushable_block minecraft:archaeology/desert_pyramid -44530222206918
+C -161 58 -315 minecraft:brushable_block minecraft:archaeology/desert_pyramid -43980466401222
+C -168 50 -310 minecraft:chest minecraft:chests/desert_pyramid 2968045668926021174
+C -166 50 -312 minecraft:chest minecraft:chests/desert_pyramid 5478361022174936929
+C -172 -1 -318 minecraft:chest minecraft:chests/simple_dungeon -7541059337087055187
+C -164 50 -310 minecraft:chest minecraft:chests/desert_pyramid 8935385571191685695
+C -166 50 -308 minecraft:chest minecraft:chests/desert_pyramid -8665062686636167693
+C -160 59 -314 minecraft:brushable_block minecraft:archaeology/desert_pyramid -43705588490181
+C -160 60 -311 minecraft:brushable_block minecraft:archaeology/desert_pyramid -43705588477892
+S desert_pyramid 106 -32 1696 61 -512 1716 75 -492
+P minecraft:tedp 1696 61 -512 1716 75 -492 0 0
+C 1711 61 -501 minecraft:brushable_block minecraft:archaeology/desert_pyramid 470590974636093
+C 1711 60 -499 minecraft:brushable_block minecraft:archaeology/desert_pyramid 470590974644284
+C 1706 50 -504 minecraft:chest minecraft:chests/desert_pyramid 7094443181969570822
+C 1704 50 -502 minecraft:chest minecraft:chests/desert_pyramid -549006333269602339
+C 1711 58 -499 minecraft:brushable_block minecraft:archaeology/desert_pyramid 470590974644282
+C 1706 50 -500 minecraft:chest minecraft:chests/desert_pyramid -3239949688456959896
+C 1708 50 -502 minecraft:chest minecraft:chests/desert_pyramid -5549509827002542120
+C 1713 59 -499 minecraft:brushable_block minecraft:archaeology/desert_pyramid 471140730458171
+C 1714 60 -498 minecraft:brushable_block minecraft:archaeology/desert_pyramid 471415608369212
+C 1712 58 -497 minecraft:brushable_block minecraft:archaeology/desert_pyramid 470865852559418
+C 1715 59 -499 minecraft:brushable_block minecraft:archaeology/desert_pyramid 471690486272059
+C 1714 58 -497 minecraft:brushable_block minecraft:archaeology/desert_pyramid 471415608373306
+S desert_pyramid -253 -52 -4048 66 -832 -4028 80 -812
+P minecraft:tedp -4048 66 -832 -4028 80 -812 3 0
+C -4038 55 -824 minecraft:chest minecraft:chests/desert_pyramid -5538961301151848028
+C -4040 55 -822 minecraft:chest minecraft:chests/desert_pyramid 215073542239247681
+C -4036 64 -818 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1109132357869504
+C -4038 55 -820 minecraft:chest minecraft:chests/desert_pyramid -2994194706418835441
+C -4036 55 -822 minecraft:chest minecraft:chests/desert_pyramid -5954094334229097986
+C -4033 64 -818 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1108307724148672
+C -4033 65 -818 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1108307724148671
+C -4034 66 -816 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1108582602047422
+C -4036 63 -816 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1109132357861313
+C -4035 63 -816 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1108857479954369
+C -4032 64 -816 minecraft:brushable_block minecraft:archaeology/desert_pyramid -1108032846233536
+W -7777
+S desert_pyramid 119 67 1904 70 1072 1924 84 1092
+P minecraft:tedp 1904 70 1072 1924 84 1092 1 0
+C 1910 68 1087 minecraft:brushable_block minecraft:archaeology/desert_pyramid 525016806715460
+C 1911 67 1087 minecraft:brushable_block minecraft:archaeology/desert_pyramid 525291684622403
+C 1914 59 1084 minecraft:chest minecraft:chests/desert_pyramid -9163520861294996629
+C 1916 59 1082 minecraft:chest minecraft:chests/desert_pyramid 7813772212087293787
+C 1912 59 1082 minecraft:chest minecraft:chests/desert_pyramid -843209836429294647
+C 1914 59 1080 minecraft:chest minecraft:chests/desert_pyramid -9040100709687151798
+C 1911 67 1085 minecraft:brushable_block minecraft:archaeology/desert_pyramid 525291684614211
+C 1910 68 1086 minecraft:brushable_block minecraft:archaeology/desert_pyramid 525016806711364
+C 1912 70 1089 minecraft:brushable_block minecraft:archaeology/desert_pyramid 525566562537542
+C 1910 67 1088 minecraft:brushable_block minecraft:archaeology/desert_pyramid 525016806719555
+C 1913 69 1088 minecraft:brushable_block minecraft:archaeology/desert_pyramid 525841440440389
+E 1906 -51 1101 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft -1660894778943034733
+S desert_pyramid -203 -9 -3248 64 -144 -3228 78 -124
+P minecraft:tedp -3248 64 -144 -3228 78 -124 1 0
+C -3238 53 -136 minecraft:chest minecraft:chests/desert_pyramid -5526564434501332974
+C -3240 53 -134 minecraft:chest minecraft:chests/desert_pyramid -2113958345431487633
+C -3241 61 -129 minecraft:brushable_block minecraft:archaeology/desert_pyramid -890604419026883
+C -3238 53 -132 minecraft:chest minecraft:chests/desert_pyramid 8187981860216489802
+C -3236 53 -134 minecraft:chest minecraft:chests/desert_pyramid 4745981281524870220
+C -3239 62 -127 minecraft:brushable_block minecraft:archaeology/desert_pyramid -890054663204802
+C -3241 61 -126 minecraft:brushable_block minecraft:archaeology/desert_pyramid -890604419014595
+C -3241 61 -125 minecraft:brushable_block minecraft:archaeology/desert_pyramid -890604419010499
+C -3240 64 -126 minecraft:brushable_block minecraft:archaeology/desert_pyramid -890329541107648
+C -3244 61 -128 minecraft:brushable_block minecraft:archaeology/desert_pyramid -891429052743619

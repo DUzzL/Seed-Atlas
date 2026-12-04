@@ -178,6 +178,7 @@ struct FileScan
     QStringList presets;                    // "ns:name: dimensions ..."
     QMap<QString, QStringList> customTypes; // non-vanilla "type" values -> file ids
     int unreadable = 0;
+    int appleDouble = 0;                    // macOS metadata files ("._name")
 };
 
 FileScan scanPack(const QString& path, const QStringList& overlays)
@@ -228,6 +229,15 @@ FileScan scanPack(const QString& path, const QStringList& overlays)
             out.registries[registry]++;
             if (!json)
                 continue;
+            if (parts.last().startsWith(QLatin1String("._")))
+            {   // macOS writes these next to each file when it zips a folder
+                // (AppleDouble); the game reads them like data files
+                if (reader.read(f).startsWith(QByteArrayLiteral("\x00\x05\x16\x07")))
+                {
+                    out.appleDouble++;
+                    continue;
+                }
+            }
             QString name = QStringList(parts.mid(rest)).join('/');
             name.chop(5);
             const QString id = ns + ':' + name;
@@ -542,6 +552,12 @@ QString dpCheckReport(const DpCheckInput& input, const std::atomic_bool *abort,
                 out << "  none";
             if (scan.unreadable > 0)
                 out << QString("  %1 files are not valid JSON").arg(scan.unreadable);
+            if (scan.appleDouble > 0)
+                out << QString("  %1 of the files are macOS metadata files (AppleDouble, \"._\" "
+                    "before the name), which macOS adds when it zips a folder. Minecraft reads "
+                    "them as data files: in a tags folder it leaves them out with an error in "
+                    "its log, in a registry folder it does not load the world. Zip the pack "
+                    "without them.").arg(scan.appleDouble);
             if (!scan.dimensions.isEmpty())
             {
                 out << "dimension files:";

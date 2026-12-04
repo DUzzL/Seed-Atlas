@@ -1,0 +1,7 @@
+# Worlds for the Ice Caves of 26.4 (format as worlds.txt): 16x16 chunks where
+# the engine (26.4, Default world type) has Ice Caves in almost all cells at
+# y 0 and 32, found with a scan of +-12000 blocks around the origin. Used with
+# --worlds worlds_icecaves.txt --mc 26.4 (the seeds are not in worlds.txt, so
+# the files do not replace others).
+26404 icecaves:730,-486,16,16
+2604 icecaves:450,-718,16,16

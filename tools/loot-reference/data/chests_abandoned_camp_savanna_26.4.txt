@@ -1,0 +1,80 @@
+# structure containers from the official 26.4 (26.4-rc-1) server jar (sha1 5beed0a6d37bae91cc6553a71298a7c3db0af5e8)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S abandoned_camp_savanna -90 -60 -1450 87 -961 -1433 94 -952
+P minecraft:jigsaw -1440 87 -960 -1433 94 -953 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_5 -1440 87 -960 none
+P minecraft:jigsaw -1434 88 -955 -1434 88 -955 -1 0
+Q feature:minecraft:acacia_checked -1434 88 -955 counterclockwise_90
+P minecraft:jigsaw -1450 87 -961 -1441 89 -952 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_7 -1450 87 -961 none
+C -1448 88 -958 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -1609023852126461872
+C -1437 88 -958 minecraft:chest minecraft:chests/abandoned_camp_common_chest 7666605058719035254
+S abandoned_camp_savanna 354 210 5654 62 3359 5671 69 3368
+P minecraft:jigsaw 5664 62 3360 5671 69 3367 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_4 5664 62 3360 none
+P minecraft:jigsaw 5654 62 3359 5663 64 3368 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_14 5654 62 3359 none
+C 5662 63 3360 minecraft:chest minecraft:chests/abandoned_camp_common_chest -5377372998486507217
+C 5666 63 3365 minecraft:chest minecraft:chests/abandoned_camp_common_chest 5298951306103623543
+W 1
+S abandoned_camp_savanna -106 62 -1703 95 984 -1686 102 993
+P minecraft:jigsaw -1703 95 985 -1696 102 992 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_2 -1696 95 992 clockwise_180
+P minecraft:jigsaw -1695 95 984 -1686 97 993 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_2 -1686 95 993 clockwise_180
+C -1699 96 990 minecraft:chest minecraft:chests/abandoned_camp_common_chest -2685101310894537426
+C -1691 96 988 minecraft:chest minecraft:chests/abandoned_camp_common_chest 3809699097859071603
+S abandoned_camp_savanna 340 -35 5430 69 -561 5447 77 -552
+P minecraft:jigsaw 5440 69 -560 5447 77 -553 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_1 5440 69 -560 none
+P minecraft:jigsaw 5430 69 -561 5439 71 -552 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_12 5430 69 -561 none
+C 5434 70 -554 minecraft:chest minecraft:chests/abandoned_camp_common_chest 2693539642290954422
+C 5443 70 -559 minecraft:chest minecraft:chests/abandoned_camp_common_chest 2397503032078162337
+W 42
+S abandoned_camp_savanna 100 148 1590 66 2367 1607 74 2376
+P minecraft:jigsaw 1600 66 2368 1607 74 2375 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_1 1600 66 2368 none
+P minecraft:jigsaw 1590 66 2367 1599 68 2376 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_2 1590 66 2367 none
+C 1592 67 2369 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 5597616755293169194
+C 1603 67 2369 minecraft:chest minecraft:chests/abandoned_camp_common_chest 8138752229037963367
+W 2024
+S abandoned_camp_savanna -56 -37 -906 68 -593 -889 75 -584
+P minecraft:jigsaw -896 68 -592 -889 75 -585 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_2 -896 68 -592 none
+P minecraft:jigsaw -906 68 -593 -897 70 -584 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_10 -906 68 -593 none
+C -901 68 -586 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -8350009433422433700
+C -901 69 -586 minecraft:chest minecraft:chests/abandoned_camp_common_chest 7232529856009424833
+C -893 69 -590 minecraft:chest minecraft:chests/abandoned_camp_common_chest 4107898643335325262
+S abandoned_camp_savanna 78 80 1247 103 1273 1256 110 1290
+P minecraft:jigsaw 1248 103 1273 1255 110 1280 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_7 1248 103 1280 counterclockwise_90
+P minecraft:jigsaw 1247 103 1281 1256 105 1290 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_13 1247 103 1290 counterclockwise_90
+C 1251 104 1276 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 1461027875097481525
+C 1254 104 1285 minecraft:chest minecraft:chests/abandoned_camp_common_chest 3342980740131438526
+C 1254 103 1288 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -1253176107906059182
+W -7777
+S abandoned_camp_savanna 85 24 1345 90 383 1367 99 392
+P minecraft:jigsaw 1360 90 384 1367 98 391 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_1 1360 90 384 none
+P minecraft:jigsaw 1345 90 383 1359 99 392 -1 0
+Q minecraft:abandoned_camp/camp/savanna/campsite_savanna_4 1345 90 383 none
+P minecraft:jigsaw 1353 95 388 1353 95 388 -1 0
+Q feature:minecraft:acacia_checked 1353 95 388 clockwise_90
+P minecraft:jigsaw 1347 93 389 1347 93 389 -1 0
+Q feature:minecraft:acacia_checked 1347 93 389 counterclockwise_90
+C 1353 91 388 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 7260361117332570572
+C 1350 90 387 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -295031783811189279
+C 1363 91 385 minecraft:chest minecraft:chests/abandoned_camp_common_chest -2715709886309497323
+E 1369 0 384 minecraft:chest_minecart minecraft:chests/abandoned_mineshaft 7245199846727354132
+S abandoned_camp_savanna 203 78 3247 69 1241 3256 76 1258
+P minecraft:jigsaw 3248 69 1241 3255 76 1248 -1 0
+Q minecraft:abandoned_camp/tent/savanna/tent_savanna_9 3248 69 1248 counterclockwise_90
+P minecraft:jigsaw 3247 69 1249 3256 71 1258 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_2 3247 69 1258 counterclockwise_90
+C 3250 70 1246 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 6503209412343392717
+C 3252 70 1253 minecraft:chest minecraft:chests/abandoned_camp_common_chest 1074303248316071725

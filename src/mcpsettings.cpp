@@ -96,16 +96,9 @@ QString mcpConfigSnippet()
     return QString::fromUtf8(QJsonDocument(root).toJson(QJsonDocument::Indented));
 }
 
-QWidget *McpSettingsPage::create(QWidget *parent)
+void McpSettingsPage::createControls(QWidget *parent)
 {
-    QWidget *page = new QWidget(parent);
-    QVBoxLayout *layout = new QVBoxLayout(page);
-    layout->setContentsMargins(0, 0, 0, 0);
-
-    QGroupBox *access = new QGroupBox(QCoreApplication::translate("McpSettings",
-        "MCP server"), page);
-    QFormLayout *form = new QFormLayout(access);
-    rights = new QComboBox(access);
+    rights = new QComboBox(parent);
     rights->setObjectName("mcpRights");
     rights->addItem(QCoreApplication::translate("McpSettings", "Read and compute"),
         int(McpSettings::READ_AND_COMPUTE));
@@ -115,38 +108,34 @@ QWidget *McpSettingsPage::create(QWidget *parent)
         "Read and compute: clients can query worlds, run analyses and searches. They never "
         "write files and never change the settings of the app.\n"
         "Also write files: clients can also export search results to files they name."));
-    form->addRow(QCoreApplication::translate("McpSettings", "Clients may:"), rights);
-    threads = new QSpinBox(access);
+    threads = new QSpinBox(parent);
     threads->setObjectName("mcpThreads");
     threads->setRange(1, McpSettings::maxSearchThreads());
     threads->setToolTip(QCoreApplication::translate("McpSettings",
         "The threads that all searches of a client may use together."));
-    form->addRow(QCoreApplication::translate("McpSettings", "Search threads:"), threads);
-    minutes = new QSpinBox(access);
+    minutes = new QSpinBox(parent);
     minutes->setObjectName("mcpMinutes");
     minutes->setRange(1, McpSettings::MAX_SEARCH_MINUTES);
     minutes->setSuffix(QCoreApplication::translate("McpSettings", " min"));
     minutes->setToolTip(QCoreApplication::translate("McpSettings",
         "A search that a client started stops after this time."));
-    form->addRow(QCoreApplication::translate("McpSettings", "Longest search:"), minutes);
-    layout->addWidget(access);
+}
 
-    QGroupBox *connect = new QGroupBox(QCoreApplication::translate("McpSettings",
-        "Connect a client"), page);
-    QVBoxLayout *connectLayout = new QVBoxLayout(connect);
-    QLabel *how = new QLabel(connect);
-    how->setWordWrap(true);
-    how->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    how->setText(QCoreApplication::translate("McpSettings",
+QString mcpConnectText()
+{
+    return QCoreApplication::translate("McpSettings",
         "MCP clients such as Claude Desktop or Claude Code start Seed Atlas without a window "
         "with this command and talk to it over its standard input and output:\n\n%1\n\n"
         "Claude Code: claude mcp add seed-atlas -- %1\n"
         "Claude Desktop: add the copied entry to \"mcpServers\" in "
         "claude_desktop_config.json. The server reads these settings when it starts.")
-        .arg(mcpCommandLine()));
-    connectLayout->addWidget(how);
+        .arg(mcpCommandLine());
+}
+
+QPushButton *mcpCopyButton(QWidget *parent)
+{
     QPushButton *copy = new QPushButton(QCoreApplication::translate("McpSettings",
-        "Copy client configuration"), connect);
+        "Copy client configuration"), parent);
     copy->setObjectName("mcpCopyConfig");
     copy->setToolTip(QCoreApplication::translate("McpSettings",
         "Copies a configuration entry with the path of this program for Claude Desktop "
@@ -158,12 +147,7 @@ QWidget *McpSettingsPage::create(QWidget *parent)
         copy->setText(QCoreApplication::translate("McpSettings", "Copied"));
         QTimer::singleShot(1500, copy, [copy, text]() { copy->setText(text); });
     });
-    QHBoxLayout *row = new QHBoxLayout;
-    row->addWidget(copy);
-    row->addStretch();
-    connectLayout->addLayout(row);
-    layout->addWidget(connect);
-    return page;
+    return copy;
 }
 
 void McpSettingsPage::show(const McpSettings& s)

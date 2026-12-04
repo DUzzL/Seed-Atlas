@@ -167,6 +167,8 @@ SOURCES += \
         src/conditiondialog.cpp \
         src/config.cpp \
         src/configdialog.cpp \
+        src/appearance.cpp \
+        src/settingswidgets.cpp \
         src/datapackworld.cpp \
         src/dpsearch.cpp \
         src/dpmap.cpp \
@@ -182,8 +184,10 @@ SOURCES += \
         src/fortresslayout.cpp \
         src/gotodialog.cpp \
         src/headless.cpp \
+        src/searchselftest.cpp \
         src/maptoolsdialog.cpp \
         src/message.cpp \
+        src/qtworkarounds.cpp \
         src/motioncontroller.cpp \
         src/layerdialog.cpp \
         src/mapview.cpp \
@@ -195,6 +199,9 @@ SOURCES += \
         src/tabbiomes.cpp \
         src/tabdatapacks.cpp \
         src/tablocations.cpp \
+        src/tabloot.cpp \
+        src/lootinventory.cpp \
+        src/lootview.cpp \
         src/tabportals.cpp \
         src/eyesearchdriver.cpp \
         src/eyesearchgpu.cpp \
@@ -271,6 +278,8 @@ HEADERS += \
         src/conditiondialog.h \
         src/config.h \
         src/configdialog.h \
+        src/appearance.h \
+        src/settingswidgets.h \
         src/datapackworld.h \
         src/dpsearch.h \
         src/dpmap.h \
@@ -286,8 +295,10 @@ HEADERS += \
         src/fortresslayout.h \
         src/gotodialog.h \
         src/headless.h \
+        src/searchselftest.h \
         src/maptoolsdialog.h \
         src/message.h \
+        src/qtworkarounds.h \
         src/motioncontroller.h \
         src/layerdialog.h \
         src/mapview.h \
@@ -301,6 +312,9 @@ HEADERS += \
         src/tabbiomes.h \
         src/tabdatapacks.h \
         src/tablocations.h \
+        src/tabloot.h \
+        src/lootinventory.h \
+        src/lootview.h \
         src/tabportals.h \
         src/eyesearchdriver.h \
         src/eyesearchgpu.h \
@@ -321,7 +335,6 @@ FORMS += \
         src/aboutdialog.ui \
         src/biomecolordialog.ui \
         src/conditiondialog.ui \
-        src/configdialog.ui \
         src/extgendialog.ui \
         src/exportdialog.ui \
         src/formconditions.ui \
@@ -354,6 +367,11 @@ RESOURCES += \
 # fused multiply-adds, like the engine.
 INCLUDEPATH += $$ENGINE_PATH
 include(src/datapack/datapack.pri)
+
+# Loot of structure chests (src/loot, namespace loot): loot tables of the game
+# files, structure chests and their loot seeds; uses the zip reader above.
+INCLUDEPATH += $$PWD/src
+include(src/loot/loot.pri)
 
 # Desktop builds check the manually maintained GitHub release for updates and
 # can download the vanilla data of a version for datapack worlds.

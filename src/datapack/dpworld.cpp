@@ -41,9 +41,10 @@ bool versionSupported(int mc)
     // the presets normal, large_biomes and amplified, with the preset's list
     // and with the same list as a pack. 1.21.1 was also compared with real
     // servers, with the vanilla data and with a pack of its own; 1.18.2,
-    // 26.1 and 26.2 with the vanilla data, 26.3 with the vanilla data and a
-    // pack of its own (from 26.2 the engine's own lookup is not the game's,
-    // the reference is then the server).
+    // 26.1 and 26.2 with the vanilla data, 26.3 and 26.4 with the vanilla
+    // data and a pack of their own (from 26.2 the engine's own lookup is not
+    // the game's, the reference is then the server; 26.4 also the climate
+    // values of whole chunks, bit for bit: "dptest climate").
     //
     // 1.18.2 has the data pack format of its own (terrain shaper, presets in
     // the game's code), see dpformats.cpp. 1.18 and 1.18.1 have no noise
@@ -70,6 +71,7 @@ bool versionSupported(int mc)
     case MC_26_1_2:
     case MC_26_2:       // interval_select; the list gets Sulfur Caves (dplistorder.h)
     case MC_26_3:       // new format, float evaluation (dpformats.cpp), tree arity 19
+    case MC_26_4:       // upscale, domain_warp, anchors, half-open climate ranges, the list with Ice Caves
         return true;
     default:
         return false;
@@ -139,6 +141,9 @@ bool WorldPrivate::parseJsonFile(const char *registry, const QString& id, int fr
 // 26.3: the deepest nesting of "interpolated" in climate functions that is
 // offered (each level costs 8 evaluations of the level below per sample)
 static const int MAX_INTERP_NESTING = 4;
+// 26.4: the most positions one climate value may sample through "upscale"
+// (8^4, as four levels of interpolated)
+static const int MAX_UPSCALE_SAMPLES = 4096;
 
 // The game's codecs of DimensionType and NoiseSettings, with the same limits
 // in 1.18.2 to 26.3 (DimensionType.MIN_Y = -2032, MAX_Y = 2031, Y_SIZE =
@@ -505,7 +510,7 @@ bool WorldPrivate::loadBiomeSource(const QJsonObject& src, int pack, const QStri
                     const char *name = biome2str(request.mc, id);
                     d.entryBiome.push_back(add(QStringLiteral("minecraft:") + QLatin1String(name ? name : "?")));
                 }
-                d.tree.build(entries, climateArity(request.mc));
+                d.tree.build(entries, climateArity(request.mc), climateHalfOpen(request.mc));
                 d.tree.setGroups(d.entryBiome);
                 d.source = DimData::MULTI_NOISE;
                 return true;
@@ -551,7 +556,7 @@ bool WorldPrivate::loadBiomeSource(const QJsonObject& src, int pack, const QStri
                     entries.push_back(c);
                     d.entryBiome.push_back(add(QLatin1String(e.biome)));
                 }
-                d.tree.build(entries, request.mc >= MC_1_19_4 ? 6 : 10);
+                d.tree.build(entries, request.mc >= MC_1_19_4 ? 6 : 10, climateHalfOpen(request.mc));
                 d.tree.setGroups(d.entryBiome);
                 d.source = DimData::MULTI_NOISE;
                 reportMissing();
@@ -606,7 +611,37 @@ bool WorldPrivate::loadBiomeSource(const QJsonObject& src, int pack, const QStri
             d.entryBiome.push_back(add(b));
             n++;
         }
-        d.tree.build(entries, climateArity(request.mc));
+        if (request.mc >= MC_26_4)
+        {
+            // Climate.ParameterList.validate() of 26.4: two entries of other
+            // biomes with the same offset must not overlap in all six
+            // parameters (equal ranges, or the larger bottom below the
+            // smaller top); the game does not load such a list
+            auto overlap = [](const ClimateEntry& a, const ClimateEntry& b, int k) {
+                return (a.lo[k] == b.lo[k] && a.hi[k] == b.hi[k]) ||
+                    std::max(a.lo[k], b.lo[k]) < std::min(a.hi[k], b.hi[k]);
+            };
+            for (size_t i = 0; i < entries.size(); i++)
+            {
+                for (size_t j = i + 1; j < entries.size(); j++)
+                {
+                    if (d.entryBiome[i] == d.entryBiome[j] ||
+                        entries[i].lo[CLIMATE_OFFSET] != entries[j].lo[CLIMATE_OFFSET])
+                        continue;
+                    int k = 0;
+                    while (k < 6 && overlap(entries[i], entries[j], k))
+                        k++;
+                    if (k == 6)
+                    {
+                        issue(Issue::Error, pack, dimId, QStringLiteral("Entries %1 and %2 of the biome list "
+                            "overlap in all noise parameters; Minecraft %3 does not load such a list.")
+                            .arg(i).arg(j).arg(versionName(request.mc)));
+                        return false;
+                    }
+                }
+            }
+        }
+        d.tree.build(entries, climateArity(request.mc), climateHalfOpen(request.mc));
         d.tree.setGroups(d.entryBiome);
         d.source = DimData::MULTI_NOISE;
         reportMissing();
@@ -737,6 +772,10 @@ void WorldPrivate::loadDimension(const QString& id, const QJsonValue& json, int 
         info.minY = noise.value(QLatin1String("min_y")).toInt(info.minY);
         info.height = noise.value(QLatin1String("height")).toInt(info.height);
     }
+    // 26.4: the vertical anchors of gradient (VerticalAnchor.Context.from():
+    // the higher bottom and the lower height of the dimension type and the
+    // noise settings)
+    graph->setAnchors(std::max(info.minY, d.noiseMinY), std::min(info.height, d.noiseHeight), info.seaLevel);
 
     bool needsClimate = false;
     QString reason;
@@ -821,6 +860,31 @@ void WorldPrivate::loadDimension(const QString& id, const QJsonValue& json, int 
             {
                 info.reason = QStringLiteral("The climate functions nest \"interpolated\" %1 levels deep; more "
                     "than %2 are not supported yet.").arg(nest).arg(MAX_INTERP_NESTING);
+                info.biomes.clear();
+                d.source = DimData::NONE;
+                return;
+            }
+            // 26.4: upscale samples its input at 1 to 64 positions (more when
+            // nested); inside a domain_warp whose offsets are not constant the
+            // game samples it in one of two ways, by the offsets of the chunk
+            double cost = 1;
+            bool warped = false;
+            for (int k = 0; k < 6; k++)
+            {
+                if (d.outputs[k] < 0)
+                    continue;
+                cost = std::max(cost, graph->sampleCost[(size_t) d.outputs[k]]);
+                warped |= graph->warpedUpscale[(size_t) d.outputs[k]] != 0;
+            }
+            if (warped || cost > MAX_UPSCALE_SAMPLES)
+            {
+                info.reason = warped
+                    ? QStringLiteral("The climate functions use \"upscale\" inside a \"domain_warp\" whose "
+                        "offsets are not constant or inside the density of \"find_top_surface\"; this is not "
+                        "supported yet.")
+                    : QStringLiteral("The climate functions sample up to %1 positions per value (\"upscale\" "
+                        "inside \"upscale\"); more than %2 are not supported yet.")
+                        .arg(cost, 0, 'f', 0).arg(MAX_UPSCALE_SAMPLES);
                 info.biomes.clear();
                 d.source = DimData::NONE;
                 return;
@@ -1671,6 +1735,7 @@ Sampler::Sampler(std::shared_ptr<const World> world, int dimension, uint64_t see
     if (p->usesClimate())
     {
         p->state.reset(new DensityState(*w->graph, p->dim->program, seed, p->mc, p->dim->legacy));
+        p->state->setVolume(w->dims[(size_t) dimension].minY, w->dims[(size_t) dimension].height);
         if (p->canChunkOrder())
             p->initChunkOrder();
     }

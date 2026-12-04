@@ -50,9 +50,10 @@ class ClimateTree
 {
 public:
     // Builds the tree for the entries in list order. @arity is the number of
-    // children per node of the game version (6 from 1.19.4, 10 before).
-    // Returns false if there are no entries.
-    bool build(const std::vector<ClimateEntry>& entries, int arity);
+    // children per node of the game version (6 from 1.19.4, 10 before, 19
+    // from 26.3); @halfOpen: the game measures half-open ranges (26.4, see
+    // climateHalfOpen()). Returns false if there are no entries.
+    bool build(const std::vector<ClimateEntry>& entries, int arity, bool halfOpen = false);
 
     bool empty() const { return nodes.empty(); }
     size_t entryCount() const { return nentries; }
@@ -113,6 +114,7 @@ private:
     std::vector<int32_t> group;     // entry index -> biome (setGroups())
     std::vector<int32_t> kind;      // entry index -> number of its box and biome
     size_t nentries = 0;
+    int64_t up = 0;     // 1: half-open ranges (build())
 
     void search(const Node& node, const int64_t *t, int& best, int64_t& bestDist) const;
     struct Ties;

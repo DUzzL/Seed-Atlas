@@ -14,6 +14,9 @@ int biomeExists(int mc, int id)
         if (id == dappled_forest)
             return mc >= MC_26_3;
 
+        if (id == ice_caves)
+            return mc >= MC_26_4;
+
         if (id == sulfur_caves)
             return mc >= MC_26_2;
 

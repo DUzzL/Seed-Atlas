@@ -5,6 +5,7 @@
 #include "tables/btree19.h"
 #include "tables/btree20.h"
 #include "tables/btree21wd.h"
+#include "tables/gtree264.h"
 #include "tables/terrain_splines.h"
 
 #include <stdlib.h>
@@ -2240,9 +2241,12 @@ static const BiomeTree g_btree21wd = {
     sizeof(btree21wd_nodes) / sizeof(uint64_t)
 };
 
+
 // The biome parameter tree of a version.
 static const BiomeTree *getBiomeTree(int mc)
 {
+    // (26.4 looks up its biomes in the game's tree, see gameTreeBiome(), and
+    // has no analyses of the parameter boxes yet)
     if (mc >= MC_1_21_4)
         return &g_btree21wd;
     if (mc >= MC_1_20_6)
@@ -2308,6 +2312,100 @@ static int is_26_3_dappled_forest_point(const BiomeTree *bt, int idx)
            range[5][0] >= -500;
 }
 
+// The climate R-tree of the game itself (docs/gametree.py): from 26.4 the
+// biome of a climate is looked up in it, so that exact ties between points
+// resolve in the game's order. (The engine's own trees keep the 1.21.4 order
+// of 6 children per node; 26.3 and 26.4 build theirs with 19, and in 26.4,
+// with its extra points, that changed the stronghold search's pick among
+// ties for about 5 % of the strongholds.) The analyses of the parameter boxes
+// keep using getBiomeTree().
+// 26.4 also measures the parameter ranges half-open (Climate.Parameter.
+// distance(): target - max + 1 above the range), for leaves and inner nodes
+// alike; the table holds max - 1 as the upper bound (docs/gametree.py).
+typedef struct
+{
+    const int16_t (*box)[12];   // t, h, c, e, d, w as lo, hi (hi: the game's upper bound - 1)
+    const uint16_t (*link)[2];  // inner: first child, count; leaf: biome, 0
+} GameTree;
+
+static const GameTree g_gtree264 = { gtree264_box, gtree264_link };
+
+static inline uint64_t gt_dist(const GameTree *t, int n, const int64_t tg[6])
+{
+    const int16_t *b = t->box[n];
+    uint64_t s = 0;
+    int d;
+    for (d = 0; d < 6; d++)
+    {
+        int64_t a = tg[d] - b[2*d+1];
+        int64_t c = b[2*d] - tg[d];
+        int64_t v = a > 0 ? a : c > 0 ? c : 0;
+        s += (uint64_t) (v * v);
+    }
+    return s;
+}
+
+// Climate.RTree.SubTree.search(): a child replaces the best leaf only if it
+// is strictly nearer, so the first leaf of the smallest distance (in the
+// order of the tree) wins, or the leaf the search started from.
+static void gt_search(const GameTree *t, int node, const int64_t tg[6],
+    int *best, uint64_t *bestDist)
+{
+    int c = t->link[node][0], end = c + t->link[node][1];
+    for (; c < end; c++)
+    {
+        uint64_t m = gt_dist(t, c, tg);
+        if (*bestDist <= m)
+            continue;
+        if (t->link[c][1] == 0)
+        {
+            *best = c;
+            *bestDist = m;
+        }
+        else
+        {
+            gt_search(t, c, tg, best, bestDist);
+        }
+    }
+}
+
+// The biome of a climate in the game's tree. With @dat the search starts
+// from the leaf of the previous lookup (the game's "last result", 0: none)
+// and stores the leaf it found; without, it is a search without history.
+static int gameTreeBiome(const GameTree *t, const uint64_t np[6], uint64_t *dat)
+{
+    int64_t tg[6];
+    int i;
+    for (i = 0; i < 6; i++)
+        tg[i] = (int64_t) np[i];
+    int best = -1;
+    uint64_t bestDist = UINT64_MAX;
+    if (dat)
+    {
+        if (*dat > 0)
+        {
+            best = (int) *dat;
+            bestDist = gt_dist(t, best, tg);
+        }
+        if (bestDist != 0)
+            gt_search(t, 0, tg, &best, &bestDist);
+        *dat = (uint64_t) best;
+    }
+    else
+    {   // A search without history finds the first leaf of the smallest
+        // distance; the leaf of this thread's previous lookup only bounds the
+        // search (its distance + 1), which prunes more and finds the same.
+        static BT_THREAD_LOCAL int hint = -1;
+        static BT_THREAD_LOCAL const GameTree *hintTree = NULL;
+        if (hintTree == t && hint > 0)
+            bestDist = gt_dist(t, hint, tg) + 1;
+        gt_search(t, 0, tg, &best, &bestDist);
+        hint = best;
+        hintTree = t;
+    }
+    return t->link[best][0];
+}
+
 // The biome of a leaf of the parameter tree (before Sulfur Caves).
 static int getLeafBiome(int mc, const BiomeTree *bt, int idx)
 {
@@ -2327,6 +2425,9 @@ static int getLeafBiome(int mc, const BiomeTree *bt, int idx)
 ATTR(hot, flatten)
 int climateToBiome(int mc, const uint64_t np[6], uint64_t *dat)
 {
+    if (mc >= MC_26_4)
+        return gameTreeBiome(&g_gtree264, np, dat);
+
     const BiomeTree *bt = getBiomeTree(mc);
     int idx;
 
@@ -3093,6 +3194,10 @@ int getBiomeClimateBounds(BiomeClimateBounds *b, int mc, const uint64_t biomes[4
     }
     if (mc < MC_1_18)
         return 0;
+    // 26.4 measures the parameter ranges half-open (see gameTreeBiome()):
+    // the derivation below assumes closed ranges, so there are no bounds yet
+    if (mc >= MC_26_4)
+        return 0;
     // Sulfur Caves can replace the biome of any leaf (see climateToBiome())
     if (mc >= MC_26_2 && (biomes[sulfur_caves >> 6] >> (sulfur_caves & 63) & 1))
         return 0;
@@ -3171,5 +3276,156 @@ int getBiomeClimateBounds(BiomeClimateBounds *b, int mc, const uint64_t biomes[4
     free(contains);
     free(buf);
     free(tmp);
+    return 1;
+}
+
+// Whether the leaves @list (indices into @leaves) cover every point of the
+// climate box [-10000, 10000] in the parameters from @k on (all but the
+// depth). The box is cut at every bound of the leaves; a leaf (closed
+// intervals) that holds the middle of a cell holds the whole cell, and the
+// cells with their borders make up the box.
+static int coversBox(const LeafBox *leaves, const int *list, int n, int k)
+{
+    if (k == NP_DEPTH)
+        k++;
+    if (k >= 6)
+        return n > 0;
+    if (n == 0)
+        return 0;
+    const int32_t B = 10000;
+    int32_t *cuts = (int32_t*) malloc((2 * n + 2) * sizeof(int32_t));
+    int *sub = (int*) malloc(n * sizeof(int));
+    int nc = 0, i, j, ok = 1;
+    cuts[nc++] = -B;
+    cuts[nc++] = B;
+    for (i = 0; i < n; i++)
+    {
+        const LeafBox *L = &leaves[list[i]];
+        if (L->lo[k] > -B && L->lo[k] < B)
+            cuts[nc++] = L->lo[k];
+        if (L->hi[k] > -B && L->hi[k] < B)
+            cuts[nc++] = L->hi[k];
+    }
+    for (i = 1; i < nc; i++)    // insertion sort, few values
+    {
+        int32_t v = cuts[i];
+        for (j = i; j > 0 && cuts[j-1] > v; j--)
+            cuts[j] = cuts[j-1];
+        cuts[j] = v;
+    }
+    for (i = 0; i + 1 < nc && ok; i++)
+    {
+        if (cuts[i] == cuts[i+1])
+            continue;
+        // twice the middle of the cell, compared with twice the bounds
+        const int64_t m2 = (int64_t) cuts[i] + cuts[i+1];
+        int ns = 0;
+        for (j = 0; j < n; j++)
+        {
+            const LeafBox *L = &leaves[list[j]];
+            if (2 * (int64_t) L->lo[k] <= m2 && m2 <= 2 * (int64_t) L->hi[k])
+                sub[ns++] = list[j];
+        }
+        ok = coversBox(leaves, sub, ns, k + 1);
+    }
+    free(cuts);
+    free(sub);
+    return ok;
+}
+
+int getBiomeDepthFloor(int mc, const uint64_t biomes[4], int64_t *floorOut)
+{
+    if (mc < MC_1_18)
+        return 0;
+    // 26.4 measures the parameter ranges half-open (see gameTreeBiome()):
+    // the derivation below assumes closed ranges, so there are no bounds yet
+    if (mc >= MC_26_4)
+        return 0;
+    // Sulfur Caves can replace the biome of any leaf (see climateToBiome())
+    if (mc >= MC_26_2 && (biomes[sulfur_caves >> 6] >> (sulfur_caves & 63) & 1))
+        return 0;
+    const BiomeTree *bt = getBiomeTree(mc);
+    int *idx = (int*) malloc(bt->len * sizeof(int));
+    LeafBox *leaves = (LeafBox*) malloc(bt->len * sizeof(LeafBox));
+    int *list = (int*) malloc(bt->len * sizeof(int));
+    char *inSet = (char*) malloc(bt->len);
+    int nl = collectLeaves(bt, 0, 0, idx, 0);
+    int i, k, found = 0, ok = 1;
+    for (i = 0; i < nl; i++)
+    {
+        uint64_t node = bt->nodes[idx[i]];
+        for (k = 0; k < 6; k++)
+        {
+            int p = (node >> 8*k) & 0xFF;
+            leaves[i].lo[k] = bt->param[2*p + 0];
+            leaves[i].hi[k] = bt->param[2*p + 1];
+        }
+        leaves[i].biome = getLeafBiome(mc, bt, idx[i]);
+        inSet[i] = (biomes[leaves[i].biome >> 6] >> (leaves[i].biome & 63)) & 1;
+    }
+    int64_t best = INT64_MAX;
+    for (i = 0; i < nl && ok; i++)
+    {
+        if (!inSet[i])
+            continue;
+        found = 1;
+        const LeafBox *M = &leaves[i];
+        // a single depth, every other range inside the box
+        if (M->lo[NP_DEPTH] != M->hi[NP_DEPTH])
+            ok = 0;
+        for (k = 0; k < 6 && ok; k++)
+            if (k != NP_DEPTH && (M->lo[k] < -10000 || M->hi[k] > 10000))
+                ok = 0;
+        if (!ok)
+            break;
+        const int32_t dM = M->lo[NP_DEPTH];
+        // the highest single depth below dM whose leaves (of other biomes)
+        // cover the box
+        int32_t s = INT32_MIN;
+        int covered = 0;
+        for (;;)
+        {
+            int32_t next = INT32_MIN;
+            int l;
+            for (l = 0; l < nl; l++)
+            {
+                const LeafBox *L = &leaves[l];
+                if (!inSet[l] && L->lo[NP_DEPTH] == L->hi[NP_DEPTH] && L->lo[NP_DEPTH] < dM &&
+                    L->lo[NP_DEPTH] > next && (s == INT32_MIN || L->lo[NP_DEPTH] < s))
+                    next = L->lo[NP_DEPTH];
+            }
+            if (next == INT32_MIN)
+                break;
+            s = next;
+            int n = 0;
+            for (l = 0; l < nl; l++)
+            {
+                const LeafBox *L = &leaves[l];
+                if (!inSet[l] && L->lo[NP_DEPTH] == s && L->hi[NP_DEPTH] == s)
+                    list[n++] = l;
+            }
+            if (coversBox(leaves, list, n, 0))
+            {
+                covered = 1;
+                break;
+            }
+        }
+        if (!covered)
+        {
+            ok = 0;
+            break;
+        }
+        // below the middle the covering leaf at s is nearer
+        int64_t f = ((int64_t) dM + s) >> 1;
+        if (f < best)
+            best = f;
+    }
+    free(idx);
+    free(leaves);
+    free(list);
+    free(inSet);
+    if (!ok || !found)
+        return 0;
+    *floorOut = best;
     return 1;
 }

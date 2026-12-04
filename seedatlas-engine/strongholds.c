@@ -1132,6 +1132,84 @@ int getEndPortal(EndPortal *ep, Stronghold *sh, int mc, uint64_t seed,
     return portalFromPlan(ep, &pp, seed);
 }
 
+//==============================================================================
+// Loot chests
+//==============================================================================
+
+int getStrongholdChests(const Stronghold *sh, StrongholdChest *out, int max)
+{
+    int n = 0;
+    for (int i = 0; i < sh->n && n < max; i++)
+    {
+        const StrongholdPiece *p = &sh->pieces[i];
+        // chests in the order the piece's postProcess() creates them, with the
+        // piece's own draws before each of them (after its wall box)
+        Pos3 pos[2];
+        int before[2], table, cnt = 0;
+        switch (p->type)
+        {
+        case SH_CHEST_CORRIDOR:
+            table = SH_LOOT_CORRIDOR;
+            pos[cnt] = worldPos(p, 3, 2, 3); before[cnt++] = 0;
+            break;
+        case SH_ROOM_CROSSING:
+            if (p->data != 2)
+                continue;
+            table = SH_LOOT_CROSSING;
+            pos[cnt] = worldPos(p, 3, 4, 8); before[cnt++] = 0;
+            break;
+        case SH_LIBRARY:
+            table = SH_LOOT_LIBRARY;
+            pos[cnt] = worldPos(p, 3, 3, 5); before[cnt++] = 520; // after the cobwebs
+            if (p->data & SH_LIBRARY_TALL)
+            {
+                pos[cnt] = worldPos(p, 12, 8, 1);
+                // the first chest draws its seed here only if it is in this chunk too
+                before[cnt] = 520 + (floorDiv16(pos[0].x) == floorDiv16(pos[1].x) &&
+                    floorDiv16(pos[0].z) == floorDiv16(pos[1].z) ? 2 : 0);
+                cnt++;
+            }
+            break;
+        default:
+            continue;
+        }
+        for (int k = 0; k < cnt && n < max; k++)
+        {
+            StrongholdChest *c = &out[n++];
+            int cx = floorDiv16(pos[k].x), cz = floorDiv16(pos[k].z);
+            int fixed = 0, cells = 0, portal = 0;
+            for (int j = 0; j < i; j++)
+            {
+                const StrongholdPiece *q = &sh->pieces[j];
+                if (!pieceInChunk(q, cx, cz))
+                    continue;
+                int w;
+                fixed += getStrongholdPieceRngCalls(q, cx, cz, &w);
+                cells += w;
+                portal |= q->type == SH_PORTAL_ROOM;
+            }
+            cells += (int) edgeCellsInChunk(p, cx, cz);
+            c->pos = pos[k];
+            c->piece = i;
+            c->table = table;
+            c->chunkX = cx;
+            c->chunkZ = cz;
+            c->skip = fixed + cells + before[k];
+            c->wallCells = cells;
+            c->afterPortal = portal;
+        }
+    }
+    return n;
+}
+
+int64_t getStrongholdChestLootSeed(int mc, uint64_t seed, const StrongholdChest *chest)
+{
+    Xoroshiro xr;
+    xSetSeed(&xr, getStrongholdDecoSeed(mc, seed, chest->chunkX, chest->chunkZ));
+    xSkipN(&xr, chest->skip);
+    return (int64_t) xNextLongJ(&xr);
+}
+
 int getEndPortalOfStronghold(EndPortal *ep, const Generator *g, int index,
     Pos *startChunk)
 {

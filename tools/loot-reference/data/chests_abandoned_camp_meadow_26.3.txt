@@ -1,0 +1,81 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S abandoned_camp_meadow -231 -85 -3697 115 -1367 -3688 122 -1350
+P minecraft:jigsaw -3696 115 -1367 -3689 122 -1360 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_5 -3696 115 -1360 counterclockwise_90
+P minecraft:jigsaw -3693 116 -1363 -3693 116 -1363 -1 0
+Q feature:minecraft:oak_checked -3693 116 -1363 counterclockwise_90
+P minecraft:jigsaw -3697 115 -1359 -3688 117 -1350 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_8 -3697 115 -1350 counterclockwise_90
+C -3693 116 -1364 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -8983846940129365162
+C -3694 115 -1355 minecraft:chest minecraft:chests/abandoned_camp_secret_chest 7956904080144225195
+C -3694 116 -1355 minecraft:chest minecraft:chests/abandoned_camp_common_chest -5228690409656810690
+S abandoned_camp_meadow 301 19 4808 95 294 4817 102 311
+P minecraft:jigsaw 4809 95 304 4816 102 311 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_5 4816 95 304 clockwise_90
+P minecraft:jigsaw 4813 96 307 4813 96 307 -1 0
+Q feature:minecraft:oak_checked 4813 96 307 clockwise_180
+P minecraft:jigsaw 4808 95 294 4817 97 303 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_15 4817 95 294 clockwise_90
+C 4813 96 299 minecraft:chest minecraft:chests/abandoned_camp_common_chest -5386946274142656557
+C 4813 96 308 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -1296040002920532278
+W 1
+S abandoned_camp_meadow -147 -108 -2362 135 -1729 -2347 142 -1720
+P minecraft:jigsaw -2352 135 -1728 -2347 142 -1721 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_8 -2352 135 -1728 none
+P minecraft:jigsaw -2362 135 -1729 -2353 137 -1720 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_8 -2362 135 -1729 none
+C -2358 136 -1723 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -8757366825558116827
+C -2358 135 -1723 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -8618846783311067562
+C -2351 136 -1726 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 1863047765835943660
+S abandoned_camp_meadow -50 229 -810 134 3663 -793 141 3672
+P minecraft:jigsaw -800 134 3664 -793 141 3671 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_2 -800 134 3664 none
+P minecraft:jigsaw -810 134 3663 -801 136 3672 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_1 -810 134 3663 none
+C -806 -18 3657 minecraft:chest minecraft:chests/simple_dungeon 6428246288371419630
+C -804 135 3670 minecraft:chest minecraft:chests/abandoned_camp_common_chest 9178405885951886032
+C -798 135 3670 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 2392727118665071280
+C -798 135 3669 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -65875572852145672
+C -798 136 3669 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -6702823282239442913
+C -799 135 3669 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 168683041739746579
+W 42
+S abandoned_camp_meadow -140 -68 -2250 96 -1089 -2233 103 -1080
+P minecraft:jigsaw -2240 96 -1088 -2233 103 -1081 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_4 -2240 96 -1088 none
+P minecraft:jigsaw -2250 96 -1089 -2241 98 -1080 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_1 -2250 96 -1089 none
+C -2247 97 -1086 minecraft:chest minecraft:chests/abandoned_camp_common_chest -2316136782995723831
+C -2247 96 -1086 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -4405020276653051423
+C -2236 97 -1087 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 5629180180667135214
+C -2237 97 -1086 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 4138017546042124063
+S abandoned_camp_meadow 302 93 4831 115 1481 4840 124 1498
+P minecraft:jigsaw 4832 117 1481 4839 124 1488 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_9 4832 117 1488 counterclockwise_90
+P minecraft:jigsaw 4831 115 1489 4840 119 1498 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_2 4831 115 1498 counterclockwise_90
+C 4837 118 1486 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -8134659805129106864
+C 4839 118 1490 minecraft:chest minecraft:chests/abandoned_camp_common_chest 1791612641259990894
+W 2024
+S abandoned_camp_meadow 25 310 392 106 4950 401 114 4967
+P minecraft:jigsaw 393 107 4960 400 114 4967 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_4 400 107 4960 clockwise_90
+P minecraft:jigsaw 392 106 4950 401 109 4959 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_7 401 106 4950 clockwise_90
+C 391 51 4951 minecraft:chest minecraft:chests/simple_dungeon -4674186119624036073
+C 395 108 4957 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -1005032428708514290
+C 396 51 4948 minecraft:chest minecraft:chests/simple_dungeon 8152900160364991495
+C 398 108 4963 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -8100542988347629719
+C 399 108 4964 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 6804722773635097797
+W -7777
+S abandoned_camp_meadow 196 311 3128 120 4966 3137 127 4983
+P minecraft:jigsaw 3129 120 4976 3136 127 4983 -1 0
+Q minecraft:abandoned_camp/tent/meadow/tent_meadow_1 3136 120 4976 clockwise_90
+P minecraft:jigsaw 3128 120 4966 3137 122 4975 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_1 3137 120 4966 clockwise_90
+C 3134 121 4969 minecraft:chest minecraft:chests/abandoned_camp_common_chest -5722100382738400356
+C 3134 120 4969 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -8179189270809581436
+C 3131 121 4981 minecraft:chest minecraft:chests/abandoned_camp_common_chest -5652176449899981570
+C 3140 63 4979 minecraft:chest minecraft:chests/simple_dungeon 3442842914313478632
+C 3143 63 4981 minecraft:chest minecraft:chests/simple_dungeon 6423151928968822011

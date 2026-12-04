@@ -1,0 +1,51 @@
+# structure containers from the official 1.21.1 server jar (sha1 59353fb40c36d304f2035d51e7d6e6baa98dc05c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ruined_portal_swamp -316 249 -5055 63 3984 -5046 70 3992
+P minecraft:rupo -5055 63 3984 -5046 70 3992 2 0
+C -5050 64 3992 minecraft:chest minecraft:chests/ruined_portal -6471483801359767283
+S ruined_portal_swamp 461 456 7377 61 7305 7385 68 7314
+P minecraft:rupo 7377 61 7305 7385 68 7314 2 0
+C 7377 62 7309 minecraft:chest minecraft:chests/ruined_portal 485310759490663266
+S ruined_portal_swamp -346 204 -5534 47 3263 -5528 56 3272
+P minecraft:rupo -5534 47 3263 -5528 56 3272 2 0
+C -5532 50 3268 minecraft:chest minecraft:chests/ruined_portal 3512549286575231898
+C -5522 -51 3265 minecraft:chest minecraft:chests/simple_dungeon 5209080003983366410
+C -5525 -51 3266 minecraft:chest minecraft:chests/simple_dungeon -4612166242549742099
+W 1
+S ruined_portal_swamp 82 223 1313 60 3568 1322 69 3574
+P minecraft:rupo 1313 60 3568 1322 69 3574 2 0
+C 1318 63 3572 minecraft:chest minecraft:chests/ruined_portal 1312793975702648481
+S ruined_portal_swamp 263 -100 4208 62 -1600 4217 69 -1592
+P minecraft:rupo 4208 62 -1600 4217 69 -1592 2 0
+C 4212 63 -1600 minecraft:chest minecraft:chests/ruined_portal -5283460724108195764
+S ruined_portal_swamp -236 130 -3776 62 2080 -3768 68 2088
+P minecraft:rupo -3776 62 2080 -3768 68 2088 2 0
+C -3774 63 2088 minecraft:chest minecraft:chests/ruined_portal -8288869800434250661
+W 42
+S ruined_portal_swamp -19 11 -294 65 176 -285 72 184
+P minecraft:rupo -294 65 176 -285 72 184 2 0
+C -290 66 184 minecraft:chest minecraft:chests/ruined_portal -7126625039614887006
+S ruined_portal_swamp 126 -59 2018 63 -956 2027 70 -945
+P minecraft:rupo 2018 63 -956 2027 70 -945 2 0
+C 2020 64 -947 minecraft:chest minecraft:chests/ruined_portal 6548287262588330919
+S ruined_portal_swamp -260 -118 -4159 65 -1877 -4150 72 -1866
+P minecraft:rupo -4159 65 -1877 -4150 72 -1866 2 0
+C -4152 66 -1875 minecraft:chest minecraft:chests/ruined_portal -2137263837471796081
+W 2024
+S ruined_portal_swamp 223 -153 3580 60 -2447 3591 67 -2438
+P minecraft:rupo 3580 60 -2447 3591 67 -2438 2 0
+C 3582 61 -2445 minecraft:chest minecraft:chests/ruined_portal -5981430657688076162
+S ruined_portal_swamp 285 -103 4561 63 -1637 4570 70 -1626
+P minecraft:rupo 4561 63 -1637 4570 70 -1626 2 0
+C 4568 64 -1635 minecraft:chest minecraft:chests/ruined_portal 3541011169158199766
+C 4562 -24 -1623 minecraft:barrel minecraft:chests/trial_chambers/intersection_barrel -5622533395247113121
+C 4574 -12 -1622 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber 7139148149618910815
+C 4571 -12 -1619 minecraft:dispenser minecraft:dispensers/trial_chambers/chamber -3237446517002581477
+S ruined_portal_swamp -460 287 -7359 63 4603 -7350 70 4614
+P minecraft:rupo -7359 63 4603 -7350 70 4614 2 0
+C -7352 64 4605 minecraft:chest minecraft:chests/ruined_portal -7038290107962474549
+W -7777
+S ruined_portal_swamp -160 58 -2558 62 926 -2552 71 935
+P minecraft:rupo -2558 62 926 -2552 71 935 2 0
+C -2554 65 930 minecraft:chest minecraft:chests/ruined_portal -1007076336101095971

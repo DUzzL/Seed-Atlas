@@ -1,7 +1,8 @@
-/* Seed Atlas "Atlas" theme: calm neutral chrome with grass green as the only
- * accent, so the colourful map dominates. The color tokens between at-signs
- * are replaced at runtime (MainWindow::onStyleChanged), so one layout follows
- * light, dark and system appearance without two diverging stylesheets. */
+/* Seed Atlas theme: calm neutral chrome with a single accent (grass green in
+ * the default "Atlas" theme), so the colourful map dominates. The color
+ * tokens between at-signs are replaced at runtime (MainWindow::onStyleChanged
+ * with the palette of src/appearance.cpp), so one layout follows every theme,
+ * light, dark and system appearance without diverging stylesheets. */
 
 QWidget {
     color: @TEXT@;
@@ -1005,4 +1006,145 @@ QTreeWidget#conditionTypes::item {
    below that the tab bars of pages keep */
 QTabBar#shapeBar::tab {
     margin: 0;
+}
+
+/* -------------------------------------------------------- settings window */
+
+QDialog#settingsDialog {
+    background-color: @WINDOW@;
+}
+
+QWidget#settingsNav {
+    background-color: @RAIL@;
+    border-right: 1px solid @BORDER@;
+}
+
+QLineEdit#settingsSearch {
+    background-color: @SUBTLE@;
+    border-radius: 9px;
+    padding: 6px 8px;
+}
+
+QLineEdit#settingsSearch:focus {
+    padding: 5px 7px;
+}
+
+QLabel#settingsNavGroup {
+    color: @MUTED@;
+    padding: 6px 10px 4px 10px;
+}
+
+QToolButton#settingsNavItem {
+    color: @MUTED@;
+    background-color: transparent;
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    text-align: left;
+}
+
+QToolButton#settingsNavItem:hover {
+    color: @TEXT@;
+    background-color: @SUBTLE@;
+}
+
+QToolButton#settingsNavItem:checked {
+    color: @TEXT@;
+    background-color: @BUTTON_HOVER@;
+}
+
+QWidget#settingsHeader {
+    background-color: @WINDOW@;
+    border-bottom: 1px solid @BORDER@;
+}
+
+QLabel#settingsCrumb {
+    font-size: 15px;
+}
+
+QToolButton#settingsHeaderButton, QToolButton#settingsInlineButton {
+    color: @TEXT@;
+    background-color: transparent;
+    border: 0;
+    border-radius: 7px;
+    padding: 5px 8px;
+}
+
+QToolButton#settingsInlineButton {
+    padding: 2px;
+}
+
+QToolButton#settingsHeaderButton:hover, QToolButton#settingsInlineButton:hover {
+    background-color: @SUBTLE@;
+}
+
+QScrollArea#settingsScroll, QScrollArea#settingsScroll > QWidget > QWidget#settingsPageBody {
+    background-color: @WINDOW@;
+    border: 0;
+}
+
+QLabel#settingsSection {
+    font-size: 16px;
+    font-weight: 600;
+    padding-left: 4px;
+}
+
+QLabel#settingsHint {
+    color: @MUTED@;
+}
+
+QFrame#settingsCard {
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
+    border-radius: 12px;
+}
+
+QFrame#settingsRowLine {
+    background-color: @BORDER@;
+    border: 0;
+}
+
+QLabel#settingsRowTitle {
+    font-weight: 500;
+}
+
+QLabel#settingsRowText {
+    color: @MUTED@;
+}
+
+QLabel#settingsValue {
+    background-color: @SUBTLE@;
+    border: 1px solid @BORDER@;
+    border-radius: 7px;
+    padding: 4px 8px;
+}
+
+/* the handle (18 px with its border) is taller than the groove: the slider
+   needs the room, or the handle is cut at the top and bottom */
+QSlider#settingsSlider {
+    min-height: 24px;
+}
+
+QSlider#settingsSlider::groove:horizontal {
+    height: 6px;
+    border-radius: 3px;
+    background-color: @BORDER@;
+}
+
+QSlider#settingsSlider::sub-page:horizontal {
+    border-radius: 3px;
+    background-color: @ACCENT@;
+}
+
+QSlider#settingsSlider::handle:horizontal {
+    width: 14px;
+    height: 14px;
+    margin: -6px 0;
+    border-radius: 9px;
+    background-color: @CARD@;
+    border: 2px solid @ACCENT@;
+}
+
+QSlider#settingsSlider::handle:horizontal:hover {
+    background-color: @ACCENT_SOFT@;
 }

@@ -95,6 +95,12 @@ public:
     void openDatapacks();
     // the list of the datapack world's structures, to pick what the map shows
     void openDatapackStructures();
+    // A window with the loot of one structure (right click "Show loot"), and
+    // the same structure in the Loot tool. See lootview.h.
+    void showStructureLoot(const WorldInfo& wi, int kind, int x, int z);
+    void openStructureLootTab(const WorldInfo& wi, int kind, int x, int z);
+    // Shows the structure on the map, switching to its world and dimension.
+    void showStructureOnMap(const WorldInfo& wi, int kind, int x, int z);
     // Selects a Minecraft version in the version picker.
     void setVersion(int mc);
     // a color of the current theme: "danger", "accent", "accentStrong", "muted"
@@ -245,6 +251,7 @@ public:
     VanillaData *vanillaData = nullptr;
     DatapackManager *datapacks = nullptr;
     TabDatapacks *tabDatapacks = nullptr;
+    class TabLoot *tabLoot = nullptr;
     QToolButton *packChip = nullptr; // marks a datapack world in the world card
     QLabel *datapackNotice = nullptr; // above the tools that need a vanilla world
     QFrame *dropHighlight = nullptr; // shown while packs are dragged over the window
@@ -279,6 +286,8 @@ public:
     QVector<QAction*> layerActions; // sidebar actions with layer icons
     QIcon mapLayerIcon(const QString& rcbase, int size) const;
     bool darkTheme = true;
+    // the biome colours of config.biomeColorPath were read once
+    bool biomeColorsRead = false;
     bool layerSync = false; // set while the layer actions follow lopt
     void syncLayerActions();
     void updateTerrainAvailability(int mc); // the terrain map needs 1.18+
@@ -301,6 +310,11 @@ public:
     int sidePanelCurrentWidth;
     bool sidePanelCollapsed;
     bool sidePanelChanging;
+
+private:
+    // the conditions selected last, whose areas the map shows (around the
+    // spawn of the shown seed when the search is centered there)
+    std::vector<Condition> shapeSelection;
 };
 
 #endif // MAINWINDOW_H

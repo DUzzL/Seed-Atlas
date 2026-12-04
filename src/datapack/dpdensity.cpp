@@ -426,6 +426,7 @@ int DensityGraph::addNode(const DensityNode& node)
         if (n.a >= 0) args.push_back(n.a);
         if (n.b >= 0) args.push_back(n.b);
         if (n.c >= 0) args.push_back(n.c);
+        if (n.d >= 0) args.push_back(n.d);
         if (n.spline >= 0)
             splineArguments(n.spline, args);
     }
@@ -442,6 +443,7 @@ int DensityGraph::addNode(const DensityNode& node)
     key.append((const char*) &n.a, sizeof(n.a));
     key.append((const char*) &n.b, sizeof(n.b));
     key.append((const char*) &n.c, sizeof(n.c));
+    key.append((const char*) &n.d, sizeof(n.d));
     key.append((const char*) &n.noise, sizeof(n.noise));
     key.append((const char*) &n.spline, sizeof(n.spline));
     key.append((const char*) n.p, sizeof(n.p));
@@ -452,7 +454,7 @@ int DensityGraph::addNode(const DensityNode& node)
     // the length of the longest path to a leaf: the evaluators recurse
     // along it (nested splines count one level each)
     int32_t h = 0;
-    for (int a : { n.a, n.b, n.c })
+    for (int a : { n.a, n.b, n.c, n.d })
         if (a >= 0)
             h = std::max(h, heights[(size_t) a]);
     if (n.spline >= 0)
@@ -460,12 +462,79 @@ int DensityGraph::addNode(const DensityNode& node)
     // 26.3: interpolated inside interpolated (each level evaluates the
     // inner one at 8 corners)
     int32_t nest = 0;
-    for (int a : { n.a, n.b, n.c })
+    for (int a : { n.a, n.b, n.c, n.d })
         if (a >= 0)
             nest = std::max(nest, interpNesting[(size_t) a]);
+    // 26.4: the axes of the value (DensityFunction.domainAxes()), the leaf
+    // evaluations of one evaluation, upscale inside a varying domain_warp
+    uint8_t dom = 0;
+    double cost = 1;
+    uint8_t warped = 0;
+    for (int a : args)
+    {
+        dom |= domains[(size_t) a];
+        cost = std::max(cost, sampleCost[(size_t) a]);
+        warped |= warpedUpscale[(size_t) a];
+    }
+    switch ((int) n.op)
+    {
+    case OP_CONSTANT: dom = 0; break;
+    case OP_NOISE:
+    case OP_SHIFTED_NOISE:
+    {
+        // NoiseFunction: the axes of its scales and of its shifts
+        uint8_t own = 7;
+        if (n.p[1] == 0.0) own &= ~2;
+        if (n.p[0] == 0.0) own &= ~5;
+        dom |= own;
+        break;
+    }
+    case OP_SHIFT_A: case OP_SHIFT_B: case OP_END_OUTER: case OP_END_ISLANDS: dom = 5; break;
+    case OP_SHIFT: case OP_DISTANCE: case OP_BLENDED_NOISE_26: dom = 7; break;
+    case OP_GRADIENT: dom = (uint8_t) (1 << ((int) n.p[4] / 4)); break;
+    case OP_RELOCATE: dom = (uint8_t) (domains[(size_t) n.a] & ~(int) n.p[0]); break;
+    case OP_UPSCALE:
+    {
+        // the samples of one evaluation (the most over the paths of the
+        // game's volume sampling: per axis the mode's samples)
+        static const int count[5] = { 1, 2, 2, 4, 4 };
+        const int modes = (int) n.p[3];
+        cost = sampleCost[(size_t) n.a] * count[modes % 5] * count[modes / 5 % 5] * count[modes / 25 % 5];
+        dom = domains[(size_t) n.a];
+        break;
+    }
+    case OP_DOMAIN_WARP:
+        // p[0]: the offsets are constants (DomainWarpFunction.ConstOffsetSampler)
+        if (n.p[0] == 0.0)
+            warped |= hasUpscale[(size_t) n.a];
+        break;
+    case OP_FIND_TOP_SURFACE:
+        // (the density is not among the arguments above: see usesY; an
+        // upscale in it is not supported: the game samples the density
+        // column by column, which this does not follow)
+        if (n.a >= 0)
+        {
+            dom |= domains[(size_t) n.a];
+            cost = std::max(cost, sampleCost[(size_t) n.a]);
+            warped |= warpedUpscale[(size_t) n.a] | hasUpscale[(size_t) n.a];
+        }
+        dom &= ~2;
+        break;
+    default:
+        break;
+    }
+    uint8_t upscale = n.op == OP_UPSCALE ? 1 : 0;
+    for (int a : args)
+        upscale |= hasUpscale[(size_t) a];
+    if (n.op == OP_FIND_TOP_SURFACE && n.a >= 0)
+        upscale |= hasUpscale[(size_t) n.a];
     nodes.push_back(n);
     heights.push_back(h + 1);
     interpNesting.push_back(nest + (n.op == OP_INTERPOLATE ? 1 : 0));
+    domains.push_back(dom);
+    sampleCost.push_back(cost);
+    warpedUpscale.push_back(warped);
+    hasUpscale.push_back(upscale);
     int idx = (int) nodes.size() - 1;
     unique.insert(key, idx);
     return idx;
@@ -520,6 +589,7 @@ void DensityGraph::arguments(int node, std::vector<int>& out) const
     if (n.a >= 0) out.push_back(n.a);
     if (n.b >= 0) out.push_back(n.b);
     if (n.c >= 0) out.push_back(n.c);
+    if (n.d >= 0) out.push_back(n.d);
     if (n.spline >= 0)
         splineArguments(n.spline, out);
 }
@@ -589,6 +659,9 @@ int DensityGraph::compileRef(const QString& id, const Context& ctx)
         (ctx.plain ? QLatin1String("p") : QLatin1String("")) + (ctx.keepCache2d ? QLatin1String("c") : QLatin1String(""));
     if (ctx.settings >= 0)
         key += QLatin1Char('|') + QString::number(ctx.settings);
+    // 26.4: gradient resolves vertical anchors against the dimension
+    if (mc >= MC_26_4)
+        key += QStringLiteral("|%1,%2,%3").arg(anchorMinY).arg(anchorHeight).arg(anchorSeaLevel);
     auto it = refs.constFind(key);
     if (it != refs.constEnd())
     {
@@ -1391,7 +1464,7 @@ void DensityProgram::build(const DensityGraph& graph, const std::vector<int>& ou
             }
             scans.push_back(s);
         }
-        if (n.op == OP_RELOCATE || n.op == OP_INTERPOLATE)
+        if (n.op == OP_RELOCATE || n.op == OP_INTERPOLATE || n.op == OP_UPSCALE || n.op == OP_DOMAIN_WARP)
         {
             // the argument's nodes, to evaluate again at other positions
             Scan s;

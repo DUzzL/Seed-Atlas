@@ -1,4 +1,5 @@
 #include "config.h"
+#include "appearance.h"
 #include "gpufilter.h"
 
 #include "seedtables.h"
@@ -522,6 +523,9 @@ void Config::reset()
     advancedSearch = false;
     autosaveCycle = 10;
     uistyle = STYLE_SYSTEM;
+    themeLight = defaultThemeId();
+    themeDark = defaultThemeId();
+    uiContrast = 100;
     maxMatching = 65536;
     gridSpacing = 0;
     gridMultiplier = 0;
@@ -551,6 +555,10 @@ void Config::load(QSettings& settings)
     autosaveCycle = qBound(0, settings.value("config/autosaveCycle", autosaveCycle).toInt(), 120);
     uistyle = qBound(int(STYLE_SYSTEM),
         settings.value("config/uistyle", uistyle).toInt(), int(STYLE_LIGHT));
+    themeLight = normalizeThemeId(settings.value("config/themeLight", themeLight).toString());
+    themeDark = normalizeThemeId(settings.value("config/themeDark", themeDark).toString());
+    uiContrast = qBound(int(MIN_CONTRAST),
+        settings.value("config/contrast", uiContrast).toInt(), int(MAX_CONTRAST));
     maxMatching = qBound(1, settings.value("config/maxMatching", maxMatching).toInt(), 99999999);
     gridSpacing = std::max(0, settings.value("config/gridSpacing", gridSpacing).toInt());
     gridMultiplier = settings.value("config/gridMultiplier", gridMultiplier).toInt();
@@ -593,6 +601,9 @@ void Config::save(QSettings& settings)
     settings.setValue("config/advancedSearch", advancedSearch);
     settings.setValue("config/autosaveCycle", autosaveCycle);
     settings.setValue("config/uistyle", uistyle);
+    settings.setValue("config/themeLight", themeLight);
+    settings.setValue("config/themeDark", themeDark);
+    settings.setValue("config/contrast", uiContrast);
     settings.setValue("config/maxMatching", maxMatching);
     settings.setValue("config/gridSpacing", gridSpacing);
     settings.setValue("config/gridMultiplier", gridMultiplier);
@@ -715,6 +726,10 @@ void SearchConfig::reset()
     stoponres = true;
     smin = 0;
     smax = ~(uint64_t)0;
+    hasOrigin = false;
+    origin = 0;
+    randomStart = false;
+    spawnCenter = false;
     extgen = g_extgen;
     extgenSaltsRead = false;
 }
@@ -748,19 +763,51 @@ bool SearchConfig::read(const QString& line)
         }
         return true;
     }
-    if (sscanf(p, "#Search:   %d", &searchtype) == 1)       return true;
+    if (sscanf(p, "#Search:   %d", &searchtype) == 1)
+    {   // words after the type: "origin <seed>", "center spawn" (see write())
+        const QStringList words = line.mid(8).simplified().split(' ');
+        for (int i = 1; i + 1 < words.size(); i += 2)
+        {
+            bool ok = false;
+            const uint64_t seed = words[i + 1].toULongLong(&ok);
+            if (words[i] == "origin" && ok)
+            {
+                origin = seed;
+                hasOrigin = true;
+            }
+            else if (words[i] == "center")
+                spawnCenter = words[i + 1] == "spawn";
+        }
+        return true;
+    }
     if (line.startsWith("#List64:   "))                     { slist64path = line.mid(11).trimmed(); return true; }
     if (sscanf(p, "#Threads:  %d", &threads) == 1)          return true;
     if (sscanf(p, "#Progress: %" PRIu64, &startseed) == 1)  return true;
     if (sscanf(p, "#ResStop:  %d", &tmp) == 1)              { stoponres = tmp; return true; }
     if (sscanf(p, "#SMin:     %" PRIu64, &smin) == 1)       return true;
     if (sscanf(p, "#SMax:     %" PRIu64, &smax) == 1)       return true;
+    // (lines of the builds before the origin and the center moved to "#Search:")
+    if (sscanf(p, "#Origin:   %" PRIu64, &origin) == 1)     { hasOrigin = true; return true; }
+    if (line.startsWith("#Center:"))
+    {
+        spawnCenter = line.mid(8).trimmed() == "spawn";
+        return true;
+    }
     return false;
 }
 
 void SearchConfig::write(QTextStream& stream)
 {
-    stream << "#Search:   " << searchtype << "\n";
+    // The origin and the center (only when they differ from the defaults) are
+    // words after the type: older versions read the type alone and ignore the
+    // rest, so they load the file without a question and search from its
+    // "#Progress" around 0, 0. (A line of its own would make them ask.)
+    stream << "#Search:   " << searchtype;
+    if (hasOrigin)
+        stream << " origin " << origin;
+    if (spawnCenter)
+        stream << " center spawn";
+    stream << "\n";
     if (!slist64path.isEmpty())
         stream << "#List64:   " << slist64path.replace("\n", "") << "\n";
     stream << "#Progress: " << startseed << "\n";

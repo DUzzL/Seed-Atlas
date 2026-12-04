@@ -89,12 +89,20 @@ const char* mc2str(int mc)
     case MC_26_1_2: return "26.1.2"; break;
     case MC_26_2:   return "26.2"; break;
     case MC_26_3:   return "26.3"; break;
+    case MC_26_4:   return "26.4"; break;
     default:        return "?";
     }
 }
 
 int str2mc(const char *s)
 {
+    // 26.4 is the release candidate that the app supports as "26.4" until
+    // the release (see vanilladata.cpp); the pre-release it was bound to
+    // before has the same world generation
+    if (!strcmp(s, "26.4 Release Candidate 1") || !strcmp(s, "26.4-rc-1") ||
+        !strcmp(s, "26.4 Pre-Release 1") || !strcmp(s, "26.4-pre-1") ||
+        !strcmp(s, "26.4"))
+        return MC_26_4;
     if (!strcmp(s, "26.3 Pre-Release 2") ||
         !strcmp(s, "26.3-pre-2") || !strcmp(s, "26.3"))
         return MC_26_3;
@@ -303,6 +311,8 @@ const char *biome2str(int mc, int id)
     case sulfur_caves: return "sulfur_caves";
     // 26.3
     case dappled_forest: return "dappled_forest";
+    // 26.4
+    case ice_caves: return "ice_caves";
     }
     return NULL;
 }
@@ -452,6 +462,7 @@ void initBiomeColors(unsigned char colors[256][3])
     setColor(colors, pale_garden,                      0x696d95); // -
     setColor(colors, sulfur_caves,                     0xd8c64b); // -
     setColor(colors, dappled_forest,                   0xdf6827); // -
+    setColor(colors, ice_caves,                        0x8fb8de); // -
 }
 
 void initBiomeTypeColors(unsigned char colors[256][3])

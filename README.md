@@ -68,8 +68,8 @@ coordinates. The tools:
   searches in the background (structure, biome, spawn and stronghold conditions, or
   any condition of the app as a `#Cond:` line)
 - `load_datapacks`, `datapack_info`, `unload_datapacks`: datapack worlds from local
-  packs; the returned handle works with the tools above. The game data is taken from
-  where the app finds it; the server never downloads it.
+  packs; the returned handle works with the tools above. The game data is the file
+  chosen or downloaded in the app; the server never downloads it.
 - `export_search`: writes search results to a file (only with the write right)
 
 Settings, MCP decides what clients may do: "Read and compute" (the default: queries,

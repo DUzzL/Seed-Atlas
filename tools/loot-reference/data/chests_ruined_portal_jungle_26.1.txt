@@ -1,0 +1,49 @@
+# structure containers from the official 26.1 server jar (sha1 3872a7f07a1a595e651aef8b058dfc2bb3772f46)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ruined_portal_jungle -74 17 -1185 94 273 -1179 100 277
+P minecraft:rupo -1185 94 273 -1179 100 277 2 0
+C -1181 95 276 minecraft:chest minecraft:chests/ruined_portal -6124284501885707605
+S ruined_portal_jungle -237 47 -3789 64 763 -3781 72 776
+P minecraft:rupo -3789 64 763 -3781 72 776 2 0
+C -3787 68 767 minecraft:chest minecraft:chests/ruined_portal 1537326484753379813
+W 1
+S ruined_portal_jungle -147 9 -2350 91 152 -2344 100 161
+P minecraft:rupo -2350 91 152 -2344 100 161 2 0
+C -2348 94 156 minecraft:chest minecraft:chests/ruined_portal -4949400541981432238
+S ruined_portal_jungle 169 -144 2704 71 -2298 2709 80 -2293
+P minecraft:rupo 2704 71 -2298 2709 80 -2293 2 0
+C 2704 73 -2296 minecraft:chest minecraft:chests/ruined_portal 7060179714188698381
+S ruined_portal_jungle -181 2 -2896 145 25 -2888 153 32
+P minecraft:rupo -2896 145 25 -2888 153 32 2 0
+C -2890 148 29 minecraft:chest minecraft:chests/ruined_portal -4057445067550457404
+W 42
+S ruined_portal_jungle 47 97 751 62 1553 757 68 1557
+P minecraft:rupo 751 62 1553 757 68 1557 2 0
+C 753 63 1554 minecraft:chest minecraft:chests/ruined_portal -567319880642934867
+S ruined_portal_jungle 84 81 1346 67 1304 1352 76 1313
+P minecraft:rupo 1346 67 1304 1352 76 1313 2 0
+C 1348 70 1308 minecraft:chest minecraft:chests/ruined_portal 6461052856024279501
+S ruined_portal_jungle -277 20 -4441 62 320 -4432 71 326
+P minecraft:rupo -4441 62 320 -4432 71 326 2 0
+C -4436 65 322 minecraft:chest minecraft:chests/ruined_portal 2325524586176586541
+W 2024
+S ruined_portal_jungle 6 24 96 62 385 101 71 390
+P minecraft:rupo 96 62 385 101 71 390 2 0
+C 96 64 388 minecraft:chest minecraft:chests/ruined_portal 3595958151319215359
+S ruined_portal_jungle 209 -97 3344 64 -1552 3349 73 -1547
+P minecraft:rupo 3344 64 -1552 3349 73 -1547 2 0
+C 3346 66 -1552 minecraft:chest minecraft:chests/ruined_portal 6062561193540574006
+S ruined_portal_jungle -150 -27 -2408 62 -432 -2400 73 -424
+P minecraft:rupo -2408 62 -432 -2400 73 -424 2 0
+C -2408 64 -426 minecraft:chest minecraft:chests/ruined_portal 1156692848491188713
+W -7777
+S ruined_portal_jungle 12 86 193 78 1376 200 86 1384
+P minecraft:rupo 193 78 1376 200 86 1384 2 0
+C 197 81 1378 minecraft:chest minecraft:chests/ruined_portal -1209389238216812610
+S ruined_portal_jungle 217 131 3472 65 2096 3481 74 2102
+P minecraft:rupo 3472 65 2096 3481 74 2102 2 0
+C 3476 68 2098 minecraft:chest minecraft:chests/ruined_portal -3033523221489028278
+S ruined_portal_jungle -190 80 -3040 63 1280 -3036 69 1286
+P minecraft:rupo -3040 63 1280 -3036 69 1286 2 0
+C -3037 64 1282 minecraft:chest minecraft:chests/ruined_portal -1751084684238234477

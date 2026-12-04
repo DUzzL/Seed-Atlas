@@ -63,6 +63,9 @@ Headless::Headless(QString sessionpath, QString resultspath, bool reset, QObject
 
     if (!sthread.set(nullptr, session))
         return;
+    // the result file is a seed list: the values of result columns would
+    // only cost time
+    sthread.valuecols.clear();
 
     connect(&sthread, &SearchMaster::searchResults, this, &Headless::searchResults, Qt::QueuedConnection);
     connect(&sthread, &SearchMaster::searchFinish, this, &Headless::searchFinish, Qt::QueuedConnection);
@@ -123,7 +126,10 @@ bool Headless::loadSession(QString sessionpath, bool reset)
     applyExtGen(session.sc.extgen);
 
     if (reset)
+    {   // a new run from the start of the search space
         session.sc.startseed = 0;
+        session.sc.hasOrigin = false;
+    }
     else
     {
         for (uint64_t s : session.slist)
@@ -202,6 +208,10 @@ void Headless::run()
         timer.start(250);
     }
 
+    // a stop on results waits for a seed that the session does not list yet
+    // (see SearchMaster::knownResults)
+    if (sthread.stoponres)
+        sthread.knownResults = QSet<uint64_t>(resultset.begin(), resultset.end());
     sthread.startSearch();
     elapsed.start();
 }

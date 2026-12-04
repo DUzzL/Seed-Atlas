@@ -1,0 +1,42 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S ruined_portal_desert -150 51 -2399 64 816 -2390 73 822
+P minecraft:rupo -2399 64 816 -2390 73 822 2 0
+C -2394 67 820 minecraft:chest minecraft:chests/ruined_portal 8016200354563040084
+W 1
+S ruined_portal_desert 22 569 341 68 9104 352 75 9113
+P minecraft:rupo 341 68 9104 352 75 9113 2 0
+C 350 69 9111 minecraft:chest minecraft:chests/ruined_portal 1605305200241980811
+S ruined_portal_desert -661 -186 -10566 67 -2976 -10557 74 -2968
+P minecraft:rupo -10566 67 -2976 -10557 74 -2968 2 0
+C -10562 68 -2968 minecraft:chest minecraft:chests/ruined_portal -6905050052269703967
+W 42
+S ruined_portal_desert -99 -117 -1583 63 -1872 -1575 70 -1863
+P minecraft:rupo -1583 63 -1872 -1575 70 -1863 2 0
+C -1583 64 -1867 minecraft:chest minecraft:chests/ruined_portal 6012580831014639208
+S ruined_portal_desert 180 135 2872 73 2160 2880 84 2168
+P minecraft:rupo 2872 73 2160 2880 84 2168 2 0
+C 2872 75 2166 minecraft:chest minecraft:chests/ruined_portal 6804480037162429210
+S ruined_portal_desert -304 -110 -4864 69 -1760 -4860 75 -1754
+P minecraft:rupo -4864 69 -1760 -4860 75 -1754 2 0
+C -4861 -53 -1747 minecraft:chest minecraft:chests/simple_dungeon 6306261914457514015
+C -4863 70 -1756 minecraft:chest minecraft:chests/ruined_portal 1961240818038014743
+C -4858 -53 -1745 minecraft:chest minecraft:chests/simple_dungeon 8418469711554041451
+W 2024
+S ruined_portal_desert 0 -36 -9 64 -576 0 71 -568
+P minecraft:rupo -9 64 -576 0 71 -568 2 0
+C -4 65 -576 minecraft:chest minecraft:chests/ruined_portal 8173389446834303695
+S ruined_portal_desert 140 58 2240 50 944 2255 65 959
+P minecraft:rupo 2240 50 944 2255 65 959 2 0
+C 2243 52 953 minecraft:chest minecraft:chests/ruined_portal 542758025465609852
+S ruined_portal_desert -190 -33 -3030 66 -528 -3021 73 -520
+P minecraft:rupo -3030 66 -528 -3021 73 -520 2 0
+C -3026 67 -520 minecraft:chest minecraft:chests/ruined_portal 306219709463062990
+W -7777
+S ruined_portal_desert 101 120 1617 61 1929 1625 68 1938
+P minecraft:rupo 1617 61 1929 1625 68 1938 2 0
+C 1617 62 1933 minecraft:chest minecraft:chests/ruined_portal 5873391540289328364
+S ruined_portal_desert -266 -77 -4256 59 -1232 -4247 68 -1226
+P minecraft:rupo -4256 59 -1232 -4247 68 -1226 2 0
+C -4252 62 -1230 minecraft:chest minecraft:chests/ruined_portal 2895843730384260518

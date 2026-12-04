@@ -3,6 +3,7 @@
 
 #include "datapackworld.h"
 #include "gotodialog.h"
+#include "lootview.h"
 #include "util.h"
 
 #include <QAction>
@@ -540,6 +541,26 @@ void MapView::showContextMenu(const QPoint &pos)
             wmax = w;
     }
 
+    // the containers of the selected structure
+    if (world && world->selopt != D_NONE)
+    {
+        const int kind = lootKindOfMapOption(world->selopt, vp.type);
+        if (kind >= 0)
+        {
+            QString reason;
+            const bool ok = lootWorldSupported(world->wi, &reason);
+            QAction *act = menu->addAction(ok ? tr("Show loot...") : tr("Show loot (%1)").arg(reason));
+            if (icon)
+                act->setIcon(*icon);
+            act->setEnabled(ok);
+            const WorldInfo wi = world->wi;
+            const Pos p = vp.p;
+            connect(act, &QAction::triggered, this, [this, wi, kind, p]() {
+                emit structureLootRequested(wi, kind, p.x, p.z);
+            });
+            menu->addSeparator();
+        }
+    }
     menu->addAction(tr("Go to coordinates..."), QKeySequence(Qt::CTRL | Qt::Key_G), this, &MapView::onGoto);
     if (world)
     {

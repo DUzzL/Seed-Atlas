@@ -1,0 +1,133 @@
+# structure containers from the official 26.3 server jar (sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c)
+# W <world seed>; S <structure> <start chunk x z> <bbox>; P <piece> <bbox> <O> <GD>; Q <element> <x y z> <rotation> (jigsaw pieces); C <x y z> <block> <table> <loot seed>; E <x y z> <entity> <table> <loot seed>
+W 12345
+S abandoned_camp_taiga 39 -28 623 93 -455 632 100 -438
+P minecraft:jigsaw 624 93 -455 631 100 -448 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_5 624 93 -448 counterclockwise_90
+P minecraft:jigsaw 623 93 -447 632 95 -438 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_barrel_10 623 93 -438 counterclockwise_90
+C 628 94 -452 minecraft:chest minecraft:chests/abandoned_camp_common_chest -5906331845054200816
+C 626 94 -442 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -8459795043396021880
+S abandoned_camp_taiga 154 19 2454 60 303 2471 69 312
+P minecraft:jigsaw 2464 62 304 2471 69 311 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_6 2464 62 304 none
+P minecraft:jigsaw 2454 60 303 2463 64 312 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_2 2454 60 303 none
+C 2462 63 311 minecraft:chest minecraft:chests/abandoned_camp_common_chest 5575959000008916506
+C 2468 63 307 minecraft:chest minecraft:chests/abandoned_camp_common_chest 8519120980619187970
+W 1
+S abandoned_camp_taiga -196 -69 -3137 66 -1111 -3128 73 -1094
+P minecraft:jigsaw -3136 66 -1111 -3129 73 -1104 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_4 -3136 66 -1104 counterclockwise_90
+P minecraft:jigsaw -3137 66 -1103 -3128 68 -1094 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_15 -3137 66 -1094 counterclockwise_90
+C -3135 67 -1108 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -3073001123593476430
+C -3133 67 -1099 minecraft:chest minecraft:chests/abandoned_camp_common_chest -6681054073306670858
+S abandoned_camp_taiga 249 28 3976 66 438 3985 77 453
+P minecraft:jigsaw 3977 68 448 3984 77 453 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_8 3984 68 448 clockwise_90
+P minecraft:jigsaw 3980 69 451 3980 69 451 -1 0
+Q feature:minecraft:spruce_checked 3980 69 451 none
+P minecraft:jigsaw 3976 66 438 3985 70 447 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_special_10 3985 66 438 clockwise_90
+C 3981 67 441 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -4742782378072812038
+C 3977 69 444 minecraft:chest minecraft:chests/abandoned_camp_common_chest 3152937621475552406
+C 3977 69 445 minecraft:chest minecraft:chests/abandoned_camp_common_chest 8781397111190426831
+C 3980 69 450 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 1619297432639385777
+W 42
+S abandoned_camp_taiga 51 -61 806 83 -977 821 90 -968
+P minecraft:jigsaw 816 83 -976 821 90 -969 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_3 816 83 -976 none
+P minecraft:jigsaw 806 83 -977 815 85 -968 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_8 806 83 -977 none
+C 805 58 -985 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -2363321741218857754
+C 803 58 -983 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -6874359686351716595
+C 805 57 -984 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -8265874345705239359
+C 801 57 -992 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 7308650496505795268
+C 802 57 -991 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 6579588707540235259
+C 800 58 -985 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare 5337551574566510901
+C 802 58 -987 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -2933442561268032186
+C 802 59 -986 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -2153296835636288331
+C 800 59 -985 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 4203741311064668659
+C 803 59 -988 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 4911297283233631215
+C 804 56 -992 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 8391713379767664699
+C 803 56 -988 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -1733419810538589382
+C 807 59 -973 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -7389359775615607547
+C 802 59 -968 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -4104516940352429948
+C 810 59 -976 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -3802146765580052662
+C 806 59 -972 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 5528965278219023854
+C 806 57 -975 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -910194853356826012
+C 803 58 -968 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 4020451488596907739
+C 804 58 -969 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -7562188866451857626
+C 802 58 -968 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -8921542846200786427
+C 804 58 -967 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare 6433932897041475645
+C 804 58 -968 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -3407360482339798804
+C 803 60 -963 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 4461334934274034288
+C 806 60 -963 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 3911079111453638061
+C 811 83 -974 minecraft:chest minecraft:chests/abandoned_camp_secret_chest 1090084797931043547
+C 803 60 -974 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 8912983125097929643
+C 803 60 -973 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 6771493418759618637
+C 809 60 -974 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -3224163987614556618
+C 808 59 -972 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -708760558422808628
+C 804 59 -969 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -8218123118163478798
+C 803 59 -965 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -2423408475345824107
+C 809 59 -971 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 8027764299224758682
+C 803 57 -967 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -6673855842463466245
+C 802 57 -967 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 7390140726937277375
+C 803 59 -963 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare 7974409220117618201
+C 807 59 -963 minecraft:brushable_block minecraft:archaeology/trail_ruins_common 3743334876698956899
+C 809 61 -963 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -3057819735714043408
+C 811 84 -974 minecraft:chest minecraft:chests/abandoned_camp_common_chest -2355634787771893095
+C 806 59 -963 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -7410039062484689368
+C 809 61 -962 minecraft:brushable_block minecraft:archaeology/trail_ruins_common -8197241315737941567
+C 808 59 -963 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -3120770144711652674
+C 811 59 -964 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare -5870768598446846625
+C 810 61 -961 minecraft:brushable_block minecraft:archaeology/trail_ruins_rare 6903608477079765232
+C 818 84 -974 minecraft:chest minecraft:chests/abandoned_camp_common_chest -158859303478353171
+S abandoned_camp_taiga 91 -48 1446 67 -769 1461 76 -760
+P minecraft:jigsaw 1456 67 -768 1461 76 -761 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_8 1456 67 -768 none
+P minecraft:jigsaw 1446 67 -769 1455 69 -760 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_10 1446 67 -769 none
+P minecraft:jigsaw 1459 68 -764 1459 68 -764 -1 0
+Q feature:minecraft:spruce_checked 1459 68 -764 counterclockwise_90
+C 1451 68 -762 minecraft:chest minecraft:chests/abandoned_camp_common_chest -4267528963991750919
+C 1451 67 -762 minecraft:chest minecraft:chests/abandoned_camp_secret_chest 3757493577075243356
+C 1458 68 -764 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 8187103129331113445
+W 2024
+S abandoned_camp_taiga -16 213 -257 91 3401 -248 98 3418
+P minecraft:jigsaw -256 91 3401 -249 98 3408 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_9 -256 91 3408 counterclockwise_90
+P minecraft:jigsaw -257 91 3409 -248 93 3418 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_11 -257 91 3418 counterclockwise_90
+C -251 92 3404 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 5455468282797198992
+C -253 92 3414 minecraft:chest minecraft:chests/abandoned_camp_common_chest 1128218802522145360
+S abandoned_camp_taiga 261 81 4168 70 1286 4177 78 1303
+P minecraft:jigsaw 4169 70 1296 4176 78 1303 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_2 4176 70 1296 clockwise_90
+P minecraft:jigsaw 4168 70 1286 4177 72 1295 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_14 4177 70 1286 clockwise_90
+P minecraft:jigsaw 4173 71 1299 4173 71 1299 -1 0
+Q feature:minecraft:pine_checked 4173 71 1299 clockwise_90
+C 4170 71 1298 minecraft:barrel minecraft:barrels/abandoned_camp_barrel -7342373488948011645
+C 4176 71 1294 minecraft:chest minecraft:chests/abandoned_camp_common_chest -7971968230550677220
+W -7777
+S abandoned_camp_taiga -26 -71 -417 62 -1143 -408 70 -1126
+P minecraft:jigsaw -416 62 -1143 -409 70 -1136 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_7 -416 62 -1136 counterclockwise_90
+P minecraft:jigsaw -411 63 -1140 -411 63 -1140 -1 0
+Q feature:minecraft:pine_checked -411 63 -1140 none
+P minecraft:jigsaw -417 62 -1135 -408 64 -1126 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_4 -417 62 -1126 counterclockwise_90
+C -411 63 -1141 minecraft:chest minecraft:chests/abandoned_camp_common_chest -8539277954856772684
+C -414 63 -1131 minecraft:chest minecraft:chests/abandoned_camp_common_chest -8070485726821968788
+S abandoned_camp_taiga 237 27 3782 65 431 3799 73 440
+P minecraft:jigsaw 3792 65 432 3799 73 439 -1 0
+Q minecraft:abandoned_camp/tent/taiga/tent_taiga_2 3792 65 432 none
+P minecraft:jigsaw 3795 66 435 3795 66 435 -1 0
+Q feature:minecraft:pine_checked 3795 66 435 clockwise_180
+P minecraft:jigsaw 3782 65 431 3791 67 440 -1 0
+Q minecraft:abandoned_camp/camp/default/campsite_default_chest_8 3782 65 431 none
+C 3787 65 434 minecraft:chest minecraft:chests/abandoned_camp_secret_chest -9133194509770840719
+C 3787 66 434 minecraft:chest minecraft:chests/abandoned_camp_common_chest -6257523586799644300
+C 3794 66 438 minecraft:barrel minecraft:barrels/abandoned_camp_barrel 2907854550344059960

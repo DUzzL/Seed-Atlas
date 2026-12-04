@@ -180,7 +180,8 @@ def dimension_noise_settings(world_dir, dimension):
 def chunk_status(chunk):
     if chunk is None:
         return None
-    return chunk.get("Status")
+    # (26.4 writes the key in lower case)
+    return chunk.get("Status", chunk.get("status"))
 
 
 def structure_starts(chunk):
@@ -338,14 +339,28 @@ class ChunkView:
             if data is None:
                 if len(pal) != 1:
                     raise ValueError("biome palette of %d entries without data" % len(pal))
-                self._biomes[sy] = pal * 64
+                self._biomes[sy] = pal
             else:
-                # unlike block states there is no 4-bit minimum for biomes
+                # unlike block states there is no 4-bit minimum for biomes;
+                # 26.4 stores the biome of every block (4096 entries, the
+                # game's 1:1 zoom), older versions that of every 4x4x4 cell
                 bits = max(1, (len(pal) - 1).bit_length())
-                self._biomes[sy] = [pal[i] for i in unpack_longs(data, bits, 64)]
+                per = 64 // bits
+                count = 4096 if len(data) == (4096 + per - 1) // per else 64
+                if count == 4096:
+                    self.block_biomes = True
+                self._biomes[sy] = [pal[i] for i in unpack_longs(data, bits, count)]
         return self._biomes[sy]
 
+    # set once a section of this chunk stores the biome of every block (26.4)
+    block_biomes = False
+
     def biome(self, x, y, z):
-        """Biome id of the 4x4x4 cell containing a block position."""
+        """The stored biome id at a block position: of the block where the
+        chunk stores the biome of every block (26.4), else of the 4x4x4 cell."""
         cells = self._section_biomes(y >> 4)
+        if len(cells) == 1:
+            return cells[0]
+        if len(cells) == 4096:
+            return cells[((y & 15) << 8) | ((z & 15) << 4) | (x & 15)]
         return cells[(((y >> 2) & 3) << 4) | (((z >> 2) & 3) << 2) | ((x >> 2) & 3)]
