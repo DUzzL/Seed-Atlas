@@ -204,6 +204,7 @@ void checkComplete(Checker& t, const QString& name, Session s, size_t expect)
     int stops = 0, stalls = 0;
     bool done = false;
     qint64 wait = std::max<qint64>(5, fixed.ms / 6);
+    const qint64 maxWait = std::max<qint64>(1000, fixed.ms * 2);
     for (int i = 0; i < 40 && !done; i++)
     {
         const Run part = runSearch(r, wait);
@@ -212,12 +213,14 @@ void checkComplete(Checker& t, const QString& name, Session s, size_t expect)
         got.insert(part.raw.begin(), part.raw.end());
         done = part.done;
         stops += !part.done;
-        // a stop before the first item was done leaves the position where it
-        // was (slow machines need longer to start the workers): wait longer
-        if (!part.done && r.sc.hasOrigin == part.hasOrigin && r.sc.startseed == part.resume)
+        if (!part.done)
         {
-            stalls++;
-            wait *= 2;
+            // Worker startup can consume most of a short slice even if the
+            // search advances. Grow the next slice, faster after a stall.
+            const bool stalled = r.sc.hasOrigin == part.hasOrigin && r.sc.startseed == part.resume;
+            stalls += stalled;
+            const qint64 increase = stalled ? wait : std::max<qint64>(1, wait / 4);
+            wait = std::min(maxWait, wait + increase);
         }
         r.sc.randomStart = false;
         r.sc.hasOrigin = part.hasOrigin;
