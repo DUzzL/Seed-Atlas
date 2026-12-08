@@ -30,7 +30,7 @@ int main(void)
     assert((sax_capabilities() & SAX_CAP_BIOME_AREAS) != 0);
     assert((sax_capabilities() & SAX_CAP_HEIGHTS) != 0);
     assert(sax_engine_version(version, sizeof(version)) > 1);
-    assert(strstr(version, "26.3") != NULL);
+    assert(strstr(version, "26.4") != NULL);
 
     context = sax_create(INT64_C(8371904829), SAX_WORLD_NORMAL);
     assert(context != NULL);
@@ -492,6 +492,11 @@ int main(void)
         assert(sax_mc_version_supported("not a version") == 0);
         assert(sax_mc_version_supported(NULL) == 0);
         assert(sax_create_versioned(1, SAX_WORLD_NORMAL, "Beta 1.7") == NULL);
+
+        assert(sax_mc_version_supported("26.4") == 1);
+        older = sax_create_versioned(INT64_C(8371904829), SAX_WORLD_NORMAL, "26.4");
+        assert(older != NULL);
+        sax_destroy(older);
 
         older = sax_create_versioned(INT64_C(8371904829), SAX_WORLD_NORMAL, "26.3");
         assert(older != NULL);

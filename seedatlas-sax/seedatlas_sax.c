@@ -19,8 +19,8 @@
    follow the 1.18+ noise generation and are unsupported before SAX_TERRAIN_MC. */
 #define SAX_MIN_MC MC_1_1
 /* The newest version of this ABI. Not the engine's MC_NEWEST: a newer
- * engine version (26.4 is a release candidate) only comes to the ABI by decision. */
-#define SAX_MAX_MC MC_26_3
+ * engine version only comes to the ABI by decision. */
+#define SAX_MAX_MC MC_26_4
 #define SAX_TERRAIN_MC MC_1_18
 
 struct sax_context {
@@ -192,7 +192,7 @@ SAX_API uint32_t sax_capabilities(void)
 
 SAX_API int32_t sax_engine_version(char *out, int32_t capacity)
 {
-    return copy_string("seedatlas-engine MC 1.1-26.3 / ABI 6", out, capacity);
+    return copy_string("seedatlas-engine MC 1.1-26.4 / ABI 6", out, capacity);
 }
 
 SAX_API int32_t sax_mc_version_supported(const char *mc_version)

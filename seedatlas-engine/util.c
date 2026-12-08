@@ -96,9 +96,8 @@ const char* mc2str(int mc)
 
 int str2mc(const char *s)
 {
-    // 26.4 is the release candidate that the app supports as "26.4" until
-    // the release (see vanilladata.cpp); the pre-release it was bound to
-    // before has the same world generation
+    // 26.4 is the released version; its release candidate and the
+    // pre-release it was bound to before have the same world generation
     if (!strcmp(s, "26.4 Release Candidate 1") || !strcmp(s, "26.4-rc-1") ||
         !strcmp(s, "26.4 Pre-Release 1") || !strcmp(s, "26.4-pre-1") ||
         !strcmp(s, "26.4"))
