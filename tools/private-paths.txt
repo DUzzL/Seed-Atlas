@@ -1,4 +1,4 @@
-# Files that belong only in the private repository (seed-atlas-plus) and must
+# Files that belong only in the private repository and must
 # never be committed to the public one. One git pathspec per line, matched
 # case-insensitively at any depth. tools/check-private-paths.sh enforces the
 # list in CI and in the pre-push hook; the .gitignore block "Private-only files"

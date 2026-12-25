@@ -8,7 +8,7 @@ permissions:
 jobs:
   no-private-files:
     name: No private-only files
-    # The private repository seed-atlas-plus keeps these files on purpose.
+    # The private repository keeps these files on purpose.
     if: github.repository == 'DUzzL/Seed-Atlas'
     runs-on: ubuntu-24.04
     steps:
